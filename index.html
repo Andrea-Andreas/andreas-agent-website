@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreas — Autonomous Automation Engineer</title>
+<meta name="description" content="I build autonomous systems that research, write, and send — end to end, tested, and running live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0A0E14;
+    --panel:#12171F;
+    --panel-2:#171D27;
+    --signal:#E8A855;
+    --signal-dim:#8B6B3D;
+    --text:#E7E9EE;
+    --text-soft:#8993A6;
+    --line:rgba(232,168,85,0.14);
+    --line-soft:rgba(231,233,238,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px; position:relative; z-index:2;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--signal); font-weight:500;
+  }
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(10,14,20,0.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{display:flex; justify-content:space-between; align-items:center; padding:16px 0;}
+  .logo{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; letter-spacing:0.02em;}
+  .logo .dot{color:var(--signal);}
+  .nav-links{display:flex; gap:26px; font-size:14px; color:var(--text-soft);}
+  .nav-links a{text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  @media (max-width:600px){.nav-links{display:none;}}
+
+  #scene-canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    z-index:0; display:block;
+  }
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex; align-items:center;
+    padding:60px 0 40px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 30%, transparent 0%, var(--void) 78%);
+    z-index:1; pointer-events:none;
+  }
+  .hero-content{position:relative; z-index:2; max-width:640px;}
+  .hero h1{
+    font-size:clamp(34px,5.4vw,58px);
+    line-height:1.08;
+    margin:16px 0 20px;
+    color:#fff;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lede{font-size:18px; color:var(--text-soft); max-width:52ch; margin:0 0 28px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; letter-spacing:0.5px;
+    padding:13px 22px;
+    border-radius:3px;
+    cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--signal); color:#151005; font-weight:600;}
+  .btn-primary:hover{background:#f0b567; transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--line-soft); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--signal); color:var(--signal);}
+  .btn:focus-visible{outline:2px solid var(--signal); outline-offset:3px;}
+
+  .status-strip{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-soft);
+    padding:7px 14px; border:1px solid var(--line-soft); border-radius:20px;
+    margin-bottom:22px;
+  }
+  .status-dot{width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal);
+    animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+
+  section{padding:80px 0; position:relative; border-top:1px solid var(--line-soft);}
+  h2{font-size:30px; color:#fff; margin:10px 0 16px;}
+  .lede-2{color:var(--text-soft); max-width:60ch; font-size:16px;}
+
+  .demo-panel{
+    margin-top:46px;
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .demo-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 20px; border-bottom:1px solid var(--line-soft);
+    background:var(--panel-2);
+  }
+  .demo-head .title{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; color:var(--text-soft);}
+  .demo-dots{display:flex; gap:6px;}
+  .demo-dots span{width:9px; height:9px; border-radius:50%; background:var(--line-soft);}
+  .demo-body{padding:26px 20px;}
+  .demo-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;}
+  .demo-row input{
+    flex:1; min-width:200px;
+    background:var(--void);
+    border:1px solid var(--line-soft);
+    border-radius:5px;
+    padding:12px 14px;
+    font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--text);
+  }
+  .demo-row input:focus-visible{outline:2px solid var(--signal); outline-offset:1px;}
+  .demo-row input::placeholder{color:#4a5266;}
+
+  .pipeline{list-style:none; margin:0; padding:0; display:grid; gap:0;}
+  .pipeline li{
+    display:flex; align-items:center; gap:14px;
+    font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:var(--text-soft);
+    padding:12px 0; border-bottom:1px dashed var(--line-soft);
+    opacity:0.4; transition:opacity .35s ease, color .35s ease;
+  }
+  .pipeline li:last-child{border-bottom:none;}
+  .pipeline li.active{opacity:1; color:#fff;}
+  .pipeline li.done{opacity:0.85; color:var(--signal);}
+  .pipeline li .idx{
+    font-size:11px; color:var(--signal-dim); width:20px; flex:none;
+  }
+  .pipeline li.active .idx, .pipeline li.done .idx{color:var(--signal);}
+  .pipeline li .spinner{
+    width:12px; height:12px; border-radius:50%;
+    border:2px solid var(--line-soft); border-top-color:var(--signal);
+    flex:none; opacity:0; transition:opacity .2s;
+  }
+  .pipeline li.active .spinner{opacity:1; animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .demo-output{
+    margin-top:20px; padding-top:20px; border-top:1px solid var(--line-soft);
+    min-height:50px; font-size:14px; color:var(--text-soft);
+  }
+  .demo-output .ok{color:var(--signal); font-family:'IBM Plex Mono',monospace; font-weight:600;}
+
+  @media (prefers-reduced-motion: reduce){
+    .status-dot, .pipeline li .spinner{animation:none;}
+    .pipeline li{transition:none;}
+  }
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  @media (max-width:760px){.two-col{grid-template-columns:1fr;}}
+  .timeline{list-style:none; margin:22px 0 0; padding:0;}
+  .timeline li{
+    display:grid; grid-template-columns:80px 1fr; gap:16px;
+    padding:16px 0; border-top:1px solid var(--line-soft);
+  }
+  .timeline li:first-child{border-top:none;}
+  .timeline .yrs{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--signal); padding-top:2px;}
+  .timeline .role{font-weight:600; margin:0 0 4px; color:#fff; font-size:15px;}
+  .timeline .desc{color:var(--text-soft); font-size:14px;}
+
+  .capabilities{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; margin-top:30px;
+    background:var(--line-soft); border:1px solid var(--line-soft); border-radius:10px; overflow:hidden;}
+  @media (max-width:640px){.capabilities{grid-template-columns:1fr;}}
+  .cap-card{background:var(--panel); padding:24px;}
+  .cap-card .num{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--signal);}
+  .cap-card h3{font-size:16px; margin:10px 0 8px; color:#fff; font-family:'Space Grotesk',sans-serif;}
+  .cap-card p{font-size:14px; color:var(--text-soft); margin:0;}
+
+  .cta-split{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:26px;}
+  @media (max-width:640px){.cta-split{grid-template-columns:1fr;}}
+  .cta-card{border:1px solid var(--line-soft); border-radius:10px; padding:28px; background:var(--panel);
+    transition:border-color .25s ease;}
+  .cta-card:hover{border-color:var(--signal-dim);}
+  .cta-card h3{font-family:'Space Grotesk',sans-serif; font-size:19px; color:#fff; margin:10px 0 10px;}
+  .cta-card p{color:var(--text-soft); font-size:14.5px; margin:0 0 20px;}
+
+  footer{padding:40px 0 60px; border-top:1px solid var(--line-soft);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+  footer .mono{font-size:12px; color:var(--text-soft);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="logo">ANDREAS<span class="dot">.</span>AGENT</div>
+    <div class="nav-links">
+      <a href="#how">System</a>
+      <a href="#path">Background</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <canvas id="scene-canvas"></canvas>
+  <div class="wrap hero-content">
+    <div class="status-strip"><span class="status-dot"></span> AGENT RUNNING · LIVE ON CLOUD</div>
+    <h1>An autonomous agent that <span class="accent">researches, writes, and sends</span> — while you sleep.</h1>
+    <p class="lede">I build and run automation systems for real B2B outreach: research grounded in a company's actual site, a proposal written specifically for them, and delivery — end to end, tested, and currently live.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#contact">Put it to work for you</a>
+      <a class="btn btn-ghost" href="#how">See how it runs ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">Try It</span>
+    <h2>Watch the pipeline run</h2>
+    <p class="lede-2">This is the actual sequence the live agent executes for every company it processes.</p>
+
+    <div class="demo-panel">
+      <div class="demo-head">
+        <span class="title">agent://run --target</span>
+        <div class="demo-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-row">
+          <input id="companyInput" type="text" placeholder="Enter a company name..." maxlength="60">
+          <button class="btn btn-primary" id="runBtn" type="button" style="border:none;">Run agent</button>
+        </div>
+
+        <ul class="pipeline" id="pipeline">
+          <li data-stage="0"><span class="idx">01</span><span class="spinner"></span> Lead received into queue</li>
+          <li data-stage="1"><span class="idx">02</span><span class="spinner"></span> Reading company's real website</li>
+          <li data-stage="2"><span class="idx">03</span><span class="spinner"></span> Drafting proposal grounded in findings</li>
+          <li data-stage="3"><span class="idx">04</span><span class="spinner"></span> Generating PDF &amp; sending</li>
+        </ul>
+
+        <div class="demo-output" id="output">
+          <span class="mono" style="opacity:0.5;">— enter a company name and run the agent —</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities-section">
+  <div class="wrap">
+    <span class="eyebrow">Honest By Design</span>
+    <h2>What it actually does — no inflated claims</h2>
+    <p class="lede-2">Every line below has been run and tested, not pitched.</p>
+    <div class="capabilities">
+      <div class="cap-card">
+        <div class="num mono">01</div>
+        <h3>Reads the real company</h3>
+        <p>Pulls the actual site content of the target before writing anything — grounded, not guessed.</p>
+      </div>
+      <div class="cap-card">
+        <div class="num mono">02</div>
+        <h3>Writes fresh, every time</h3>
+        <p>No shared template underneath. Each proposal is generated specifically for one company.</p>
+      </div>
+      <div class="cap-card">
+        <div class="num mono">03</div>
+        <h3>Fails safely</h3>
+        <p>Automatic retries on transient errors. Stops itself before silently burning budget.</p>
+      </div>
+      <div class="cap-card">
+        <div class="num mono">04</div>
+        <h3>Never repeats itself</h3>
+        <p>Every successful send is logged permanently — no company is ever contacted twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">Background</span>
+      <h2>Precision under someone else's deadline</h2>
+      <p class="lede-2">Sixteen years of customs clearance leaves no room for a guess — one wrong code and freight sits at the border. Automation engineering asks for the same discipline: exact steps, for a system that won't know when to stop on its own.</p>
+    </div>
+    <ul class="timeline">
+      <li>
+        <div class="yrs">16 YRS</div>
+        <div><div class="role">Licensed Customs Broker</div><div class="desc">Cleared oil and non-oil freight across every customs office and port in Iran.</div></div>
+      </li>
+      <li>
+        <div class="yrs">2021</div>
+        <div><div class="role">Relocated to Greece</div><div class="desc">Learned Greek to working fluency. Started over.</div></div>
+      </li>
+      <li>
+        <div class="yrs">4 YRS</div>
+        <div><div class="role">Self-Taught Automation Engineer</div><div class="desc">Docker, Python, LLM integration, cloud deployment — this system, shipped and running.</div></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Two Ways In</span>
+    <h2>Where this goes from here</h2>
+    <div class="cta-split">
+      <div class="cta-card">
+        <span class="eyebrow">For businesses</span>
+        <h3>Put this to work for you</h3>
+        <p>I'll set it up to research your target market and draft outreach built for your business, not a generic list.</p>
+        <a class="btn btn-primary" href="mailto:andreas@andreas-agent.com?subject=Automation%20for%20my%20business">Start a conversation</a>
+      </div>
+      <div class="cta-card">
+        <span class="eyebrow">For employers</span>
+        <h3>See how I think</h3>
+        <p>Sixteen years of precision under pressure, now applied to systems that ship. Open to the right role.</p>
+        <a class="btn btn-ghost" href="mailto:andreas@andreas-agent.com?subject=Let%27s%20talk%20roles">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Andreas · Athens, Greece</span>
+    <span class="mono">andreas@andreas-agent.com</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r150/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('scene-canvas');
+  if (!window.THREE || !canvas) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 13);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const NODE_COUNT = 34;
+  const nodes = [];
+  const nodeGeo = new THREE.SphereGeometry(0.045, 12, 12);
+  const nodeMat = new THREE.MeshBasicMaterial({ color: 0xE8A855 });
+  const nodeMatDim = new THREE.MeshBasicMaterial({ color: 0x4a3a22 });
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  for (let i = 0; i < NODE_COUNT; i++) {
+    const isBright = Math.random() > 0.6;
+    const mesh = new THREE.Mesh(nodeGeo, isBright ? nodeMat : nodeMatDim);
+    const radius = 5 + Math.random() * 3;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos((Math.random() * 2) - 1);
+    mesh.position.set(
+      radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.sin(phi) * Math.sin(theta) * 0.6,
+      radius * Math.cos(phi) * 0.7 - 2
+    );
+    mesh.userData.drift = new THREE.Vector3(
+      (Math.random() - 0.5) * 0.004,
+      (Math.random() - 0.5) * 0.004,
+      (Math.random() - 0.5) * 0.004
+    );
+    group.add(mesh);
+    nodes.push(mesh);
+  }
+
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xE8A855, transparent: true, opacity: 0.12 });
+  const linePairs = [];
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      if (nodes[i].position.distanceTo(nodes[j].position) < 4.2 && Math.random() > 0.72) {
+        linePairs.push([i, j]);
+      }
+    }
+  }
+  const lineGeo = new THREE.BufferGeometry();
+  const linePositions = new Float32Array(linePairs.length * 6);
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  group.add(lines);
+
+  function updateLines(){
+    const pos = lineGeo.attributes.position.array;
+    linePairs.forEach(([a, b], idx) => {
+      const pa = nodes[a].position, pb = nodes[b].position;
+      pos[idx*6+0]=pa.x; pos[idx*6+1]=pa.y; pos[idx*6+2]=pa.z;
+      pos[idx*6+3]=pb.x; pos[idx*6+4]=pb.y; pos[idx*6+5]=pb.z;
+    });
+    lineGeo.attributes.position.needsUpdate = true;
+  }
+  updateLines();
+
+  const pulseGeo = new THREE.SphereGeometry(0.06, 8, 8);
+  const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffd699 });
+  const pulses = [];
+  const pulseEdgeCount = Math.min(6, linePairs.length);
+  for (let i = 0; i < pulseEdgeCount; i++){
+    const pairIdx = Math.floor(Math.random() * linePairs.length);
+    const mesh = new THREE.Mesh(pulseGeo, pulseMat);
+    mesh.userData = { pair: linePairs[pairIdx], t: Math.random(), speed: 0.003 + Math.random()*0.004 };
+    group.add(mesh);
+    pulses.push(mesh);
+  }
+
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  function animate(){
+    if (!prefersReducedMotion){
+      nodes.forEach(n => {
+        n.position.add(n.userData.drift);
+      });
+      updateLines();
+
+      pulses.forEach(p => {
+        p.userData.t += p.userData.speed;
+        if (p.userData.t > 1){
+          p.userData.t = 0;
+          const pairIdx = Math.floor(Math.random() * linePairs.length);
+          p.userData.pair = linePairs[pairIdx];
+        }
+        const [a, b] = p.userData.pair;
+        p.position.lerpVectors(nodes[a].position, nodes[b].position, p.userData.t);
+      });
+
+      group.rotation.y += 0.0009;
+      group.rotation.x = mouseY * 0.15;
+      camera.position.x += (mouseX * 1.2 - camera.position.x) * 0.02;
+    }
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+(function(){
+  const btn = document.getElementById('runBtn');
+  const input = document.getElementById('companyInput');
+  const stages = Array.from(document.querySelectorAll('#pipeline li'));
+  const output = document.getElementById('output');
+  let running = false;
+
+  function reset(){
+    stages.forEach(li => li.classList.remove('active','done'));
+    output.innerHTML = '<span class="mono" style="opacity:0.5;">— enter a company name and run the agent —</span>';
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function run(){
+    if (running) return;
+    const name = (input.value || 'this company').trim();
+    running = true;
+    btn.disabled = true;
+    reset();
+
+    const delays = [250, 1000, 1600, 1300];
+    let cumulative = 0;
+    stages.forEach((li, i) => {
+      cumulative += delays[i];
+      setTimeout(() => {
+        stages.forEach(s => s.classList.remove('active'));
+        li.classList.add('active');
+        if (i > 0) stages[i-1].classList.add('done');
+      }, cumulative);
+    });
+
+    setTimeout(() => {
+      stages[stages.length - 1].classList.add('done');
+      output.innerHTML =
+        '<span class="ok">✓ SEQUENCE COMPLETE</span><br>' +
+        'Illustrative run — in the live system, this produces a real, tailored proposal PDF for ' +
+        escapeHtml(name) + ', generated from that company\u2019s actual public information.';
+      running = false;
+      btn.disabled = false;
+    }, cumulative + 400);
+  }
+
+  btn.addEventListener('click', run);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+})();
+</script>
+
+</body>
+</html>
