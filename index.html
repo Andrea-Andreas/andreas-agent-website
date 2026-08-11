@@ -203,8 +203,14 @@
   .cta-card p{color:var(--text-soft); font-size:14.5px; margin:0 0 20px;}
 
   footer{padding:40px 0 60px; border-top:1px solid var(--line-soft);}
-  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
   footer .mono{font-size:12px; color:var(--text-soft);}
+  .footer-social{display:flex; gap:18px; align-items:center;}
+  .footer-social a{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.3px;
+    color:var(--text-soft); text-decoration:none; transition:color .2s;
+  }
+  .footer-social a:hover{color:var(--signal);}
 </style>
 </head>
 <body>
@@ -343,6 +349,12 @@
 <footer>
   <div class="wrap">
     <span class="mono">© 2026 Andreas · Athens, Greece</span>
+    <div class="footer-social">
+      <a href="https://www.linkedin.com/in/andreas-agent-architect" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Andrea-Andreas" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/anderiya_anderiyas" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/SuccessMatrix369" target="_blank" rel="noopener">Facebook</a>
+    </div>
     <span class="mono">andreas@andreas-agent.com</span>
   </div>
 </footer>
@@ -511,7 +523,7 @@
       output.innerHTML =
         '<span class="ok">✓ SEQUENCE COMPLETE</span><br>' +
         'Illustrative run — in the live system, this produces a real, tailored proposal PDF for ' +
-        escapeHtml(name) + ', generated from that company\u2019s actual public information.';
+        escapeHtml(name) + ', generated from that company’s actual public information.';
       running = false;
       btn.disabled = false;
     }, cumulative + 400);
