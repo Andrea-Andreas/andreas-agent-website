@@ -493,7 +493,7 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
       <div><label for="fMsg" data-t="lMsg">What would you like to achieve? (optional)</label><textarea id="fMsg"></textarea></div>
       <div class="f2">
         <div><label for="fDate" data-t="lDate">Preferred day (optional)</label><input id="fDate" type="date"></div>
-        <div><label for="fTime" data-t="lTime">Preferred time (optional)</label><input id="fTime" type="time"></div>
+        <div><label for="fTime" data-t="lTime">Preferred time (optional)</label><select id="fTime" disabled></select></div>
       </div>
       <p class="gnote" id="hrsNote"></p>
       <div class="err" id="err" role="alert"></div>
@@ -614,7 +614,7 @@ el:{nav1:"Υπηρεσίες",nav2:"Πώς λειτουργεί",nav3:"Επικ�
 };
 
 /* ---------- texts of the original site ---------- */
-Object.assign(T.en,{hrsAll:"all day",hrsGen:"Andreas answers (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027. Choose a day and time inside these hours.",
+Object.assign(T.en,{tmFirst:"Choose a date first",tmAny:"Any time (Andreas confirms)",tmClosed:"No answers on this day",hrsAll:"all day",hrsGen:"Andreas answers (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027. Choose a day and time inside these hours.",
  hrsOn:(d,t)=>"On "+d+" Andreas answers "+t+" (Athens time).",hrsClosed:d=>"On "+d+" Andreas does not answer (Sunday).",
  errHours:"Please choose a day and time inside Andreas's answering hours (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027.",offerT:"Holiday offer: an advanced website design course in just 5 hours, with support, from zero to building your first site, at an unbelievable price for Christmas and the start of the New Year. Limited capacity. Elizabeth will guide you with the details.",offerB:"Ask Elizabeth",fNote:"By sending, you agree that Andreas Agent may save these details to follow up your request.",chSub:"Assistant of Andreas Agent",chPh:"Write your question",chSend:"Send",chClose:"Close chat",chLabel:"Chat with Elizabeth",brandLine:"Today wins.",promo:"Christmas and New Year gift: 50% off until the end of January.",
  qNote:"To ask about the price of any service, talk to our assistant Elizabeth, who will give you the information you need so that we can enter the next conversations with full transparency. Prices are also not always fixed, because we would like to be a family and grow together.",
@@ -657,7 +657,7 @@ Object.assign(T.en,{hrsAll:"all day",hrsGen:"Andreas answers (Athens time): Mond
   ["Facebook","Page messages and leads, answered and organised."],
   ["Slack","Alerts and daily summaries delivered to your team channel."],
   ["Notion","Notes, tasks and client records kept tidy automatically."]]});
-Object.assign(T.el,{hrsAll:"όλη την ημέρα",hrsGen:"Ο Andreas απαντά (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027. Διάλεξε ημέρα και ώρα μέσα σε αυτές τις ώρες.",
+Object.assign(T.el,{tmFirst:"Διάλεξε πρώτα ημερομηνία",tmAny:"Οποιαδήποτε ώρα (επιβεβαιώνει ο Andreas)",tmClosed:"Δεν υπάρχουν απαντήσεις αυτή την ημέρα",hrsAll:"όλη την ημέρα",hrsGen:"Ο Andreas απαντά (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027. Διάλεξε ημέρα και ώρα μέσα σε αυτές τις ώρες.",
  hrsOn:(d,t)=>"Στις "+d+" ο Andreas απαντά "+t+" (ώρα Αθήνας).",hrsClosed:d=>"Στις "+d+" ο Andreas δεν απαντά (Κυριακή).",
  errHours:"Διάλεξε ημέρα και ώρα μέσα στις ώρες απάντησης του Andreas (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027.",offerT:"Προσφορά γιορτών: προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας μόλις σε 5 ώρες, με υποστήριξη, από το μηδέν μέχρι το χτίσιμο της πρώτης σου ιστοσελίδας, σε απίστευτη τιμή για τα Χριστούγεννα και την αρχή της νέας χρονιάς. Περιορισμένη χωρητικότητα. Η Elizabeth θα σε καθοδηγήσει με τις λεπτομέρειες.",offerB:"Ρώτα την Elizabeth",fNote:"Στέλνοντας, συμφωνείς ότι ο Andreas Agent μπορεί να αποθηκεύσει αυτά τα στοιχεία για την παρακολούθηση του αιτήματός σου.",chSub:"Βοηθός του Andreas Agent",chPh:"Γράψε την ερώτησή σου",chSend:"Αποστολή",chClose:"Κλείσιμο συνομιλίας",chLabel:"Συνομιλία με την Elizabeth",brandLine:"Το σήμερα κερδίζει.",promo:"Δώρο Χριστουγέννων και Πρωτοχρονιάς: έκπτωση 50% έως το τέλος Ιανουαρίου.",
  qNote:"Για να ρωτήσεις την τιμή οποιασδήποτε υπηρεσίας, μίλησε με τη βοηθό μας Elizabeth, που θα σου δώσει τις πληροφορίες που χρειάζεσαι, ώστε να μπούμε στις επόμενες συζητήσεις με πλήρη διαφάνεια. Οι τιμές επίσης δεν είναι πάντα σταθερές, γιατί θέλουμε να είμαστε οικογένεια και να μεγαλώνουμε μαζί.",
@@ -830,7 +830,18 @@ function hoursProblem(ds,ts){
   if(ts&&!h.all){ const q=ts.split(":").map(Number), m=q[0]*60+q[1]; if(m<h.from||m>h.to) return T[lang].errHours }
   return "";
 }
+function fillTimes(){
+  const D=T[lang], sel=$("#fTime"); if(!sel) return; const keep=sel.value, ds=$("#fDate").value, h=hoursFor(ds);
+  const hhmm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+  sel.innerHTML=""; const add=(v,t)=>{const o=document.createElement("option"); o.value=v; o.textContent=t; sel.appendChild(o)};
+  if(!ds){ add("",D.tmFirst); sel.disabled=true; return }
+  if(h===null){ add("",D.tmAny); sel.disabled=false; return }          /* a date with no published hours: any time, Andreas confirms */
+  if(h.closed){ add("",D.tmClosed); sel.disabled=true; return }
+  add("","—"); const step=h.all?30:15; for(let m=h.from;m<=(h.all?1410:h.to);m+=step) add(hhmm(m),hhmm(m));
+  sel.disabled=false; if([...sel.options].some(o=>o.value===keep)) sel.value=keep;
+}
 function hoursNote(){
+  fillTimes();
   const D=T[lang], el=$("#hrsNote"); if(!el) return; const ds=$("#fDate").value, h=hoursFor(ds);
   el.textContent=(!ds||h===null)?D.hrsGen:h.closed?D.hrsClosed(ds):D.hrsOn(ds,h.all?D.hrsAll:h.txt);
 }
