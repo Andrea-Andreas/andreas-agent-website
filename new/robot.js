@@ -144,7 +144,7 @@ function bend(sm,wk,br){
 
 /* =====================  WHERE IS THE PAGE EMPTY?  ===================== */
 const TEXT=".hero-t h1,.hero-t h2,.hero-t p,h2,.sec-p,.where .tag,.where .note,.place h3,.place p,.split p,.big,.fine,.scrollhint";
-const BOX="#promo,.qbox,.hd .logo,.hd .nav,.hd-r,.cta .btn,.split .btn,.rows,.group,.side,.ib,.card,.steps,#form,.pipe,.cols,.soc,.chat .fab,.chatw:not([hidden]),.bubble:not(.off),.cookie:not(.gone),.bar.on";
+const BOX="#promo,.offer,.qbox,.hd .logo,.hd .nav,.hd-r,.cta .btn,.split .btn,.rows,.group,.side,.ib,.card,.steps,#form,.pipe,.cols,.soc,.chat .fab,.chatw:not([hidden]),.bubble:not(.off),.cookie:not(.gone),.bar.on";
 function obstacles(){
   const out=[], W=innerWidth, H=innerHeight;
   const push=r=>{if(r.width&&r.height&&r.bottom>0&&r.top<H&&r.right>0&&r.left<W) out.push(r)};
