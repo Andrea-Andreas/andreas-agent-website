@@ -18,6 +18,7 @@
  --violet:#8f63ff; --magenta:#ff4fb8; --cyan:#45e3ff; --gold:#ffc773;
  --glass:rgba(18,11,42,.62); --edge:rgba(176,156,255,.22);
  --font:"Geologica",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --pb:32px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -34,10 +35,13 @@ h1,h2,h3{font-variation-settings:"SHRP" 100;line-height:1.08;letter-spacing:-.02
 section{padding:110px 0}
 
 /* header */
-.hd{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 32px;transition:background .3s}
+.promo{position:fixed;inset:0 0 auto 0;height:var(--pb);z-index:41;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;background:#ffc400;color:#1b1300;font-size:14px;font-weight:600;line-height:1.15;letter-spacing:.01em}
+.hd{position:fixed;inset:var(--pb) 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 32px;transition:background .3s}
 .hd.solid{background:rgba(5,3,15,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
 .logo svg{width:18px;height:18px;fill:var(--gold)}
+.lt{display:flex;flex-direction:column;line-height:1.1}
+.lt small{font-size:12px;font-weight:500;color:var(--gold);letter-spacing:.04em;margin-top:2px}
 .nav{display:flex;gap:28px;font-weight:400;font-size:15px}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--ink)}
@@ -67,6 +71,7 @@ section{padding:110px 0}
 .hero-t p{margin-top:12px;color:var(--muted);font-size:15px}
 .hero-l{left:32px}
 .hero-r{right:32px;top:calc(50% - 110px);transform:none;text-align:right}
+.hero-t.hero-r h2{font-size:clamp(20px,1.95vw,28px);font-weight:600;line-height:1.38}
 .scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;text-shadow:none}
 .cta .btn{padding:12px 20px}
@@ -83,7 +88,7 @@ section{padding:110px 0}
 .row.vip .m{font-weight:700;color:var(--gold)}
 .where .tag{font-size:clamp(40px,5.2vw,76px);font-weight:300;line-height:1.05;padding:0 32px;text-shadow:0 2px 20px rgba(5,3,15,.95)}
 .place{text-align:center;padding:110px 16px 70px;text-shadow:0 2px 24px rgba(5,3,15,.95)}
-.place h3{font-size:clamp(72px,16vw,250px);font-weight:700;line-height:.95;will-change:transform}
+.place h3{font-size:clamp(58px,16vw,250px);font-weight:700;line-height:.95;will-change:transform}
 .place p{font-size:16px;margin:20px auto 0;max-width:60ch}
 .where .note{text-align:center;margin-top:70px;color:var(--muted);padding:0 24px}
 .split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -92,9 +97,20 @@ section{padding:110px 0}
 .pipe text{font-family:var(--font);font-size:15px;font-weight:600;fill:var(--ink)}
 .pipe .dash{stroke-dasharray:3 7;animation:dash 14s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-200}}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+.pipe .spark{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #8f63ff)}
+.pipe .nd .co{fill:#05030f;stroke:var(--c);stroke-width:2;animation:ndCore 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.pipe .nd .hl{fill:var(--c);opacity:0;animation:ndHalo 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.pipe .nd{transform-box:fill-box}
+.pipe #pipeLabels text{animation:ndText 6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes ndCore{0%,32%,100%{fill:#05030f;stroke-opacity:.45}6%,16%{fill:var(--c);stroke-opacity:1}}
+@keyframes ndHalo{0%,32%,100%{opacity:0}6%,16%{opacity:.95}}
+@keyframes ndText{0%,32%,100%{opacity:.5}6%,16%{opacity:1}}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:32px;margin-top:56px}
+.cards .card{grid-column:span 2}
+.cards .card:nth-child(4){grid-column:2/4}
+.cards .card:nth-child(5){grid-column:4/6}
 .card .ph{aspect-ratio:1/1.05;background:linear-gradient(180deg,rgba(45,29,96,.8),rgba(18,11,42,.8));border:1px solid var(--edge);border-radius:26px;display:grid;place-items:center;overflow:hidden}
-.card .ph svg{width:62%;height:auto;filter:drop-shadow(0 0 18px rgba(143,99,255,.8))}
+.card .ph{aspect-ratio:1/1}.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .card h3{font-size:32px;font-weight:600;margin-top:18px}
 .card p{color:var(--muted);font-size:15px}
 .intro{overflow:hidden;padding:120px 0 90px}
@@ -149,6 +165,8 @@ h2{font-size:clamp(34px,4.6vw,60px);font-weight:650}
 .count{color:var(--muted);font-size:14px;margin-bottom:16px;min-height:46px}
 .side .btn{width:100%}
 
+/* price note above "How it works" */
+.qbox{background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:26px 30px;margin-bottom:56px;font-size:18px;line-height:1.7;font-weight:400;max-width:900px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 /* steps */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px;counter-reset:s;background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:40px 28px 28px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 h2,.sec-p{text-shadow:0 2px 20px rgba(5,3,15,.95)}
@@ -203,7 +221,42 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
 .copy p{font-size:13.5px;line-height:1.7}
 
 /* floating */
-.fab{width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:auto}
+.fab{position:relative;width:84px;height:84px;padding:0;border-radius:50%;border:0;cursor:pointer;background:#120b2a;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 0 3px #fff;pointer-events:auto;transition:filter .2s,transform .2s}
+.fab img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 26%}
+/* alarm-like halo: two rings spread outwards one after the other, the glow breathes, and the icon gives a small shake now and then */
+.fab::before,.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #ff4fb8;opacity:0;pointer-events:none;animation:fabRing 1.9s ease-out infinite}
+.fab::after{border-color:#ffc773;animation-delay:.95s}
+.fab{animation:fabGlow 1.9s ease-in-out infinite,fabShake 5s ease-in-out infinite}
+@keyframes fabRing{0%{transform:scale(.9);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+@keyframes fabGlow{0%,100%{box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 0 3px #fff,0 0 18px 4px rgba(255,79,184,.55)}50%{box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 0 3px #fff,0 0 38px 14px rgba(255,79,184,.9)}}
+@keyframes fabShake{0%,76%,100%{transform:none}80%{transform:rotate(-9deg) scale(1.06)}84%{transform:rotate(8deg) scale(1.06)}88%{transform:rotate(-6deg)}92%{transform:rotate(4deg)}}
+.fab[aria-expanded="true"],.fab:hover{animation:none}
+.fab[aria-expanded="true"]::before,.fab[aria-expanded="true"]::after,.fab:hover::before,.fab:hover::after{display:none}
+.fab:hover{filter:brightness(1.12);transform:scale(1.05)}
+.chatw{position:fixed;right:20px;bottom:128px;z-index:46;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100svh - 160px));display:flex;flex-direction:column;background:#120b2a;border:1px solid var(--edge);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden;transform-origin:100% 100%;animation:chIn .22s ease-out}
+.chatw[hidden]{display:none}
+@keyframes chIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.ch-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--edge);background:linear-gradient(100deg,rgba(106,61,240,.4),rgba(217,49,143,.28))}
+.ch-h img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid rgba(255,255,255,.3);flex:none}
+.ch-h b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.ch-h span{font-size:12.5px;color:var(--muted)}
+.ch-x{margin-left:auto;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--edge);background:transparent;cursor:pointer;font-size:20px;line-height:1}
+.ch-l{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cm{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;font-weight:400;overflow-wrap:anywhere}
+.cm.bot{background:rgba(255,255,255,.09);border-bottom-left-radius:4px;align-self:flex-start}
+.cm.me{background:linear-gradient(100deg,#6a3df0,#d9318f);border-bottom-right-radius:4px;align-self:flex-end}
+.cm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cm .acts button,.ch-q button{border:1px solid var(--edge);border-radius:999px;background:rgba(5,3,15,.5);padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s}
+.cm .acts button:hover,.ch-q button:hover{border-color:var(--cyan);background:rgba(69,227,255,.1)}
+.cm.typing{display:flex;gap:5px;padding:14px 16px}
+.cm.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tp 1s infinite ease-in-out}
+.cm.typing i:nth-child(2){animation-delay:.15s}.cm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.ch-q{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ch-f input{flex:1;min-width:0;padding:11px 14px;font-size:16px}
+.ch-s{width:46px;height:46px;flex:none;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#6a3df0,#d9318f);display:grid;place-items:center}
+.ch-s svg{width:20px;height:20px}
 .fab svg{width:30px;height:30px}
 .bar{display:none}
 
@@ -217,16 +270,19 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
  .hero-t h1,.hero-t h2{font-size:26px}
  .hero-t p,.scrollhint,.bubble{display:none}
  .hero-t::before{margin-bottom:12px}
- .hero-r{padding-right:76px}
+ .hero-r{padding-right:96px}
+ .hero-t.hero-r h2{font-size:17px;line-height:1.35}
  .row{grid-template-columns:1fr auto;gap:6px 16px;padding:20px 16px}
  .row p{grid-column:1/-1;grid-row:2}
  .row .m{grid-column:2;grid-row:1}
  .row:hover{padding-left:20px}
  .split .wrap{grid-template-columns:1fr}
  .pipe{margin:0 auto}
- .cards{grid-template-columns:1fr;gap:34px}
- .card .ph{aspect-ratio:16/11}.card .ph svg{width:36%}
+ .cards{grid-template-columns:1fr;gap:34px}.cards .card,.cards .card:nth-child(4),.cards .card:nth-child(5){grid-column:auto}
+ .card .ph{aspect-ratio:1/1;max-width:420px;margin:0 auto}
  .cookie{bottom:86px}
+ .chatw{right:12px;bottom:120px;height:min(540px,calc(100svh - 146px))}
+ .fab{width:72px;height:72px}
 }
 @media (max-width:1000px){
  .svc{grid-template-columns:1fr}
@@ -235,12 +291,15 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
  .bar.on{transform:none;visibility:visible}
  .bar .btn{padding:10px 22px}
  .has-bar .chat{bottom:88px}
+ .has-bar .chatw{bottom:196px;height:min(540px,calc(100svh - 226px))}
  .steps{grid-template-columns:1fr 1fr;gap:42px 24px}
  .req{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:640px){
  .wrap{padding:0 16px}
  section{padding:80px 0}
+ :root{--pb:40px}
+ .promo{font-size:12px}
  .hd{padding:12px 12px;gap:8px}
  .logo{font-size:15px;gap:6px}
  .hd-r{gap:8px}
@@ -253,14 +312,15 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
  .group,form{padding:20px 16px}
  .steps{padding:36px 16px 20px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rv{opacity:1;transform:none}.pipe .dash{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rv{opacity:1;transform:none}.pipe .dash{animation:none}.pipe .nd .co,.pipe .nd .hl,.pipe #pipeLabels text{animation:none!important}.pipe .nd .co{fill:var(--c)}.pipe .nd .hl{opacity:.6}.pipe .spark{display:none}.chatw,.cm.typing i,.fab,.fab::before,.fab::after{animation:none}.fab::before,.fab::after{display:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div class="promo" id="promo" data-t="promo">Christmas and New Year gift: 50% off until the end of January.</div>
 
 <header class="hd" id="hd">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.4 11.6L31 16l-11.6 3.4L16 31l-3.4-11.6L1 16l11.6-3.4z"/></svg>Andreas Agent</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3.4 11.6L31 16l-11.6 3.4L16 31l-3.4-11.6L1 16l11.6-3.4z"/></svg><span class="lt">Andreas Agent<small data-t="brandLine">Today wins.</small></span></a>
   <nav class="nav" aria-label="Main">
     <a href="#services" data-t="nav1">Services</a>
     <a href="#agents" data-t="navA">Agents</a>
@@ -292,7 +352,7 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
         <a class="btn" data-wa target="_blank" rel="noopener" data-t="talk">Message me on WhatsApp</a>
       </div>
     </div>
-    <div class="hero-t hero-r"><h2 data-t="h1b">Gmail, Sheets, LinkedIn, CRM.</h2><p data-t="h1bp">Book by form, email or WhatsApp.</p></div>
+    <div class="hero-t hero-r"><h2 data-t="h1b">Gmail, LinkedIn, CRM, Sheets, Website, Bing, Workspace, Outlook, WhatsApp, Instagram, Facebook, Slack, Notion.</h2><p data-t="h1bp">Book by form, email or WhatsApp.</p></div>
     <div class="scrollhint" data-t="scroll">Scroll</div>
   </div>
 </section>
@@ -351,9 +411,17 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
       <a class="btn btn-main" href="#book" data-t="cta2">Book a demo</a>
     </div>
     <svg class="pipe" viewBox="0 0 560 560" role="img" aria-label="Pipeline: lead, research, write, send, reply">
-      <path class="dash" d="M120 70 C 420 90, 120 190, 380 230 S 130 360, 400 400 S 160 500, 300 520" fill="none" stroke="#bdb5e0" stroke-width="1.6"/>
-      <g fill="#ffc773"><circle cx="120" cy="70" r="14"/><circle cx="380" cy="230" r="14"/><circle cx="400" cy="400" r="14"/></g>
-      <g fill="#05030f" stroke="#45e3ff" stroke-width="1.6"><circle cx="270" cy="145" r="14"/><circle cx="215" cy="318" r="14"/><circle cx="300" cy="520" r="14"/></g>
+      <defs><filter id="pglow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+      <path class="dash" id="pipePath" d="M120 70 C 420 90, 120 190, 380 230 S 130 360, 400 400 S 160 500, 300 520" fill="none" stroke="#bdb5e0" stroke-width="1.6"/>
+      <circle class="spark" r="5" fill="#fff"><animateMotion id="pipeSpark" dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#pipePath"/></animateMotion></circle>
+      <g id="pipeNodes">
+        <g class="nd" style="--c:#ffc773" data-x="120" data-y="70"><circle class="hl" cx="120" cy="70" r="20" filter="url(#pglow)"/><circle class="co" cx="120" cy="70" r="14"/></g>
+        <g class="nd" style="--c:#45e3ff" data-x="270" data-y="145"><circle class="hl" cx="270" cy="145" r="20" filter="url(#pglow)"/><circle class="co" cx="270" cy="145" r="14"/></g>
+        <g class="nd" style="--c:#ff4fb8" data-x="380" data-y="230"><circle class="hl" cx="380" cy="230" r="20" filter="url(#pglow)"/><circle class="co" cx="380" cy="230" r="14"/></g>
+        <g class="nd" style="--c:#8f63ff" data-x="215" data-y="318"><circle class="hl" cx="215" cy="318" r="20" filter="url(#pglow)"/><circle class="co" cx="215" cy="318" r="14"/></g>
+        <g class="nd" style="--c:#5cf2a8" data-x="400" data-y="400"><circle class="hl" cx="400" cy="400" r="20" filter="url(#pglow)"/><circle class="co" cx="400" cy="400" r="14"/></g>
+        <g class="nd" style="--c:#ff9a4d" data-x="300" data-y="520"><circle class="hl" cx="300" cy="520" r="20" filter="url(#pglow)"/><circle class="co" cx="300" cy="520" r="14"/></g>
+      </g>
       <g id="pipeLabels"><text x="146" y="62"></text><text x="296" y="140"></text><text x="406" y="226"></text><text x="241" y="313"></text><text x="426" y="396"></text><text x="326" y="526"></text></g>
     </svg>
   </div>
@@ -363,21 +431,23 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
   <div class="wrap">
     <h2 class="h-xl" data-t="tmT">The team</h2>
     <div class="cards">
-      <article class="card rv"><div class="ph">
-        <svg viewBox="0 0 160 180" fill="#f4f1ff"><circle cx="80" cy="64" r="38"/><circle cx="80" cy="64" r="22" fill="#2a1c5c"/><circle cx="80" cy="64" r="8"/><path d="M24 178c0-36 24-58 56-58s56 22 56 58z"/><rect x="78" y="14" width="4" height="22" fill="#2a1c5c"/><rect x="78" y="92" width="4" height="22" fill="#2a1c5c"/></svg></div>
+      <article class="card rv"><div class="ph"><img src="assets/team-scout.webp" alt="Scout, a robot that finds leads and jobs" width="720" height="720" loading="lazy" decoding="async"></div>
         <h3>Scout</h3><p data-t="tm1">Finds leads and jobs</p></article>
-      <article class="card rv"><div class="ph">
-        <svg viewBox="0 0 160 180" fill="#f4f1ff"><path d="M26 178c0-38 24-60 54-60s54 22 54 60z"/><rect x="34" y="20" width="92" height="82" rx="8"/><g fill="#2a1c5c"><rect x="48" y="36" width="64" height="6"/><rect x="48" y="52" width="48" height="6"/><rect x="48" y="68" width="60" height="6"/><rect x="48" y="84" width="30" height="6"/></g></svg></div>
+      <article class="card rv"><div class="ph"><img src="assets/team-scribe.webp" alt="Scribe, a robot that writes emails and CVs" width="720" height="720" loading="lazy" decoding="async"></div>
         <h3>Scribe</h3><p data-t="tm2">Writes emails and CVs</p></article>
-      <article class="card rv"><div class="ph">
-        <svg viewBox="0 0 160 180" fill="#f4f1ff"><path d="M22 178c0-36 26-56 58-56s58 20 58 56z"/><path d="M18 62L142 12 108 112 78 88 56 108 58 80z"/><path d="M58 80L142 12 78 88z" fill="#2a1c5c"/></svg></div>
+      <article class="card rv"><div class="ph"><img src="assets/team-sender.webp" alt="Sender, a robot that sends and follows up" width="720" height="720" loading="lazy" decoding="async"></div>
         <h3>Sender</h3><p data-t="tm3">Sends and follows up</p></article>
+      <article class="card rv"><div class="ph"><img src="assets/team-replier.webp" alt="Responder, a robot that answers your emails" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Responder</h3><p data-t="tm4">Answers your incoming emails</p></article>
+      <article class="card rv"><div class="ph"><img src="assets/team-elizabeth.webp" alt="Elizabeth, the assistant" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Elizabeth</h3><p data-t="tm5">Your assistant for questions and prices</p></article>
     </div>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
+    <p class="qbox" data-t="qNote">To ask about the price of any service, talk to our assistant Elizabeth. She gives you the information you need, so we can enter the next conversations with full transparency. Prices are also not always fixed, because we would like to be a family and grow together.</p>
     <h2 data-t="howH">How it works</h2>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -399,6 +469,7 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
         <div><label for="fName" data-t="lName">Full name</label><input id="fName" type="text" autocomplete="name"></div>
         <div><label for="fCo" data-t="lCo">Company or website (optional)</label><input id="fCo" type="text" autocomplete="organization"></div>
       </div>
+      <div><label for="fMail" data-t="lMail">Email</label><input id="fMail" type="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="fMsg" data-t="lMsg">What would you like to achieve? (optional)</label><textarea id="fMsg"></textarea></div>
       <div class="f2">
         <div><label for="fDate" data-t="lDate">Preferred day (optional)</label><input id="fDate" type="date"></div>
@@ -409,6 +480,7 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
         <button class="btn btn-wa" type="button" id="sendWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M8.8 8.6c.3 2.4 2.7 5 5.2 5.6l1.3-1.3-1.9-1-.8.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.8-1-1.9z" fill="currentColor" stroke="none"/></svg><span data-t="sWa">Send on WhatsApp</span></button>
         <button class="btn btn-light" type="button" id="sendEm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 7 9-7"/></svg><span data-t="sEm">Send by email</span></button>
       </div>
+      <p class="gnote" data-t="fNote">By sending, you agree that Andreas Agent may save these details to follow up your request.</p>
     </form>
   </div>
 </section>
@@ -437,7 +509,13 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
 
 <div class="chat">
   <div class="bubble" id="bubble" data-t="bub">Hi! How can I help you?</div>
-  <a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M8.8 8.6c.3 2.4 2.7 5 5.2 5.6l1.3-1.3-1.9-1-.8.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.8-1-1.9z" fill="currentColor" stroke="none"/></svg></a>
+  <button class="fab" id="chatBtn" type="button" aria-label="Chat with Elizabeth" aria-expanded="false" aria-controls="chatw"><img src="assets/team-elizabeth.webp" alt="" width="84" height="84" decoding="async"></button>
+</div>
+<div class="chatw" id="chatw" role="dialog" aria-label="Chat with Elizabeth" hidden>
+  <div class="ch-h"><img src="assets/team-elizabeth.webp" alt="" width="42" height="42"><div><b>Elizabeth</b><span data-t="chSub">Assistant of Andreas Agent</span></div><button type="button" class="ch-x" id="chatX" aria-label="Close chat">×</button></div>
+  <div class="ch-l" id="chatL" aria-live="polite"></div>
+  <div class="ch-q" id="chatQ"></div>
+  <form class="ch-f" id="chatF" novalidate><input id="chatI" type="text" maxlength="300" autocomplete="off" placeholder="Write your question"><button class="ch-s" id="chatS" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></form>
 </div>
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookies"><span data-t="ck">We use one small cookie to remember your language. Allow it?</span><div><button type="button" class="y" id="ckY" data-t="ckY">Accept</button><button type="button" id="ckN" data-t="ckN">Decline</button></div></div>
 <div class="bar" id="bar"><span data-count></span><a class="btn btn-main" href="#request" data-t="nextS">Continue</a></div>
@@ -464,7 +542,7 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
 (function(){
 "use strict";
 /* leadUrl: the Google Apps Script web app address (ends in /exec) that saves visitor details */
-const CONFIG={wa:"306947682186",email:"anderiyaanderiyas@gmail.com",leadUrl:""};
+const CONFIG={wa:"306947682186",email:"anderiyaanderiyas@gmail.com",leadUrl:"https://script.google.com/macros/s/AKfycbzKvX5z4RnRmZ1bcLb2PoBZLMTJmXlGmXpWUYUvj-fUpKvYAh_bBYjr-esm9Rgb3iCZ1A/exec"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 /* ---------- services: edit this list to change what visitors can pick ---------- */
@@ -515,12 +593,15 @@ el:{nav1:"Υπηρεσίες",nav2:"Πώς λειτουργεί",nav3:"Επικ�
 };
 
 /* ---------- texts of the original site ---------- */
-Object.assign(T.en,{navA:"Agents",navW:"Where we plug in",navT:"The team",cta:"Book a demo",cta2:"Book a demo",
- h1b:"Gmail, Sheets, LinkedIn, CRM.",h1bp:"Book by form, email or WhatsApp.",scroll:"Scroll",
+Object.assign(T.en,{fNote:"By sending, you agree that Andreas Agent may save these details to follow up your request.",chSub:"Assistant of Andreas Agent",chPh:"Write your question",chSend:"Send",chClose:"Close chat",chLabel:"Chat with Elizabeth",brandLine:"Today wins.",promo:"Christmas and New Year gift: 50% off until the end of January.",
+ qNote:"To ask about the price of any service, talk to our assistant Elizabeth, who will give you the information you need so that we can enter the next conversations with full transparency. Prices are also not always fixed, because we would like to be a family and grow together.",
+ lMail:"Email",errMail:"Add a valid email address so we can reply to you.",mMail:"Email",mOne:"Service",
+ navA:"Agents",navW:"Where we plug in",navT:"The team",cta:"Book a demo",cta2:"Book a demo",
+ h1b:"Gmail, LinkedIn, CRM, Sheets, Website, Bing, Workspace, Outlook, WhatsApp, Instagram, Facebook, Slack, Notion.",h1bp:"Book by form, email or WhatsApp.",scroll:"Scroll",
  agT:"Agents",agS:"Eight agents you can switch on. VIP price for every agent.",
  whTag:"Wherever you work.",whNote:"We have no office at this time. Every agent runs in the cloud, inside your own accounts.",
  spH:"Your tools, our agents.",spP:"Choose Gmail, LinkedIn, Google Sheets, your CRM or your website. Tell us the goal and the week you want to start, and we confirm by message.",
- tmT:"The team",tm1:"Finds leads and jobs",tm2:"Writes emails and CVs",tm3:"Sends and follows up",
+ tmT:"The team",tm1:"Finds leads and jobs",tm2:"Writes emails and CVs",tm3:"Sends and follows up",tm4:"Answers your incoming emails",tm5:"Your assistant for questions and prices",
  bkH:"Book a demo",bkP:"Send the form on WhatsApp or by email with your details. We confirm your time by reply.",
  lSvc:"Agent",lPlace:"Where it plugs in",lDate:"Date",lTime:"Time",lName:"Full name",lCo:"Company, website or LinkedIn",
  cHrsV:"Greece, Athens, Koukaki, Falirou 8, ZIP 11742",
@@ -544,13 +625,24 @@ Object.assign(T.en,{navA:"Agents",navW:"Where we plug in",navT:"The team",cta:"B
   ["LinkedIn","Lead and job searches, kept inside the platform's limits."],
   ["CRM","Leads land in your CRM, ready to call."],
   ["Sheets","A plain spreadsheet if that is all you need."],
-  ["Website","A booking form or chat that feeds the same pipeline."]]});
-Object.assign(T.el,{navA:"Agents",navW:"Πού συνδεόμαστε",navT:"Η ομάδα",cta:"Κλείσε demo",cta2:"Κλείσε demo",
- h1b:"Gmail, Sheets, LinkedIn, CRM.",h1bp:"Κράτηση με φόρμα, email ή WhatsApp.",scroll:"Κύλιση",
+  ["Website","A booking form or chat that feeds the same pipeline."],
+  ["Bing","Prospect and company research through Bing as well as Google."],
+  ["Workspace","Gmail, Calendar, Docs and Drive working together as one setup."],
+  ["Outlook","Outreach and follow-up from your Outlook or Microsoft 365 mailbox."],
+  ["WhatsApp","Replies and reminders on the app your customers already use."],
+  ["Instagram","Messages and lead capture from your business profile."],
+  ["Facebook","Page messages and leads, answered and organised."],
+  ["Slack","Alerts and daily summaries delivered to your team channel."],
+  ["Notion","Notes, tasks and client records kept tidy automatically."]]});
+Object.assign(T.el,{fNote:"Στέλνοντας, συμφωνείς ότι ο Andreas Agent μπορεί να αποθηκεύσει αυτά τα στοιχεία για την παρακολούθηση του αιτήματός σου.",chSub:"Βοηθός του Andreas Agent",chPh:"Γράψε την ερώτησή σου",chSend:"Αποστολή",chClose:"Κλείσιμο συνομιλίας",chLabel:"Συνομιλία με την Elizabeth",brandLine:"Το σήμερα κερδίζει.",promo:"Δώρο Χριστουγέννων και Πρωτοχρονιάς: έκπτωση 50% έως το τέλος Ιανουαρίου.",
+ qNote:"Για να ρωτήσεις την τιμή οποιασδήποτε υπηρεσίας, μίλησε με τη βοηθό μας Elizabeth, που θα σου δώσει τις πληροφορίες που χρειάζεσαι, ώστε να μπούμε στις επόμενες συζητήσεις με πλήρη διαφάνεια. Οι τιμές επίσης δεν είναι πάντα σταθερές, γιατί θέλουμε να είμαστε οικογένεια και να μεγαλώνουμε μαζί.",
+ lMail:"Email",errMail:"Πρόσθεσε ένα έγκυρο email για να σου απαντήσουμε.",mMail:"Email",mOne:"Υπηρεσία",
+ navA:"Agents",navW:"Πού συνδεόμαστε",navT:"Η ομάδα",cta:"Κλείσε demo",cta2:"Κλείσε demo",
+ h1b:"Gmail, LinkedIn, CRM, Sheets, Website, Bing, Workspace, Outlook, WhatsApp, Instagram, Facebook, Slack, Notion.",h1bp:"Κράτηση με φόρμα, email ή WhatsApp.",scroll:"Κύλιση",
  agT:"Agents",agS:"Οκτώ agents που ενεργοποιείς όποτε θέλεις. VIP τιμή για κάθε agent.",
  whTag:"Όπου κι αν δουλεύεις.",whNote:"Προς το παρόν δεν έχουμε γραφείο. Κάθε agent τρέχει στο cloud, μέσα στους δικούς σου λογαριασμούς.",
  spH:"Τα εργαλεία σου, οι agents μας.",spP:"Διάλεξε Gmail, LinkedIn, Google Sheets, το CRM ή το site σου. Πες μας τον στόχο και την εβδομάδα που θες να ξεκινήσουμε, και επιβεβαιώνουμε με μήνυμα.",
- tmT:"Η ομάδα",tm1:"Βρίσκει leads και θέσεις",tm2:"Γράφει email και βιογραφικά",tm3:"Στέλνει και κάνει follow-up",
+ tmT:"Η ομάδα",tm1:"Βρίσκει leads και θέσεις",tm2:"Γράφει email και βιογραφικά",tm3:"Στέλνει και κάνει follow-up",tm4:"Απαντά στα εισερχόμενα email σου",tm5:"Η βοηθός σου για ερωτήσεις και τιμές",
  bkH:"Κλείσε demo",bkP:"Στείλε τη φόρμα στο WhatsApp ή με email μαζί με τα στοιχεία σου. Επιβεβαιώνουμε την ώρα με απάντηση.",
  lSvc:"Agent",lPlace:"Πού συνδέεται",lDate:"Ημερομηνία",lTime:"Ώρα",lName:"Ονοματεπώνυμο",lCo:"Εταιρεία, ιστότοπος ή LinkedIn",
  cHrsV:"Ελλάδα, Αθήνα, Κουκάκι, Φαλήρου 8, Τ.Κ. 11742",
@@ -574,7 +666,15 @@ Object.assign(T.el,{navA:"Agents",navW:"Πού συνδεόμαστε",navT:"Η 
   ["LinkedIn","Αναζήτηση leads και θέσεων μέσα στα όρια της πλατφόρμας."],
   ["CRM","Τα leads πέφτουν στο CRM σου, έτοιμα για κλήση."],
   ["Sheets","Ένα απλό φύλλο, αν αυτό είναι το μόνο που χρειάζεσαι."],
-  ["Website","Φόρμα κράτησης ή chat που τροφοδοτεί την ίδια ροή."]]});
+  ["Website","Φόρμα κράτησης ή chat που τροφοδοτεί την ίδια ροή."],
+  ["Bing","Έρευνα πελατών και εταιρειών και μέσω Bing, όχι μόνο Google."],
+  ["Workspace","Gmail, Calendar, Docs και Drive να δουλεύουν μαζί σε ένα στήσιμο."],
+  ["Outlook","Αποστολή και follow-up από το γραμματοκιβώτιο Outlook ή Microsoft 365."],
+  ["WhatsApp","Απαντήσεις και υπενθυμίσεις στην εφαρμογή που ήδη χρησιμοποιούν οι πελάτες σου."],
+  ["Instagram","Μηνύματα και συλλογή leads από το επαγγελματικό σου προφίλ."],
+  ["Facebook","Μηνύματα και leads της σελίδας, οργανωμένα και με απαντήσεις."],
+  ["Slack","Ειδοποιήσεις και καθημερινές περιλήψεις στο κανάλι της ομάδας σου."],
+  ["Notion","Σημειώσεις, εργασίες και φάκελοι πελατών, τακτοποιημένα αυτόματα."]]});
 
 Object.assign(T.en,{gH:"Before you visit",gP:"Leave your name, email and phone number to open the page.",gTel:"Phone number",gRobot:"I'm not a robot",gGo:"Continue",
  gNote:"By continuing you agree that Andreas Agent may save these details and contact you with offers.",gQ:(a,b)=>"One quick check: what is "+a+" + "+b+"?",
@@ -605,8 +705,12 @@ function render(){
   $$("[data-t]").forEach(e=>{if(D[e.dataset.t]!=null) e.textContent=D[e.dataset.t]});
   $("#langFlag").innerHTML=FLAG[lang]; $("#langCode").textContent=lang.toUpperCase();
   $("#rows").innerHTML=D.svc.map((s,i)=>`<div class="row${i===7?" vip":""}"><h3>${s[0]}</h3><p>${s[1]}</p><div class="m">${D.meta[i]}</div></div>`).join("");
-  [["#fSvc",D.svc],["#fPlace",D.places]].forEach(([sel,list])=>{const keep=$(sel).value;
-    $(sel).innerHTML='<option value="">—</option>'+list.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join(""); $(sel).value=keep;});
+  {const keep=$("#fSvc").value;
+   $("#fSvc").innerHTML='<option value="">—</option><optgroup label="'+D.agT+'">'+D.svc.map((s,i)=>`<option value="a${i}">${s[0]}</option>`).join("")+'</optgroup>'
+     +GROUPS.map(g=>`<optgroup label="${g[lang][0]}">`+g.items.map(it=>`<option value="s:${it.id}">${it[lang][0]}</option>`).join("")+'</optgroup>').join("");
+   $("#fSvc").value=keep;}
+  {const keep=$("#fPlace").value;
+   $("#fPlace").innerHTML='<option value="">—</option>'+D.places.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join(""); $("#fPlace").value=keep;}
   $("#places").innerHTML=D.places.map(p=>`<div class="place"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
   $$("#pipeLabels text").forEach((t,i)=>t.textContent=D.pipe[i]);
   placesTick();
@@ -614,7 +718,7 @@ function render(){
     g.items.map(it=>`<button type="button" class="item" data-id="${it.id}" aria-pressed="false"><b>${it[lang][0]}</b><i aria-hidden="true"></i><span>${it[lang][1]}</span></button>`).join("")}</div></div>`).join("");
   $("#steps").innerHTML=D.steps.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
   $$("[data-wa]").forEach(a=>a.href=wa(D.hi));
-  refresh(); if(window.flyTick) window.flyTick();
+  refresh(); if(window.flyTick) window.flyTick(); if(window.chatRefresh) window.chatRefresh();
 }
 
 function refresh(){
@@ -664,6 +768,20 @@ function placesTick(){
 }
 addEventListener("scroll",placesTick,{passive:true}); addEventListener("resize",placesTick);
 
+/* the six tool circles light up one after another, top to bottom, following the travelling spark */
+(function(){
+  const p=$("#pipePath"); if(!p||!p.getTotalLength) return;
+  const L=p.getTotalLength(), N=600, pts=[];
+  for(let k=0;k<=N;k++){const q=p.getPointAtLength(L*k/N); pts.push([q.x,q.y])}
+  const labels=$$("#pipeLabels text");
+  $$("#pipeNodes .nd").forEach((n,i)=>{
+    const x=+n.dataset.x, y=+n.dataset.y; let b=0, bd=1e9;
+    pts.forEach((q,k)=>{const d=(q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y); if(d<bd){bd=d; b=k}});
+    const d=(b/N*4.2-.36).toFixed(2)+"s";
+    n.style.setProperty("--d",d); if(labels[i]) labels[i].style.setProperty("--d",d);
+  });
+})();
+
 /* team cards fade in */
 const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on"); io.unobserve(e.target)}}),{threshold:.15}):null;
 $$(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%3)*120+"ms"; io?io.observe(e):e.classList.add("on")});
@@ -671,25 +789,39 @@ $$(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%3)*120+"ms"; io?io.observe(
 /* ---------- request ---------- */
 function wa(text){return "https://wa.me/"+CONFIG.wa+(text?"?text="+encodeURIComponent(text):"")}
 const now=new Date(); $("#fDate").min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let lastReq=null;
 function compose(){
   const D=T[lang], name=$("#fName").value.trim(), msg=$("#fMsg").value.trim(), co=$("#fCo").value.trim();
   if(!name){$("#err").textContent=D.errName; $("#fName").focus(); return null}
+  const mail=$("#fMail").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){$("#err").textContent=D.errMail; $("#fMail").focus(); return null}
   const agent=$("#fSvc").value, place=$("#fPlace").value;
   if(!picked.length&&!msg&&!agent&&!place){$("#err").textContent=D.errEmpty; $("#fMsg").focus(); return null}
   $("#err").textContent="";
-  const out=[D.hi,""];
-  if(agent) out.push(D.mAgent+": "+D.svc[agent][0]);
+  const out=[D.hi,""]; let agentTxt="";
+  if(agent){
+    if(agent[0]==="a"){agentTxt=D.svc[+agent.slice(1)][0]; out.push(D.mAgent+": "+agentTxt)}
+    else {const it=byId[agent.slice(2)]; agentTxt=GROUPS[it.gi][lang][0]+": "+it[lang][0]; out.push(D.mOne+": "+agentTxt)}
+  }
   if(place) out.push(D.mPlace+": "+D.places[place][0]);
   if(picked.length) out.push(D.mSvc+":",...picked.map(id=>"- "+GROUPS[byId[id].gi][lang][0]+": "+byId[id][lang][0]));
-  out.push(D.mName+": "+name);
+  out.push(D.mName+": "+name, D.mMail+": "+mail);
   if(co) out.push(D.mCo+": "+co);
   if(msg) out.push(D.mMsg+": "+msg);
   const when=[$("#fDate").value,$("#fTime").value].filter(Boolean).join(" ");
   if(when) out.push(D.mWhen+": "+when);
+  lastReq={name:name,email:mail,agent:agentTxt,place:place?D.places[place][0]:"",
+    services:picked.map(id=>GROUPS[byId[id].gi][lang][0]+": "+byId[id][lang][0]),company:co,goal:msg,when:when,lang:lang};
   return out.join("\n");
 }
-$("#sendWa").onclick=()=>{const m=compose(); if(m) ask(wa(m))};
-$("#sendEm").onclick=()=>{const m=compose(); if(m) location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(m)};
+/* every sent request is also saved in the Google Sheet (once CONFIG.leadUrl is set) */
+function track(channel){
+  if(!CONFIG.leadUrl||!lastReq) return;
+  fetch(CONFIG.leadUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(Object.assign({type:"request",channel:channel},lastReq))}).catch(()=>{});
+}
+$("#sendWa").onclick=()=>{const m=compose(); if(m){track("WhatsApp"); ask(wa(m))}};
+$("#sendEm").onclick=()=>{const m=compose(); if(m){track("Email"); ask("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email)+"&su="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(m))}};
 $("#form").addEventListener("submit",e=>e.preventDefault());
 
 /* ---------- visitor details before the social pages ---------- */
@@ -719,11 +851,116 @@ $("#gateForm").addEventListener("submit",e=>{
   window.open(pending,"_blank","noopener");
   if(CONFIG.leadUrl){
     fetch(CONFIG.leadUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({name:name,email:mail,phone:tel,page:pending,lang:lang})}).catch(()=>{});
+      body:JSON.stringify({type:"visitor",name:name,email:mail,phone:tel,page:pending.split("?")[0],lang:lang})}).catch(()=>{});
     try{localStorage.setItem("aa-lead","1")}catch(err){}
   }
   gate.close();
 });
+
+/* ---------- chat with Elizabeth: a small scripted assistant; nothing you type is sent or stored ---------- */
+(function(){
+  const box=$("#chatw"), list=$("#chatL"), chips=$("#chatQ"), form=$("#chatF"), inp=$("#chatI"), btn=$("#chatBtn");
+  if(!box||!btn) return;
+  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ");
+  const said=[]; let started=false, busy=false;
+  /* first match wins; the words cover English and Greek (accents are removed before matching) */
+  const RULES=[
+    ["human",/whatsapp|human|real person|phone|call me|ανθρωπ|τηλεφων|επικοινων/],
+    ["refund",/refund|money back|guarantee|εγγυ|επιστροφ/],
+    ["price",/pric|cost|how much|quote|cheap|expens|fee|pay|vip|negotiat|discount|offer|gift|τιμ|κοστ|ποσο|εκπτωσ|προσφορ|πληρ|διαπραγματ|δωρο/],
+    ["book",/book|demo|meeting|appointment|schedule|ραντεβου|κλεισ/],
+    ["contract",/contract|invoice|receipt|legal|συμβολ|τιμολογ|αποδειξ|νομιμ/],
+    ["tools",/gmail|linkedin|crm|sheets|bing|outlook|slack|notion|instagram|facebook|workspace|integrat|connect|plug|συνδε/],
+    ["website",/website|web site|site|shop|landing|domain|ιστοσελιδ|καταστημα|σαιτ/],
+    ["course",/course|train|learn|teach|lesson|class|σεμιναρ|μαθημα|εκπαιδ|μαθ/],
+    ["agents",/agent|automat|lead|email|cv|job|αυτοματισ|εργασ|βιογραφ|ιτζεντ/],
+    ["services",/service|offer|what do you do|υπηρεσ|τι κανετε/],
+    ["where",/where|office|address|location|athens|που εισ|διευθυνσ|γραφει|αθην/],
+    ["lang",/greek|english|language|ελληνικ|αγγλικ|γλωσσ/],
+    ["thanks",/thank|thx|ευχαριστ/],
+    ["hello",/^(hi|hello|hey|good|γεια|καλημ|καλησπ|χαιρ)/]
+  ];
+  const TX={
+   en:{intro:"Hi, I am Elizabeth, the assistant of Andreas Agent. Ask me about services, agents, prices or booking a demo. This chat does not store what you write.",
+    price:"Every agent has a VIP price, and the exact figure depends on what you need, so I do not quote numbers here. Prices are also not always fixed, because we would like to be a family and grow together. Right now there is a Christmas and New Year gift: 50% off until the end of January. Tell me what you need, or send a demo request, and Andreas confirms the price with you.",
+    refund:"Our prices are competitive and hard to match, and every order comes with a money-back guarantee. You also get a contract, a legal invoice and a receipt.",
+    book:"You can book a demo with the form on this page. Choose a service, add your name and email, and send it on WhatsApp or by email. We confirm the time by reply.",
+    contract:"After we talk, we sign a contract and you receive a legal invoice and receipt. Then we agree on scope, price and dates.",
+    website:"We design every kind of website exactly the way you imagine it, for any person or organisation, with full support that includes your domain and your social connections. If you prefer to build it yourself, there is an intensive five-hour website design course.",
+    course:"We teach you to work with all the AI tools, and we run an intensive five-hour website design course. On request the lessons are intensive: they go straight to what matters and never waste your time.",
+    services:"We offer websites, AI training, AI tools and automation. Choose what you need in the “What do you need?” section and send your request.",
+    where:"Our address is Greece, Athens, Koukaki, Falirou 8, ZIP 11742. We have no office at this time, and every agent runs in the cloud, inside your own accounts.",
+    lang:"The site and the service are in Greek and English.",
+    thanks:"You are welcome. Anything else you would like to know?",
+    hello:"Hello! What would you like to know?",
+    human:"Of course. You can continue with Andreas directly. Before the page opens we ask for your name, email and phone number.",
+    fallback:"I am not sure I understood that. I can help with prices, services, agents and booking a demo, or you can continue with Andreas directly.",
+    tools:D=>"Our agents plug into "+D.places.map(p=>p[0]).join(", ")+", always inside your own accounts.",
+    agents:D=>"There are eight agents: "+D.svc.map(s=>s[0]).join(", ")+". We also build automation agents around your own wishes and needs.",
+    aBook:"Go to Book a demo",aSvc:"Choose services",aWa:"Continue on WhatsApp",aMail:"Continue by email",hand:"Questions from the chat with Elizabeth:",
+    q:[["Prices","price"],["Services","services"],["Agents","agents"],["Book a demo","book"],["Talk to Andreas","human"]]},
+   el:{intro:"Γεια σου, είμαι η Elizabeth, η βοηθός του Andreas Agent. Ρώτησέ με για υπηρεσίες, agents, τιμές ή για κράτηση demo. Αυτή η συνομιλία δεν αποθηκεύει όσα γράφεις.",
+    price:"Κάθε agent έχει VIP τιμή και το ακριβές ποσό εξαρτάται από το τι χρειάζεσαι, γι' αυτό δεν αναφέρω αριθμούς εδώ. Οι τιμές επίσης δεν είναι πάντα σταθερές, γιατί θέλουμε να είμαστε οικογένεια και να μεγαλώνουμε μαζί. Αυτή τη στιγμή υπάρχει δώρο Χριστουγέννων και Πρωτοχρονιάς: έκπτωση 50% έως το τέλος Ιανουαρίου. Πες μου τι χρειάζεσαι ή στείλε αίτημα demo και ο Andreas θα επιβεβαιώσει την τιμή μαζί σου.",
+    refund:"Οι τιμές μας είναι ανταγωνιστικές και δύσκολο να βρεις αλλού, και κάθε παραγγελία συνοδεύεται από εγγύηση επιστροφής χρημάτων. Παίρνεις επίσης συμβόλαιο, νόμιμο τιμολόγιο και απόδειξη.",
+    book:"Μπορείς να κλείσεις demo με τη φόρμα σε αυτή τη σελίδα. Διάλεξε υπηρεσία, πρόσθεσε όνομα και email και στείλ' την στο WhatsApp ή με email. Επιβεβαιώνουμε την ώρα με απάντηση.",
+    contract:"Μετά τη συζήτηση υπογράφουμε συμβόλαιο και παίρνεις νόμιμο τιμολόγιο και απόδειξη. Μετά ορίζουμε αντικείμενο, τιμή και ημερομηνίες.",
+    website:"Σχεδιάζουμε κάθε είδους ιστοσελίδα ακριβώς όπως τη φαντάζεσαι, για κάθε άτομο και οργανισμό, με πλήρη υποστήριξη που περιλαμβάνει το domain και τη σύνδεση με τα κοινωνικά σου δίκτυα. Αν προτιμάς να τη φτιάξεις μόνος σου, υπάρχει εντατικό πεντάωρο σεμινάριο σχεδιασμού ιστοσελίδας.",
+    course:"Σε μαθαίνουμε να δουλεύεις με όλα τα εργαλεία AI και κάνουμε εντατικό πεντάωρο σεμινάριο σχεδιασμού ιστοσελίδας. Κατόπιν αιτήματος τα μαθήματα είναι εντατικά: πάνε κατευθείαν στην ουσία και δεν σπαταλούν τον χρόνο σου.",
+    services:"Προσφέρουμε ιστοσελίδες, εκπαίδευση AI, εργαλεία AI και αυτοματισμούς. Διάλεξε τι χρειάζεσαι στην ενότητα «Τι χρειάζεσαι;» και στείλε το αίτημά σου.",
+    where:"Η διεύθυνσή μας είναι Ελλάδα, Αθήνα, Κουκάκι, Φαλήρου 8, Τ.Κ. 11742. Προς το παρόν δεν έχουμε γραφείο και κάθε agent τρέχει στο cloud, μέσα στους δικούς σου λογαριασμούς.",
+    lang:"Ο ιστότοπος και η υπηρεσία είναι στα ελληνικά και στα αγγλικά.",
+    thanks:"Παρακαλώ. Θες να μάθεις κάτι άλλο;",
+    hello:"Γεια σου! Τι θα ήθελες να μάθεις;",
+    human:"Βεβαίως. Μπορείς να συνεχίσεις απευθείας με τον Andreas. Πριν ανοίξει η σελίδα ζητάμε όνομα, email και τηλέφωνο.",
+    fallback:"Δεν είμαι σίγουρη ότι κατάλαβα. Μπορώ να βοηθήσω με τιμές, υπηρεσίες, agents και κράτηση demo, ή μπορείς να συνεχίσεις απευθείας με τον Andreas.",
+    tools:D=>"Οι agents μας συνδέονται με "+D.places.map(p=>p[0]).join(", ")+", πάντα μέσα στους δικούς σου λογαριασμούς.",
+    agents:D=>"Υπάρχουν οκτώ agents: "+D.svc.map(s=>s[0]).join(", ")+". Φτιάχνουμε επίσης agents αυτοματισμού με βάση τις δικές σου επιθυμίες και ανάγκες.",
+    aBook:"Πήγαινε στο Κλείσε demo",aSvc:"Διάλεξε υπηρεσίες",aWa:"Συνέχεια στο WhatsApp",aMail:"Συνέχεια με email",hand:"Ερωτήσεις από τη συνομιλία με την Elizabeth:",
+    q:[["Τιμές","price"],["Υπηρεσίες","services"],["Agents","agents"],["Κλείσε demo","book"],["Μίλα με τον Andreas","human"]]}
+  };
+  const go=id=>{box.hidden=true; btn.setAttribute("aria-expanded","false"); const t=$(id); if(t) t.scrollIntoView({behavior:"smooth",block:"start"})};
+  const handoff=()=>{const D=T[lang], c=TX[lang], mine=said.slice(-6).map(x=>"- "+x).join("\n").slice(0,700); return D.hi+(mine?"\n\n"+c.hand+"\n"+mine:"")};
+  const ACT={
+    book:c=>[c.aBook,()=>go("#book")],
+    services:c=>[c.aSvc,()=>go("#services")],
+    wa:c=>[c.aWa,()=>ask(wa(handoff()))],
+    mail:c=>[c.aMail,()=>ask("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email)+"&su="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(handoff()))]
+  };
+  const ACTS={price:["book","wa"],refund:["book"],book:["book"],website:["services"],course:["services"],services:["services"],human:["wa","mail"],fallback:["wa","mail"]};
+  function add(cls,text,acts){
+    const d=document.createElement("div"); d.className="cm "+cls; d.textContent=text;
+    if(acts&&acts.length){const w=document.createElement("div"); w.className="acts";
+      acts.forEach(k=>{const [label,fn]=ACT[k](TX[lang]); const b=document.createElement("button"); b.type="button"; b.textContent=label; b.onclick=fn; w.appendChild(b)}); d.appendChild(w)}
+    list.appendChild(d); list.scrollTop=list.scrollHeight; return d;
+  }
+  function reply(key){
+    const c=TX[lang], D=T[lang], v=c[key]||c.fallback, text=typeof v==="function"?v(D):v;
+    busy=true; const t=document.createElement("div"); t.className="cm bot typing"; t.setAttribute("aria-label","…"); t.innerHTML="<i></i><i></i><i></i>"; list.appendChild(t); list.scrollTop=list.scrollHeight;
+    setTimeout(()=>{t.remove(); add("bot",text,ACTS[c[key]?key:"fallback"]); busy=false},520);
+  }
+  function ask1(text,key){
+    if(busy) return; const raw=text.trim(); if(!raw) return;
+    said.push(raw.slice(0,160)); add("me",raw);
+    if(!key){const n=norm(raw); key=(RULES.find(r=>r[1].test(n))||[])[0]||"fallback"}
+    reply(key);
+  }
+  function chipsRender(){
+    chips.innerHTML=""; TX[lang].q.forEach(([label,key])=>{const b=document.createElement("button"); b.type="button"; b.textContent=label; b.onclick=()=>ask1(label,key); chips.appendChild(b)});
+  }
+  function labels(){
+    const D=T[lang]; inp.placeholder=D.chPh; inp.setAttribute("aria-label",D.chPh); $("#chatS").setAttribute("aria-label",D.chSend);
+    $("#chatX").setAttribute("aria-label",D.chClose); btn.setAttribute("aria-label",D.chLabel); box.setAttribute("aria-label",D.chLabel); chipsRender();
+  }
+  function open(on){
+    box.hidden=!on; btn.setAttribute("aria-expanded",String(on)); const bb=$("#bubble"); if(bb) bb.classList.add("off");
+    if(on){ if(!started){started=true; add("bot",TX[lang].intro)} labels(); setTimeout(()=>inp.focus(),60) } else btn.focus();
+  }
+  btn.addEventListener("click",()=>open(box.hidden));
+  $("#chatX").addEventListener("click",()=>open(false));
+  box.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation(); open(false)}});
+  form.addEventListener("submit",e=>{e.preventDefault(); const v=inp.value; inp.value=""; ask1(v)});
+  window.chatRefresh=()=>{labels()};
+})();
 
 Object.assign(T.en,{"inT":"You have found something worth your time.","inLead":"Here is what Andreas Agent does for you, and what you can gain from it.","in1H":"Websites made to your taste","in1P":"We design every kind of website exactly the way you imagine it, for any person or organisation, large or small, with complete support that includes your domain and your social connections.","in2H":"A five-hour course in website design","in2P":"Prefer to build it yourself? Our intensive five-hour course teaches you website design from start to finish, with no time wasted.","in3H":"Every AI tool, made clear","in3P":"We teach you to work with all the AI tools. On request, the lessons are intensive: they go straight to what matters and never waste your time.","in4H":"Automation agents built for you","in4P":"For every person and organisation we build AI automation agents around their own wishes and needs. Whatever in your work is unclear or slow, we put an AI agent and automation there and make it simple.","in5H":"Your private way into AI","in5P":"Here you step into the big world of artificial intelligence privately and without confusion, with modern, up-to-date ideas and ways to earn an income.","in6H":"Fair prices, money back","in6P":"Our prices are fully competitive and hard to match, and every order comes with a money-back guarantee.","in7H":"How to start","in7P":"In the sections below, choose what you need and press Send. We take care of everything else until your request is done. Have a question first? Talk to our chatbot, free of charge."});
 Object.assign(T.el,{"inT":"Βρήκες κάτι που αξίζει τον χρόνο σου.","inLead":"Δες τι κάνει ο Andreas Agent για σένα και τι μπορείς να κερδίσεις από αυτό.","in1H":"Ιστοσελίδες στα μέτρα σου","in1P":"Σχεδιάζουμε κάθε είδους ιστοσελίδα ακριβώς όπως τη φαντάζεσαι, για κάθε άτομο και οργανισμό, μικρό ή μεγάλο, με πλήρη υποστήριξη που περιλαμβάνει το domain και τη σύνδεση με τα κοινωνικά σου δίκτυα.","in2H":"Πεντάωρο σεμινάριο σχεδιασμού ιστοσελίδας","in2P":"Προτιμάς να το φτιάξεις μόνος σου; Το εντατικό πεντάωρο σεμινάριό μας σε μαθαίνει σχεδιασμό ιστοσελίδας από την αρχή ως το τέλος, χωρίς χαμένο χρόνο.","in3H":"Όλα τα εργαλεία AI, με απλά λόγια","in3P":"Σε μαθαίνουμε να δουλεύεις με όλα τα εργαλεία τεχνητής νοημοσύνης. Κατόπιν αιτήματος, τα μαθήματα είναι εντατικά: πάνε κατευθείαν στην ουσία και δεν σπαταλούν τον χρόνο σου.","in4H":"Agents αυτοματισμού φτιαγμένοι για σένα","in4P":"Για κάθε άτομο και οργανισμό φτιάχνουμε agents αυτοματισμού με AI, με βάση τις επιθυμίες και τις ανάγκες τους. Ό,τι στη δουλειά σου είναι ασαφές ή αργό, το απλοποιούμε με έναν AI agent και αυτοματισμό.","in5H":"Η ιδιωτική σου είσοδος στο AI","in5P":"Εδώ μπαίνεις ιδιωτικά στον μεγάλο κόσμο της τεχνητής νοημοσύνης, χωρίς σύγχυση, με σύγχρονες και ενημερωμένες ιδέες για να βγάζεις εισόδημα.","in6H":"Δίκαιες τιμές, επιστροφή χρημάτων","in6P":"Οι τιμές μας είναι πλήρως ανταγωνιστικές και δύσκολο να βρεις αλλού, και κάθε παραγγελία συνοδεύεται από εγγύηση επιστροφής χρημάτων.","in7H":"Πώς ξεκινάς","in7P":"Στις ενότητες παρακάτω διάλεξε τι χρειάζεσαι και πάτα Αποστολή. Τα υπόλοιπα τα αναλαμβάνουμε εμείς, μέχρι να ολοκληρωθεί το αίτημά σου. Έχεις πρώτα μια απορία; Μίλησε δωρεάν με το chatbot μας."});
