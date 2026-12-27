@@ -495,6 +495,7 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
         <div><label for="fDate" data-t="lDate">Preferred day (optional)</label><input id="fDate" type="date"></div>
         <div><label for="fTime" data-t="lTime">Preferred time (optional)</label><input id="fTime" type="time"></div>
       </div>
+      <p class="gnote" id="hrsNote"></p>
       <div class="err" id="err" role="alert"></div>
       <div class="btns">
         <button class="btn btn-wa" type="button" id="sendWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M8.8 8.6c.3 2.4 2.7 5 5.2 5.6l1.3-1.3-1.9-1-.8.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.8-1-1.9z" fill="currentColor" stroke="none"/></svg><span data-t="sWa">Send on WhatsApp</span></button>
@@ -613,7 +614,9 @@ el:{nav1:"Υπηρεσίες",nav2:"Πώς λειτουργεί",nav3:"Επικ�
 };
 
 /* ---------- texts of the original site ---------- */
-Object.assign(T.en,{offerT:"Holiday offer: an advanced website design course in just 5 hours, with support, from zero to building your first site, at an unbelievable price for Christmas and the start of the New Year. Limited capacity. Elizabeth will guide you with the details.",offerB:"Ask Elizabeth",fNote:"By sending, you agree that Andreas Agent may save these details to follow up your request.",chSub:"Assistant of Andreas Agent",chPh:"Write your question",chSend:"Send",chClose:"Close chat",chLabel:"Chat with Elizabeth",brandLine:"Today wins.",promo:"Christmas and New Year gift: 50% off until the end of January.",
+Object.assign(T.en,{hrsAll:"all day",hrsGen:"Andreas answers (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027. Choose a day and time inside these hours.",
+ hrsOn:(d,t)=>"On "+d+" Andreas answers "+t+" (Athens time).",hrsClosed:d=>"On "+d+" Andreas does not answer (Sunday).",
+ errHours:"Please choose a day and time inside Andreas's answering hours (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027.",offerT:"Holiday offer: an advanced website design course in just 5 hours, with support, from zero to building your first site, at an unbelievable price for Christmas and the start of the New Year. Limited capacity. Elizabeth will guide you with the details.",offerB:"Ask Elizabeth",fNote:"By sending, you agree that Andreas Agent may save these details to follow up your request.",chSub:"Assistant of Andreas Agent",chPh:"Write your question",chSend:"Send",chClose:"Close chat",chLabel:"Chat with Elizabeth",brandLine:"Today wins.",promo:"Christmas and New Year gift: 50% off until the end of January.",
  qNote:"To ask about the price of any service, talk to our assistant Elizabeth, who will give you the information you need so that we can enter the next conversations with full transparency. Prices are also not always fixed, because we would like to be a family and grow together.",
  lMail:"Email",errMail:"Add a valid email address so we can reply to you.",mMail:"Email",mOne:"Service",
  navA:"Agents",navW:"Where we plug in",navT:"The team",cta:"Book a demo",cta2:"Book a demo",
@@ -654,7 +657,9 @@ Object.assign(T.en,{offerT:"Holiday offer: an advanced website design course in 
   ["Facebook","Page messages and leads, answered and organised."],
   ["Slack","Alerts and daily summaries delivered to your team channel."],
   ["Notion","Notes, tasks and client records kept tidy automatically."]]});
-Object.assign(T.el,{offerT:"Προσφορά γιορτών: προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας μόλις σε 5 ώρες, με υποστήριξη, από το μηδέν μέχρι το χτίσιμο της πρώτης σου ιστοσελίδας, σε απίστευτη τιμή για τα Χριστούγεννα και την αρχή της νέας χρονιάς. Περιορισμένη χωρητικότητα. Η Elizabeth θα σε καθοδηγήσει με τις λεπτομέρειες.",offerB:"Ρώτα την Elizabeth",fNote:"Στέλνοντας, συμφωνείς ότι ο Andreas Agent μπορεί να αποθηκεύσει αυτά τα στοιχεία για την παρακολούθηση του αιτήματός σου.",chSub:"Βοηθός του Andreas Agent",chPh:"Γράψε την ερώτησή σου",chSend:"Αποστολή",chClose:"Κλείσιμο συνομιλίας",chLabel:"Συνομιλία με την Elizabeth",brandLine:"Το σήμερα κερδίζει.",promo:"Δώρο Χριστουγέννων και Πρωτοχρονιάς: έκπτωση 50% έως το τέλος Ιανουαρίου.",
+Object.assign(T.el,{hrsAll:"όλη την ημέρα",hrsGen:"Ο Andreas απαντά (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027. Διάλεξε ημέρα και ώρα μέσα σε αυτές τις ώρες.",
+ hrsOn:(d,t)=>"Στις "+d+" ο Andreas απαντά "+t+" (ώρα Αθήνας).",hrsClosed:d=>"Στις "+d+" ο Andreas δεν απαντά (Κυριακή).",
+ errHours:"Διάλεξε ημέρα και ώρα μέσα στις ώρες απάντησης του Andreas (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027.",offerT:"Προσφορά γιορτών: προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας μόλις σε 5 ώρες, με υποστήριξη, από το μηδέν μέχρι το χτίσιμο της πρώτης σου ιστοσελίδας, σε απίστευτη τιμή για τα Χριστούγεννα και την αρχή της νέας χρονιάς. Περιορισμένη χωρητικότητα. Η Elizabeth θα σε καθοδηγήσει με τις λεπτομέρειες.",offerB:"Ρώτα την Elizabeth",fNote:"Στέλνοντας, συμφωνείς ότι ο Andreas Agent μπορεί να αποθηκεύσει αυτά τα στοιχεία για την παρακολούθηση του αιτήματός σου.",chSub:"Βοηθός του Andreas Agent",chPh:"Γράψε την ερώτησή σου",chSend:"Αποστολή",chClose:"Κλείσιμο συνομιλίας",chLabel:"Συνομιλία με την Elizabeth",brandLine:"Το σήμερα κερδίζει.",promo:"Δώρο Χριστουγέννων και Πρωτοχρονιάς: έκπτωση 50% έως το τέλος Ιανουαρίου.",
  qNote:"Για να ρωτήσεις την τιμή οποιασδήποτε υπηρεσίας, μίλησε με τη βοηθό μας Elizabeth, που θα σου δώσει τις πληροφορίες που χρειάζεσαι, ώστε να μπούμε στις επόμενες συζητήσεις με πλήρη διαφάνεια. Οι τιμές επίσης δεν είναι πάντα σταθερές, γιατί θέλουμε να είμαστε οικογένεια και να μεγαλώνουμε μαζί.",
  lMail:"Email",errMail:"Πρόσθεσε ένα έγκυρο email για να σου απαντήσουμε.",mMail:"Email",mOne:"Υπηρεσία",
  navA:"Agents",navW:"Πού συνδεόμαστε",navT:"Η ομάδα",cta:"Κλείσε demo",cta2:"Κλείσε demo",
@@ -738,7 +743,7 @@ function render(){
     g.items.map(it=>`<button type="button" class="item" data-id="${it.id}" aria-pressed="false"><b>${it[lang][0]}</b><i aria-hidden="true"></i><span>${it[lang][1]}</span></button>`).join("")}</div></div>`).join("");
   $("#steps").innerHTML=D.steps.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
   $$("[data-wa]").forEach(a=>a.href=wa(D.hi));
-  refresh(); if(window.flyTick) window.flyTick(); if(window.chatRefresh) window.chatRefresh();
+  refresh(); if(window.flyTick) window.flyTick(); if(window.chatRefresh) window.chatRefresh(); if(window.hoursNote) window.hoursNote();
 }
 
 function refresh(){
@@ -809,12 +814,34 @@ $$(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%3)*120+"ms"; io?io.observe(
 /* ---------- request ---------- */
 function wa(text){return "https://wa.me/"+CONFIG.wa+(text?"?text="+encodeURIComponent(text):"")}
 const now=new Date(); $("#fDate").min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+/* Andreas's answering hours (Athens time). Weeks alternate: night 22:30-23:45, then morning 10:00-12:00; Saturday all day; Sunday closed; until 28 Feb 2027. */
+const HRS={start:"2026-12-28",end:"2027-02-28"};
+function weekIdx(ds){ if(!ds||ds<HRS.start||ds>HRS.end) return null; const p=ds.split("-").map(Number); return Math.floor((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(2026,11,28))/6048e5) }
+function hoursFor(ds){
+  const w=weekIdx(ds); if(w===null) return null;
+  const p=ds.split("-").map(Number), dow=new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay();
+  if(dow===0) return {closed:true};
+  if(dow===6) return {all:true,from:0,to:1440};
+  return w%2===0?{txt:"22:30-23:45",from:1350,to:1425}:{txt:"10:00-12:00",from:600,to:720};
+}
+function hoursProblem(ds,ts){
+  if(!ds) return ""; const h=hoursFor(ds); if(h===null) return "";
+  if(h.closed) return T[lang].errHours;
+  if(ts&&!h.all){ const q=ts.split(":").map(Number), m=q[0]*60+q[1]; if(m<h.from||m>h.to) return T[lang].errHours }
+  return "";
+}
+function hoursNote(){
+  const D=T[lang], el=$("#hrsNote"); if(!el) return; const ds=$("#fDate").value, h=hoursFor(ds);
+  el.textContent=(!ds||h===null)?D.hrsGen:h.closed?D.hrsClosed(ds):D.hrsOn(ds,h.all?D.hrsAll:h.txt);
+}
+window.hoursNote=hoursNote;
 let lastReq=null;
 function compose(){
   const D=T[lang], name=$("#fName").value.trim(), msg=$("#fMsg").value.trim(), co=$("#fCo").value.trim();
   if(!name){$("#err").textContent=D.errName; $("#fName").focus(); return null}
   const mail=$("#fMail").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){$("#err").textContent=D.errMail; $("#fMail").focus(); return null}
+  const hp=hoursProblem($("#fDate").value,$("#fTime").value); if(hp){$("#err").textContent=hp; $("#fDate").focus(); return null}
   const agent=$("#fSvc").value, place=$("#fPlace").value;
   if(!picked.length&&!msg&&!agent&&!place){$("#err").textContent=D.errEmpty; $("#fMsg").focus(); return null}
   $("#err").textContent="";
@@ -843,6 +870,8 @@ function track(channel){
 $("#sendWa").onclick=()=>{const m=compose(); if(m){track("WhatsApp"); ask(wa(m))}};
 $("#sendEm").onclick=()=>{const m=compose(); if(m){track("Email"); ask("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email)+"&su="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(m))}};
 $("#form").addEventListener("submit",e=>e.preventDefault());
+["#fDate","#fTime"].forEach(q=>{const e=$(q); e.addEventListener("input",()=>{hoursNote(); $("#err").textContent=""}); e.addEventListener("change",hoursNote)});
+hoursNote();
 
 /* ---------- visitor details before the social pages ---------- */
 const gate=$("#gate"); let pending="", sum=0;
@@ -901,6 +930,7 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     verified:n=>"Thank you, "+n+". Verification is complete. What kind of request do you have, and what is your goal? Please choose one of our services and write its name.",
     rule5:"You can negotiate with Andreas, our leader and manager, through our contact channels (WhatsApp or email). If we can provide that kind of service and have the capacity, he will guide you more fully.",
     regAsk:"Do you agree to register your request, so that Andreas, our leader, answers you at the set time? You choose the day and time in the Book a demo box.",
+    regHours:(a,b)=>"Thank you, your request is registered. Andreas answers at these hours (Athens time): this week Monday to Friday "+a+(b?"; next week Monday to Friday "+b:"")+"; Saturday all day; Sunday closed. Please enter the day and time you prefer, inside these hours, in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
     regDone:"Thank you, your request is registered. Please enter the day and time you prefer in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
     opinionAsk:"Please tell us your opinion or comment about the price, in your own words.",
     opinionThanks:"Thank you. Your opinion is recorded together with your request.",
@@ -926,6 +956,7 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     verified:n=>"Ευχαριστώ, "+n+". Η επαλήθευση ολοκληρώθηκε. Τι είδους αίτημα έχεις και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της.",
     rule5:"Μπορείς να διαπραγματευτείς με τον Andreas, τον leader και διευθυντή μας, μέσω των καναλιών επικοινωνίας μας (WhatsApp ή email). Αν μπορούμε να προσφέρουμε αυτή την υπηρεσία και έχουμε τη χωρητικότητα, θα σε καθοδηγήσει πληρέστερα.",
     regAsk:"Συμφωνείς να καταχωρίσουμε το αίτημά σου, ώστε ο Andreas, ο leader μας, να σου απαντήσει την καθορισμένη ώρα; Την ημέρα και την ώρα τις επιλέγεις στο πλαίσιο Κλείσε demo.",
+    regHours:(a,b)=>"Ευχαριστώ, το αίτημά σου καταχωρίστηκε. Ο Andreas απαντά στις εξής ώρες (ώρα Αθήνας): αυτή την εβδομάδα Δευτέρα έως Παρασκευή "+a+(b?"· την επόμενη εβδομάδα Δευτέρα έως Παρασκευή "+b:"")+"· Σάββατο όλη την ημέρα· Κυριακή κλειστά. Γράψε την ημέρα και την ώρα που προτιμάς, μέσα σε αυτές τις ώρες, στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
     regDone:"Ευχαριστώ, το αίτημά σου καταχωρίστηκε. Γράψε την ημέρα και την ώρα που προτιμάς στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
     opinionAsk:"Γράψε μας τη γνώμη ή το σχόλιό σου για την τιμή, με δικά σου λόγια.",
     opinionThanks:"Ευχαριστώ. Η γνώμη σου καταγράφηκε μαζί με το αίτημά σου.",
@@ -1071,9 +1102,16 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     if(isNo(raw)||isThx(raw)) return toSat();
     other(raw);
   }
+  function hoursMsg(){
+    const c=T0(), t=new Date(); if(t.getDay()===0) t.setDate(t.getDate()+1);
+    const f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+    const w=weekIdx(f(t)); if(w===null) return c.regDone;
+    const n=new Date(t); n.setDate(n.getDate()+7); const k=["22:30-23:45","10:00-12:00"], a=k[w%2], wn=weekIdx(f(n)), b=wn===null?"":k[wn%2];
+    return c.regHours(a,b);
+  }
   function registerNow(yes,comment){
     const c=T0(); rec.registered=yes; if(comment) rec.comment=comment.slice(0,300); flush();
-    stage="more"; talk(yes?[{text:c.regDone,acts:["book"]},{text:c.more}]:[{text:c.opinionThanks},{text:c.more}]);
+    stage="more"; talk(yes?[{text:hoursMsg(),acts:["book"]},{text:c.more}]:[{text:c.opinionThanks},{text:c.more}]);
   }
   function handleRegister(raw){
     const c=T0();
