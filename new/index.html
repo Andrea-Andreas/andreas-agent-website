@@ -173,6 +173,18 @@ h2{font-size:clamp(34px,4.6vw,60px);font-weight:650}
 .offer-b:hover{filter:brightness(1.25)}
 @keyframes offerPulse{0%{box-shadow:0 0 0 0 rgba(255,196,0,.8),0 0 26px 2px rgba(255,196,0,.5)}70%{box-shadow:0 0 0 28px rgba(255,196,0,0),0 0 42px 8px rgba(255,196,0,.28)}100%{box-shadow:0 0 0 0 rgba(255,196,0,0),0 0 26px 2px rgba(255,196,0,.5)}}
 @keyframes offerShake{0%,68%,100%{transform:none}72%{transform:rotate(-14deg)}76%{transform:rotate(12deg)}80%{transform:rotate(-9deg)}84%{transform:rotate(6deg)}88%{transform:rotate(-3deg)}}
+/* Book a demo: answering hours card and day chips */
+.hours{margin-top:28px;max-width:440px;background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:22px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hours h3{font-size:19px;font-weight:600;margin-bottom:12px}
+.hours ul{list-style:none;display:grid;gap:8px}
+.hours li{display:flex;justify-content:space-between;gap:14px;font-size:15px;border-bottom:1px solid var(--edge);padding-bottom:8px}
+.hours li b{font-weight:600}.hours li span{color:var(--gold);font-weight:500;text-align:right}
+.hours p{margin-top:12px;font-size:13px;color:var(--muted)}
+.slot{border:1px solid var(--edge);border-radius:18px;padding:16px;display:grid;gap:12px;background:rgba(5,3,15,.35)}
+.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.dchips button{display:grid;gap:1px;text-align:center;border:1px solid var(--edge);border-radius:14px;background:rgba(5,3,15,.5);padding:8px 12px;cursor:pointer;font-size:13px;line-height:1.25}
+.dchips button b{font-weight:600;font-size:14px}.dchips button span{color:var(--gold)}
+.dchips button:hover,.dchips button.on{border-color:var(--cyan);background:rgba(69,227,255,.12)}
 /* price note above "How it works" */
 .qbox{background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:26px 30px;margin-bottom:56px;font-size:18px;line-height:1.7;font-weight:400;max-width:900px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 /* steps */
@@ -478,6 +490,7 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
     <div>
       <h2 class="h-xl" data-t="bkH">Book a demo</h2>
       <p class="sec-p" data-t="bkP">Send the form on WhatsApp or by email with your details. We confirm your time by reply.</p>
+      <div class="hours" id="hoursCard"></div>
     </div>
     <form id="form" novalidate>
       <div class="f2">
@@ -491,11 +504,15 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
       </div>
       <div><label for="fMail" data-t="lMail">Email</label><input id="fMail" type="email" autocomplete="email" required aria-required="true"></div>
       <div><label for="fMsg" data-t="lMsg">What would you like to achieve? (optional)</label><textarea id="fMsg"></textarea></div>
-      <div class="f2">
-        <div><label for="fDate" data-t="lDate">Preferred day (optional)</label><input id="fDate" type="date"></div>
-        <div><label for="fTime" data-t="lTime">Preferred time (optional)</label><select id="fTime" disabled></select></div>
+      <div class="slot">
+        <span class="lb" data-t="dcT">Next available days</span>
+        <div class="dchips" id="dayChips"></div>
+        <div class="f2">
+          <div><label for="fDate" data-t="lDate">Day</label><input id="fDate" type="date" required aria-required="true"></div>
+          <div><label for="fTime" data-t="lTime">Time (Athens)</label><select id="fTime" disabled required aria-required="true"></select></div>
+        </div>
+        <p class="gnote" id="hrsNote"></p>
       </div>
-      <p class="gnote" id="hrsNote"></p>
       <div class="err" id="err" role="alert"></div>
       <div class="btns">
         <button class="btn btn-wa" type="button" id="sendWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M8.8 8.6c.3 2.4 2.7 5 5.2 5.6l1.3-1.3-1.9-1-.8.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.8-1-1.9z" fill="currentColor" stroke="none"/></svg><span data-t="sWa">Send on WhatsApp</span></button>
@@ -614,7 +631,9 @@ el:{nav1:"Υπηρεσίες",nav2:"Πώς λειτουργεί",nav3:"Επικ�
 };
 
 /* ---------- texts of the original site ---------- */
-Object.assign(T.en,{tmFirst:"Choose a date first",tmAny:"Any time (Andreas confirms)",tmClosed:"No answers on this day",hrsAll:"all day",hrsGen:"Andreas answers (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027. Choose a day and time inside these hours.",
+Object.assign(T.en,{dcT:"Next available days",hcT:"When Andreas answers",hcThis:"This week",hcNext:"Next week",hcMF:"Mon-Fri",hcSat:"Saturday",hcSun:"Sunday",hcClosed:"closed",hcOut:"Andreas confirms the time by reply.",
+ hcFoot:"Athens time. Hours are published until 28 February 2027. Andreas answers at the time you choose; if it changes, we tell you one day before.",
+ errDay:"Please choose a day inside Andreas's answering hours.",errTime:"Please choose a time for that day.",tmFirst:"Choose a date first",tmAny:"Any time (Andreas confirms)",tmClosed:"No answers on this day",hrsAll:"all day",hrsGen:"Andreas answers (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027. Choose a day and time inside these hours.",
  hrsOn:(d,t)=>"On "+d+" Andreas answers "+t+" (Athens time).",hrsClosed:d=>"On "+d+" Andreas does not answer (Sunday).",
  errHours:"Please choose a day and time inside Andreas's answering hours (Athens time): Monday to Friday 22:30-23:45 in one week and 10:00-12:00 in the next, taking turns; Saturday all day; Sunday closed; until 28 February 2027.",offerT:"Holiday offer: an advanced website design course in just 5 hours, with support, from zero to building your first site, at an unbelievable price for Christmas and the start of the New Year. Limited capacity. Elizabeth will guide you with the details.",offerB:"Ask Elizabeth",fNote:"By sending, you agree that Andreas Agent may save these details to follow up your request.",chSub:"Assistant of Andreas Agent",chPh:"Write your question",chSend:"Send",chClose:"Close chat",chLabel:"Chat with Elizabeth",brandLine:"Today wins.",promo:"Christmas and New Year gift: 50% off until the end of January.",
  qNote:"To ask about the price of any service, talk to our assistant Elizabeth, who will give you the information you need so that we can enter the next conversations with full transparency. Prices are also not always fixed, because we would like to be a family and grow together.",
@@ -625,8 +644,8 @@ Object.assign(T.en,{tmFirst:"Choose a date first",tmAny:"Any time (Andreas confi
  whTag:"Wherever you work.",whNote:"We have no office at this time. Every agent runs in the cloud, inside your own accounts.",
  spH:"Your tools, our agents.",spP:"Choose Gmail, LinkedIn, Google Sheets, your CRM or your website. Tell us the goal and the week you want to start, and we confirm by message.",
  tmT:"The team",tm1:"Finds leads and jobs",tm2:"Writes emails and CVs",tm3:"Sends and follows up",tm4:"Answers your incoming emails",tm5:"Your assistant for questions and prices",
- bkH:"Book a demo",bkP:"Send the form on WhatsApp or by email with your details. We confirm your time by reply.",
- lSvc:"Agent",lPlace:"Where it plugs in",lDate:"Date",lTime:"Time",lName:"Full name",lCo:"Company, website or LinkedIn",
+ bkH:"Book a demo",bkP:"Choose a day and time inside Andreas's answering hours, add your details and send on WhatsApp or by email. Andreas answers at that time.",
+ lSvc:"Agent",lPlace:"Where it plugs in",lDate:"Day",lTime:"Time (Athens)",lName:"Full name",lCo:"Company, website or LinkedIn",
  cHrsV:"Greece, Athens, Koukaki, Falirou 8, ZIP 11742",
  fine1:"Results depend on your market and offer; we do not promise replies or job offers.",fine3:"Tomorrow is a lost opportunity. Now is the time.",copyT:"Copyright",copyP:"© 2026 Andreas Agent. All rights reserved. The texts, design, layout, source code and all other original material on this website belong to Andreas Agent and are protected by copyright law in Greece, the European Union and internationally. You may view this website and share its link. You may not copy, reproduce, republish, sell, translate or use any part of it, in whole or in part, for your own or anyone else's purposes, without prior written permission from Andreas Agent. Material that belongs to others stays the property of its owners. This includes the names, logos and trademarks of Gmail, WhatsApp, LinkedIn, Instagram, Facebook and GitHub, which appear only to link to those services. To ask for permission, or to report a use that was not approved, contact us through WhatsApp or Gmail above.",
  bub:"Hi! How can I help you?",ck:"We use one small cookie to remember your language. Allow it?",ckY:"Accept",ckN:"Decline",
@@ -657,7 +676,9 @@ Object.assign(T.en,{tmFirst:"Choose a date first",tmAny:"Any time (Andreas confi
   ["Facebook","Page messages and leads, answered and organised."],
   ["Slack","Alerts and daily summaries delivered to your team channel."],
   ["Notion","Notes, tasks and client records kept tidy automatically."]]});
-Object.assign(T.el,{tmFirst:"Διάλεξε πρώτα ημερομηνία",tmAny:"Οποιαδήποτε ώρα (επιβεβαιώνει ο Andreas)",tmClosed:"Δεν υπάρχουν απαντήσεις αυτή την ημέρα",hrsAll:"όλη την ημέρα",hrsGen:"Ο Andreas απαντά (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027. Διάλεξε ημέρα και ώρα μέσα σε αυτές τις ώρες.",
+Object.assign(T.el,{dcT:"Επόμενες διαθέσιμες ημέρες",hcT:"Πότε απαντά ο Andreas",hcThis:"Αυτή την εβδομάδα",hcNext:"Την επόμενη εβδομάδα",hcMF:"Δευ-Παρ",hcSat:"Σάββατο",hcSun:"Κυριακή",hcClosed:"κλειστά",hcOut:"Ο Andreas επιβεβαιώνει την ώρα με απάντηση.",
+ hcFoot:"Ώρα Αθήνας. Οι ώρες έχουν οριστεί έως 28 Φεβρουαρίου 2027. Ο Andreas απαντά την ώρα που επιλέγεις· αν αλλάξει, σε ενημερώνουμε μία ημέρα πριν.",
+ errDay:"Διάλεξε μια ημέρα μέσα στις ώρες απάντησης του Andreas.",errTime:"Διάλεξε ώρα για εκείνη την ημέρα.",tmFirst:"Διάλεξε πρώτα ημερομηνία",tmAny:"Οποιαδήποτε ώρα (επιβεβαιώνει ο Andreas)",tmClosed:"Δεν υπάρχουν απαντήσεις αυτή την ημέρα",hrsAll:"όλη την ημέρα",hrsGen:"Ο Andreas απαντά (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027. Διάλεξε ημέρα και ώρα μέσα σε αυτές τις ώρες.",
  hrsOn:(d,t)=>"Στις "+d+" ο Andreas απαντά "+t+" (ώρα Αθήνας).",hrsClosed:d=>"Στις "+d+" ο Andreas δεν απαντά (Κυριακή).",
  errHours:"Διάλεξε ημέρα και ώρα μέσα στις ώρες απάντησης του Andreas (ώρα Αθήνας): Δευτέρα έως Παρασκευή 22:30-23:45 τη μία εβδομάδα και 10:00-12:00 την επόμενη, εναλλάξ· Σάββατο όλη την ημέρα· Κυριακή κλειστά· έως 28 Φεβρουαρίου 2027.",offerT:"Προσφορά γιορτών: προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας μόλις σε 5 ώρες, με υποστήριξη, από το μηδέν μέχρι το χτίσιμο της πρώτης σου ιστοσελίδας, σε απίστευτη τιμή για τα Χριστούγεννα και την αρχή της νέας χρονιάς. Περιορισμένη χωρητικότητα. Η Elizabeth θα σε καθοδηγήσει με τις λεπτομέρειες.",offerB:"Ρώτα την Elizabeth",fNote:"Στέλνοντας, συμφωνείς ότι ο Andreas Agent μπορεί να αποθηκεύσει αυτά τα στοιχεία για την παρακολούθηση του αιτήματός σου.",chSub:"Βοηθός του Andreas Agent",chPh:"Γράψε την ερώτησή σου",chSend:"Αποστολή",chClose:"Κλείσιμο συνομιλίας",chLabel:"Συνομιλία με την Elizabeth",brandLine:"Το σήμερα κερδίζει.",promo:"Δώρο Χριστουγέννων και Πρωτοχρονιάς: έκπτωση 50% έως το τέλος Ιανουαρίου.",
  qNote:"Για να ρωτήσεις την τιμή οποιασδήποτε υπηρεσίας, μίλησε με τη βοηθό μας Elizabeth, που θα σου δώσει τις πληροφορίες που χρειάζεσαι, ώστε να μπούμε στις επόμενες συζητήσεις με πλήρη διαφάνεια. Οι τιμές επίσης δεν είναι πάντα σταθερές, γιατί θέλουμε να είμαστε οικογένεια και να μεγαλώνουμε μαζί.",
@@ -668,8 +689,8 @@ Object.assign(T.el,{tmFirst:"Διάλεξε πρώτα ημερομηνία",tmA
  whTag:"Όπου κι αν δουλεύεις.",whNote:"Προς το παρόν δεν έχουμε γραφείο. Κάθε agent τρέχει στο cloud, μέσα στους δικούς σου λογαριασμούς.",
  spH:"Τα εργαλεία σου, οι agents μας.",spP:"Διάλεξε Gmail, LinkedIn, Google Sheets, το CRM ή το site σου. Πες μας τον στόχο και την εβδομάδα που θες να ξεκινήσουμε, και επιβεβαιώνουμε με μήνυμα.",
  tmT:"Η ομάδα",tm1:"Βρίσκει leads και θέσεις",tm2:"Γράφει email και βιογραφικά",tm3:"Στέλνει και κάνει follow-up",tm4:"Απαντά στα εισερχόμενα email σου",tm5:"Η βοηθός σου για ερωτήσεις και τιμές",
- bkH:"Κλείσε demo",bkP:"Στείλε τη φόρμα στο WhatsApp ή με email μαζί με τα στοιχεία σου. Επιβεβαιώνουμε την ώρα με απάντηση.",
- lSvc:"Agent",lPlace:"Πού συνδέεται",lDate:"Ημερομηνία",lTime:"Ώρα",lName:"Ονοματεπώνυμο",lCo:"Εταιρεία, ιστότοπος ή LinkedIn",
+ bkH:"Κλείσε demo",bkP:"Διάλεξε ημέρα και ώρα μέσα στις ώρες απάντησης του Andreas, πρόσθεσε τα στοιχεία σου και στείλε στο WhatsApp ή με email. Ο Andreas θα απαντήσει τότε.",
+ lSvc:"Agent",lPlace:"Πού συνδέεται",lDate:"Ημέρα",lTime:"Ώρα (Αθήνα)",lName:"Ονοματεπώνυμο",lCo:"Εταιρεία, ιστότοπος ή LinkedIn",
  cHrsV:"Ελλάδα, Αθήνα, Κουκάκι, Φαλήρου 8, Τ.Κ. 11742",
  fine1:"Τα αποτελέσματα εξαρτώνται από την αγορά και την προσφορά σου· δεν υποσχόμαστε απαντήσεις ή προσφορές εργασίας.",fine3:"Το αύριο είναι χαμένη ευκαιρία. Το τώρα είναι η στιγμή.",copyT:"Πνευματική ιδιοκτησία",copyP:"© 2026 Andreas Agent. Με επιφύλαξη παντός δικαιώματος. Τα κείμενα, ο σχεδιασμός, η διάταξη, ο πηγαίος κώδικας και κάθε πρωτότυπο υλικό αυτού του ιστότοπου ανήκουν στον Andreas Agent και προστατεύονται από την ελληνική, την ευρωπαϊκή και τη διεθνή νομοθεσία για την πνευματική ιδιοκτησία. Μπορείς να βλέπεις τον ιστότοπο και να μοιράζεσαι τον σύνδεσμό του. Δεν επιτρέπεται η αντιγραφή, αναπαραγωγή, αναδημοσίευση, πώληση, μετάφραση ή χρήση οποιουδήποτε μέρους του, εν όλω ή εν μέρει, για δικό σου ή τρίτου σκοπό, χωρίς προηγούμενη γραπτή άδεια του Andreas Agent. Το υλικό που ανήκει σε άλλους παραμένει περιουσία των κατόχων του. Σε αυτό περιλαμβάνονται τα ονόματα, τα λογότυπα και τα εμπορικά σήματα των Gmail, WhatsApp, LinkedIn, Instagram, Facebook και GitHub, που εμφανίζονται μόνο για σύνδεση με τις υπηρεσίες τους. Για άδεια ή για να αναφέρεις χρήση που δεν εγκρίθηκε, επικοινώνησε μαζί μας μέσω WhatsApp ή Gmail παραπάνω.",fine2:"",
  bub:"Γεια! Πώς μπορώ να βοηθήσω;",ck:"Χρησιμοποιούμε ένα μικρό cookie για να θυμόμαστε τη γλώσσα σου. Το επιτρέπεις;",ckY:"Αποδοχή",ckN:"Απόρριψη",
@@ -825,9 +846,10 @@ function hoursFor(ds){
   return w%2===0?{txt:"22:30-23:45",from:1350,to:1425}:{txt:"10:00-12:00",from:600,to:720};
 }
 function hoursProblem(ds,ts){
-  if(!ds) return ""; const h=hoursFor(ds); if(h===null) return "";
+  if(!ds) return T[lang].errDay; const h=hoursFor(ds); if(h===null) return "";
   if(h.closed) return T[lang].errHours;
-  if(ts&&!h.all){ const q=ts.split(":").map(Number), m=q[0]*60+q[1]; if(m<h.from||m>h.to) return T[lang].errHours }
+  if(!ts) return T[lang].errTime;
+  if(!h.all){ const q=ts.split(":").map(Number), m=q[0]*60+q[1]; if(m<h.from||m>h.to) return T[lang].errHours }
   return "";
 }
 function fillTimes(){
@@ -840,8 +862,32 @@ function fillTimes(){
   add("","—"); const step=h.all?30:15; for(let m=h.from;m<=(h.all?1410:h.to);m+=step) add(hhmm(m),hhmm(m));
   sel.disabled=false; if([...sel.options].some(o=>o.value===keep)) sel.value=keep;
 }
+function ymd(x){ return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0") }
+function renderHoursCard(){
+  const D=T[lang], el=$("#hoursCard"); if(!el) return;
+  const t=new Date(); if(t.getDay()===0) t.setDate(t.getDate()+1);
+  const w=weekIdx(ymd(t)), k=["22:30-23:45","10:00-12:00"]; let h="<h3>"+D.hcT+"</h3><ul>";
+  if(w===null) h+="<li><b>"+D.hcOut+"</b></li>";
+  else {
+    const n=new Date(t); n.setDate(n.getDate()+7); const wn=weekIdx(ymd(n));
+    h+="<li><b>"+D.hcThis+"</b><span>"+D.hcMF+" "+k[w%2]+"</span></li>";
+    if(wn!==null) h+="<li><b>"+D.hcNext+"</b><span>"+D.hcMF+" "+k[wn%2]+"</span></li>";
+    h+="<li><b>"+D.hcSat+"</b><span>"+D.hrsAll+"</span></li><li><b>"+D.hcSun+"</b><span>"+D.hcClosed+"</span></li>";
+  }
+  el.innerHTML=h+"</ul><p>"+D.hcFoot+"</p>";
+}
+function renderDayChips(){
+  const box=$("#dayChips"); if(!box) return; box.innerHTML=""; const cur=$("#fDate").value; let d=new Date(), made=0;
+  for(let i=0;i<14&&made<6;i++){
+    d=new Date(); d.setDate(d.getDate()+1+i); const ds=ymd(d), h=hoursFor(ds); if(!h||h.closed) continue;
+    const b=document.createElement("button"); b.type="button"; if(ds===cur) b.className="on";
+    b.innerHTML="<b>"+d.toLocaleDateString(lang==="el"?"el-GR":"en-GB",{weekday:"short",day:"numeric",month:"short"})+"</b><span>"+(h.all?T[lang].hrsAll:h.txt)+"</span>";
+    b.onclick=()=>{const e=$("#fDate"); e.value=ds; e.dispatchEvent(new Event("input",{bubbles:true})); $("#err").textContent=""; setTimeout(()=>$("#fTime").focus(),30)};
+    box.appendChild(b); made++;
+  }
+}
 function hoursNote(){
-  fillTimes();
+  fillTimes(); renderHoursCard(); renderDayChips();
   const D=T[lang], el=$("#hrsNote"); if(!el) return; const ds=$("#fDate").value, h=hoursFor(ds);
   el.textContent=(!ds||h===null)?D.hrsGen:h.closed?D.hrsClosed(ds):D.hrsOn(ds,h.all?D.hrsAll:h.txt);
 }
@@ -866,7 +912,7 @@ function compose(){
   out.push(D.mName+": "+name, D.mMail+": "+mail);
   if(co) out.push(D.mCo+": "+co);
   if(msg) out.push(D.mMsg+": "+msg);
-  const when=[$("#fDate").value,$("#fTime").value].filter(Boolean).join(" ");
+  const when=[$("#fDate").value,$("#fTime").value].filter(Boolean).join(" ")+($("#fDate").value&&$("#fTime").value?(lang==="el"?" (ώρα Αθήνας)":" (Athens time)"):"");
   if(when) out.push(D.mWhen+": "+when);
   lastReq={name:name,email:mail,agent:agentTxt,place:place?D.places[place][0]:"",
     services:picked.map(id=>GROUPS[byId[id].gi][lang][0]+": "+byId[id][lang][0]),company:co,goal:msg,when:when,lang:lang};
@@ -937,9 +983,14 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     step2:"For the second step, to verify your identity, please write your email address and your phone number. By sending them you agree that Andreas Agent may save them to follow up with you.",
     needPhone:"Thank you. I still need your phone number, digits only (add the country code if you have it).",
     needEmail:"Thank you. I still need your email address.",
-    reqAsk:"What are you interested in, and what is your goal? Please choose one of our services and write its name, and I will give you its price.",
-    verified:n=>"Thank you, "+n+". Verification is complete. What are you interested in, and what is your goal? Please choose one of our services and write its name, and I will give you its price.",
+    reqAsk:"What kind of request do you have, and what is your goal? Please choose one of our services and write its name.",
+    verified:n=>"Thank you, "+n+". Verification is complete. What kind of request do you have, and what is your goal? Please choose one of our services and write its name.",
     rule5:"You can negotiate with Andreas, our leader and manager, through our contact channels (WhatsApp or email). If we can provide that kind of service and have the capacity, he will guide you more fully.",
+    regAsk:"Do you agree to register your request, so that Andreas, our leader, answers you at the set time? You choose the day and time in the Book a demo box.",
+    regHours:(a,b)=>"Thank you, your request is registered. Andreas answers at these hours (Athens time): this week Monday to Friday "+a+(b?"; next week Monday to Friday "+b:"")+"; Saturday all day; Sunday closed. Please enter the day and time you prefer, inside these hours, in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
+    regDone:"Thank you, your request is registered. Please enter the day and time you prefer in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
+    opinionAsk:"Please tell us your opinion or comment about the price, in your own words.",
+    opinionThanks:"Thank you. Your opinion is recorded together with your request.",
     more:"Do you need any other guidance?",
     sat:"Were you satisfied with this chat and our support services?",
     scoreAsk:"Thank you. To help us improve our support, please rate it from 1 to 10.",
@@ -949,7 +1000,7 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     goodbye:n=>"Thank you very much, "+n+"! Goodbye, and have a good time.",
     stop:"Please follow the rules properly, so that we can improve our services and carry on. Not answering is considered by us as disregard for the specialist staff of the site. This chat is now stopped.",
     remind:"Please finish the previous topic first: answer the question below and complete the chat. Without that, I cannot continue.",
-    ended:"This chat has ended",aWa:"Continue on WhatsApp",aMail:"Continue by email",
+    ended:"This chat has ended",aWa:"Continue on WhatsApp",aMail:"Continue by email",aBook:"Open Book a demo",
     hand:"Services asked about in the chat with Elizabeth:",lblPhone:"Phone",yes:"Yes",no:"No"},
    el:{intro:"Γεια σου και καλώς ήρθες! Είμαι η Elizabeth, η βοηθός του Andreas Agent. Πώς σε λένε;",
     greetAsk:"Γεια σου! Για να ξεκινήσουμε, πώς σε λένε;",
@@ -958,9 +1009,14 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     step2:"Για το δεύτερο βήμα, για να επαληθεύσουμε την ταυτότητά σου, γράψε το email και τον αριθμό τηλεφώνου σου. Στέλνοντάς τα συμφωνείς ότι ο Andreas Agent μπορεί να τα αποθηκεύσει για να επικοινωνήσει μαζί σου.",
     needPhone:"Ευχαριστώ. Χρειάζομαι ακόμα τον αριθμό τηλεφώνου σου, μόνο αριθμούς (πρόσθεσε τον κωδικό χώρας).",
     needEmail:"Ευχαριστώ. Χρειάζομαι ακόμα τη διεύθυνση email σου.",
-    reqAsk:"Τι σε ενδιαφέρει και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της, και θα σου πω την τιμή της.",
-    verified:n=>"Ευχαριστώ, "+n+". Η επαλήθευση ολοκληρώθηκε. Τι σε ενδιαφέρει και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της, και θα σου πω την τιμή της.",
+    reqAsk:"Τι είδους αίτημα έχεις και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της.",
+    verified:n=>"Ευχαριστώ, "+n+". Η επαλήθευση ολοκληρώθηκε. Τι είδους αίτημα έχεις και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της.",
     rule5:"Μπορείς να διαπραγματευτείς με τον Andreas, τον leader και διευθυντή μας, μέσω των καναλιών επικοινωνίας μας (WhatsApp ή email). Αν μπορούμε να προσφέρουμε αυτή την υπηρεσία και έχουμε τη χωρητικότητα, θα σε καθοδηγήσει πληρέστερα.",
+    regAsk:"Συμφωνείς να καταχωρίσουμε το αίτημά σου, ώστε ο Andreas, ο leader μας, να σου απαντήσει την καθορισμένη ώρα; Την ημέρα και την ώρα τις επιλέγεις στο πλαίσιο Κλείσε demo.",
+    regHours:(a,b)=>"Ευχαριστώ, το αίτημά σου καταχωρίστηκε. Ο Andreas απαντά στις εξής ώρες (ώρα Αθήνας): αυτή την εβδομάδα Δευτέρα έως Παρασκευή "+a+(b?"· την επόμενη εβδομάδα Δευτέρα έως Παρασκευή "+b:"")+"· Σάββατο όλη την ημέρα· Κυριακή κλειστά. Γράψε την ημέρα και την ώρα που προτιμάς, μέσα σε αυτές τις ώρες, στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
+    regDone:"Ευχαριστώ, το αίτημά σου καταχωρίστηκε. Γράψε την ημέρα και την ώρα που προτιμάς στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
+    opinionAsk:"Γράψε μας τη γνώμη ή το σχόλιό σου για την τιμή, με δικά σου λόγια.",
+    opinionThanks:"Ευχαριστώ. Η γνώμη σου καταγράφηκε μαζί με το αίτημά σου.",
     more:"Χρειάζεσαι κάποια άλλη καθοδήγηση;",
     sat:"Ήσουν ικανοποιημένος από αυτή τη συνομιλία και τις υπηρεσίες υποστήριξής μας;",
     scoreAsk:"Ευχαριστώ. Για να βελτιώσουμε την υποστήριξή μας, βαθμολόγησέ την από το 1 έως το 10.",
@@ -970,7 +1026,7 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     goodbye:n=>"Ευχαριστώ πολύ, "+n+"! Γεια σου και καλή συνέχεια.",
     stop:"Παρακαλούμε να τηρείς σωστά τους κανόνες, ώστε να βελτιώσουμε τις υπηρεσίες μας και να συνεχίσουμε. Η έλλειψη απάντησης θεωρείται από εμάς αδιαφορία προς το εξειδικευμένο προσωπικό του site. Η συνομιλία σταματά εδώ.",
     remind:"Παρακαλώ ολοκλήρωσε πρώτα το προηγούμενο θέμα: απάντησε στην ερώτηση παρακάτω και ολοκλήρωσε τη συνομιλία. Χωρίς αυτό, δεν μπορώ να συνεχίσω.",
-    ended:"Η συνομιλία έχει ολοκληρωθεί",aWa:"Συνέχεια στο WhatsApp",aMail:"Συνέχεια με email",
+    ended:"Η συνομιλία έχει ολοκληρωθεί",aWa:"Συνέχεια στο WhatsApp",aMail:"Συνέχεια με email",aBook:"Άνοιγμα Κλείσε demo",
     hand:"Υπηρεσίες για τις οποίες ρώτησα στη συνομιλία με την Elizabeth:",lblPhone:"Τηλέφωνο",yes:"Ναι",no:"Όχι"}
   };
   const T0=()=>S[lang==="el"?"el":"en"];
@@ -1017,7 +1073,8 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
   const handoff=()=>{const D=T[lang], c=T0(), id=who.name?"\n\n"+D.mName+": "+who.name+"\n"+D.mMail+": "+who.email+"\n"+c.lblPhone+": "+who.phone:"", svc=rec.services.length?"\n\n"+c.hand+"\n"+rec.services.map(x=>"- "+x).join("\n").slice(0,600):""; return D.hi+id+svc};
   const ACT={
     wa:c=>[c.aWa,()=>ask(wa(handoff()))],
-    mail:c=>[c.aMail,()=>ask("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email)+"&su="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(handoff()))]
+    mail:c=>[c.aMail,()=>ask("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email)+"&su="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(handoff()))],
+    book:c=>[c.aBook,()=>{const a=$("#fName"), b=$("#fMail"); if(a&&!a.value) a.value=who.name; if(b&&!b.value) b.value=who.email; go("#book")}]
   };
   function add(cls,text,acts){
     const d=document.createElement("div"); d.className="cm "+cls; d.textContent=text;
@@ -1040,20 +1097,20 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     if(stage==="request"){
       if(chipMode==="groups") defs=Object.keys(EZ.gname).map(g=>[EZ.gname[g][L()],{t:"g",id:g}]);
       else defs=EZ.svc.filter(s=>s.g===chipMode).map(s=>[s.n[L()],{t:"s",id:s.id}]);
-    } else if(stage==="more"||stage==="sat") defs=[[c.yes,"yes"],[c.no,"no"]];
+    } else if(stage==="register"||stage==="more"||stage==="sat") defs=[[c.yes,"yes"],[c.no,"no"]];
     else if(stage==="score") for(let i=1;i<=10;i++) defs.push([String(i),"n"+i]);
     defs.forEach(([label,f])=>{const b=document.createElement("button"); b.type="button"; b.textContent=label; b.onclick=()=>ask1(label,f); chips.appendChild(b)});
   }
-  const askText=()=>({request:T0().reqAsk,more:T0().more,sat:T0().sat,score:T0().scoreAsk,reason:T0().reasonAsk})[stage];
+  const askText=()=>({request:T0().reqAsk,register:T0().regAsk,pricecomment:T0().opinionAsk,more:T0().more,sat:T0().sat,score:T0().scoreAsk,reason:T0().reasonAsk})[stage];
   const remind=()=>talk([{text:T0().remind},{text:askText()}]);
 
   /* ---------- saving (Google Sheet): details, service types asked, feedback. Never the conversation. ---------- */
   function post(body){ if(!CONFIG.leadUrl) return; fetch(CONFIG.leadUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).catch(()=>{}) }
   function saveLead(){ post({type:"visitor",name:who.name,email:who.email,phone:who.phone,page:"Chat with Elizabeth",lang:lang}) }
   function flush(){
-    if(!who.email||!rec.services.length) return;
-    const goal="Price enquiry in the chat. Phone: "+who.phone+". Goal: "+(rec.goals.join(" | ")||"-")+(rec.code?". Code 005 issued.":"");
-    const p={type:"request",channel:"Chat enquiry",name:who.name,email:who.email,agent:"",place:"",services:rec.services.slice(),company:"",goal:goal.slice(0,580),when:"",lang:lang}, sig=JSON.stringify(p);
+    if(!who.email||(!rec.services.length&&rec.registered===null)) return;
+    const goal="Phone: "+who.phone+". Goal: "+(rec.goals.join(" | ")||"-")+". Registered: "+(rec.registered===true?"yes":rec.registered===false?"no":"not asked")+(rec.comment?". Price comment: "+rec.comment:"")+(rec.code?". Code 005 issued.":"");
+    const p={type:"request",channel:"Chat",name:who.name,email:who.email,agent:"",place:"",services:rec.services.slice(),company:"",goal:goal.slice(0,580),when:"",lang:lang}, sig=JSON.stringify(p);
     if(sig===sentSig) return; sentSig=sig; post(p);
   }
   addEventListener("pagehide",flush);
@@ -1071,8 +1128,8 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     const s=EZ.svc[m.id];
     if(s.g==="G"){ rec.code=true; note(s.n[0],raw); stage="more"; talk([{text:s.a[L()]},{text:c.more}]); return }
     if(s.g==="C"){ const n=people(raw); if(n&&n!==1&&n!==5){ note(s.n[0]+" (group of "+n+")",raw); stage="more"; talk([{text:c.rule5,acts:["wa","mail"]},{text:c.more}]); return } }
-    note(s.n[0],raw); chipMode="groups"; stage="more";
-    talk([{text:s.a[L()]},{text:c.more}]);
+    note(s.n[0],raw); chipMode="groups"; stage="register";
+    talk([{text:s.a[L()]},{text:c.regAsk}]);
   }
   const ASKWORDS=new Set(["want","need","looking","price","cost","much","how","can","could","please","buy","order","θελω","χρειαζομαι","ποσο","πως","μπορω","τιμη","κοστος","ψαχνω","αγορασω"]);
   function handleName(raw){
@@ -1102,6 +1159,25 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     if(isNo(raw)||isThx(raw)) return toSat();
     other(raw);
   }
+  function hoursMsg(){
+    const c=T0(), t=new Date(); if(t.getDay()===0) t.setDate(t.getDate()+1);
+    const f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+    const w=weekIdx(f(t)); if(w===null) return c.regDone;
+    const n=new Date(t); n.setDate(n.getDate()+7); const k=["22:30-23:45","10:00-12:00"], a=k[w%2], wn=weekIdx(f(n)), b=wn===null?"":k[wn%2];
+    return c.regHours(a,b);
+  }
+  function registerNow(yes,comment){
+    const c=T0(); rec.registered=yes; if(comment) rec.comment=comment.slice(0,300); flush();
+    stage="more"; talk(yes?[{text:hoursMsg(),acts:["book"]},{text:c.more}]:[{text:c.opinionThanks},{text:c.more}]);
+  }
+  function handleRegister(raw){
+    const c=T0();
+    if(isYes(raw)||isOk(raw)) return registerNow(true);
+    if(match(raw)) return remind();
+    if(isNo(raw)&&norm(raw).split(" ").length<=3){ stage="pricecomment"; return talk([{text:c.opinionAsk}]) }
+    registerNow(false,raw);          /* any other words are the visitor's opinion about the price */
+  }
+  function handlePriceComment(raw){ if(match(raw)) return remind(); registerNow(false,raw) }
   function handleMore(raw){
     const c=T0(), m=match(raw);
     if(m) return serve(m,raw);
@@ -1143,6 +1219,8 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
       case "name": return handleName(raw);
       case "contact": return handleContact(raw);
       case "request": return handleRequest(raw,f);
+      case "register": return yesChip?registerNow(true):noChip?(stage="pricecomment",talk([{text:T0().opinionAsk}])):handleRegister(raw);
+      case "pricecomment": return handlePriceComment(raw);
       case "more": return yesChip?(stage="request",chipMode="groups",talk([{text:T0().reqAsk}])):noChip?toSat():handleMore(raw);
       case "sat": return (yesChip||noChip)?(stage="score",talk([{text:T0().scoreAsk}],startTimer)):handleSat(raw);
       case "score": return handleScore(raw,n);
