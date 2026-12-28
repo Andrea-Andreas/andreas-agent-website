@@ -576,6 +576,31 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
   </form>
 </dialog>
 
+<script>
+if(/[?&]debug\b/.test(location.search)){(function(){
+  const errs=[]; addEventListener("error",e=>errs.push("ERR "+e.message+" @"+(e.lineno||"")),true);
+  const w=console.warn; console.warn=function(){errs.push("WARN "+[].slice.call(arguments).join(" ").slice(0,160)); return w.apply(console,arguments)};
+  const e0=console.error; console.error=function(){errs.push("CONSOLE-ERR "+[].slice.call(arguments).join(" ").slice(0,160)); return e0.apply(console,arguments)};
+  function probe(){
+    const o={};
+    try{const c=document.createElement("canvas"); let g=c.getContext("webgl2"); o.webgl2=!!g; if(!g){g=c.getContext("webgl")||c.getContext("experimental-webgl")} o.webgl=!!g;
+      if(g){const d=g.getExtension("WEBGL_debug_renderer_info"); o.gpu=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER); o.maxTex=g.getParameter(g.MAX_TEXTURE_SIZE); o.maxRB=g.getParameter(g.MAX_RENDERBUFFER_SIZE);
+        const hp=g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT); o.highpFrag=hp?hp.precision:0; o.halfFloatRT=!!(g.getExtension("EXT_color_buffer_half_float")||g.getExtension("EXT_color_buffer_float")); o.floatTex=!!g.getExtension("OES_texture_float")||o.webgl2}}catch(e){o.probeError=String(e)}
+    return o;
+  }
+  function show(){
+    const p=probe(), q=s=>document.querySelector(s), r=q("#robot");
+    const L=["DEBUG (tap to hide)","UA: "+navigator.userAgent,"screen "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+" cores "+(navigator.hardwareConcurrency||"?")+" mem "+(navigator.deviceMemory||"?"),
+      "webgl2 "+p.webgl2+" webgl "+p.webgl+" gpu "+p.gpu,"maxTex "+p.maxTex+" maxRB "+p.maxRB+" highpFrag "+p.highpFrag+" halfFloatRT "+p.halfFloatRT,
+      "html class: "+(document.documentElement.className||"-"),"three loaded: "+!!(window.__T&&window.__T.THREE),"robot img: "+!!window.__ROBOT_IMG,
+      "robot canvas: "+(r?("yes display="+getComputedStyle(r).display+" opacity="+getComputedStyle(r).opacity):"no")+" | still portrait: "+!!q("#robot2d")+" | still stars: "+!!q("#sky2d"),
+      "chat button: "+!!q("#chatBtn")].concat(errs.length?["--- messages ---"].concat(errs.slice(-14)):["no errors recorded"]);
+    let b=q("#dbg"); if(!b){b=document.createElement("pre"); b.id="dbg"; b.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;margin:0;padding:8px 10px;background:rgba(0,0,0,.9);color:#9ff;font:11px/1.35 monospace;z-index:99999;white-space:pre-wrap;word-break:break-all"; b.onclick=()=>b.remove(); document.body.appendChild(b)}
+    b.textContent=L.join("\n");
+  }
+  addEventListener("load",()=>{setTimeout(show,2500); setTimeout(show,8000)});
+})()}
+</script>
 <script src="vendor/three.bundle.js"></script>
 <script>
 (function(){
@@ -1281,6 +1306,24 @@ Object.assign(T.el,{"inT":"Βρήκες κάτι που αξίζει τον χρ
 const hd=$("#hd");
 addEventListener("scroll",()=>hd.classList.toggle("solid",scrollY>40),{passive:true});
 
+/* ---------- if 3D cannot run on this phone: a still star field (2D) ---------- */
+function starfield2d(){
+  if(document.getElementById("sky2d")) return;
+  try{
+    const c=document.createElement("canvas"); c.id="sky2d"; c.setAttribute("aria-hidden","true");
+    c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;z-index:-2;display:block;pointer-events:none";
+    const draw=()=>{
+      const W=c.width=innerWidth, H=c.height=innerHeight, g=c.getContext("2d"); if(!g) return;
+      let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647};
+      const cols=["255,255,255","214,200,255","160,235,255","255,190,235"], n=Math.round(W*H/2600);
+      for(let i=0;i<n;i++){const x=rnd()*W, y=rnd()*H, big=rnd()>.93, rad=big?1.2+rnd()*1.1:.4+rnd()*.7, col=cols[Math.floor(rnd()*4)];
+        if(big){const gr=g.createRadialGradient(x,y,0,x,y,rad*5); gr.addColorStop(0,"rgba("+col+",.55)"); gr.addColorStop(1,"rgba("+col+",0)"); g.fillStyle=gr; g.fillRect(x-rad*5,y-rad*5,rad*10,rad*10)}
+        g.fillStyle="rgba("+col+","+(big?.95:.35+rnd()*.5).toFixed(2)+")"; g.beginPath(); g.arc(x,y,rad,0,6.2832); g.fill()}
+    };
+    draw(); document.body.insertBefore(c,document.body.firstChild); let w=innerWidth; addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth; draw()}});
+  }catch(e){}
+}
+
 /* ---------- 3D galaxy ---------- */
 function galaxy(){
   const THREE=window.__T&&window.__T.THREE; if(!THREE) throw new Error("3D library missing");
@@ -1288,6 +1331,7 @@ function galaxy(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lite=matchMedia("(pointer:coarse)").matches||innerWidth<700;
   const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:"high-performance"});
+  canvas.addEventListener("webglcontextlost",ev=>{ev.preventDefault(); document.documentElement.classList.add("nogl"); starfield2d()});
   const PR=Math.min(devicePixelRatio||1,lite?1.25:1.6);
   renderer.setPixelRatio(PR);
   const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(52,1,.1,120);
@@ -1517,7 +1561,7 @@ function galaxy(){
   size();
 }
 
-try{galaxy()}catch(err){document.documentElement.classList.add("nogl"); console.warn("Galaxy off:",err.message)}
+try{galaxy()}catch(err){document.documentElement.classList.add("nogl"); starfield2d(); console.warn("Galaxy off:",err.message)}
 render();
 })();
 </script>

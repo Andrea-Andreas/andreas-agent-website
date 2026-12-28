@@ -3,7 +3,29 @@
 (function(){
 "use strict";
 const T=window.__T&&window.__T.THREE, Room=window.__T&&window.__T.RoomEnvironment;
-if(!T||!window.__ROBOT_IMG) return;
+/* If 3D cannot run on this phone, she still shows: the same portrait, still, with a soft float. */
+let fb=null;
+function fallback2d(){
+  if(fb||!window.__ROBOT_IMG) return;
+  try{
+    const st=document.createElement("style");
+    st.textContent="@keyframes r2f{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@media (prefers-reduced-motion:reduce){#robot2d{animation:none!important}}";
+    document.head.appendChild(st);
+    fb=document.createElement("img"); fb.id="robot2d"; fb.alt=""; fb.setAttribute("aria-hidden","true"); fb.decoding="async"; fb.src=window.__ROBOT_IMG;
+    const place=()=>{
+      const W=innerWidth,H=innerHeight; let x,y,s;
+      if(W>820){x=W/2; y=H*.55; s=Math.min(H*.8,660,(W-760)*1.9+190)}
+      else{const l=document.querySelector(".hero-l"), top=l?l.getBoundingClientRect().top+scrollY:H*.5, room=Math.max(230,top-60); x=W/2; y=62+room/2; s=Math.min(room*1.06,480)}
+      s*=.86;
+      fb.style.cssText="position:absolute;left:"+(x-s/2).toFixed(0)+"px;top:"+(y-s/2).toFixed(0)+"px;width:"+s.toFixed(0)+"px;height:"+s.toFixed(0)+"px;object-fit:cover;z-index:5;pointer-events:none;"+
+        "-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);animation:r2f 6s ease-in-out infinite";
+    };
+    place(); document.body.appendChild(fb);
+    addEventListener("resize",place); addEventListener("load",()=>setTimeout(place,300)); setTimeout(place,1500);
+  }catch(e){}
+}
+if(!window.__ROBOT_IMG) return;
+if(!T){fallback2d(); return}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone=innerWidth<700;
 const BW=phone?380:540, BH=BW*1.12;
@@ -13,8 +35,9 @@ cv.id="robot"; cv.setAttribute("aria-hidden","true");
 cv.style.cssText="position:fixed;left:0;top:0;width:"+BW+"px;height:"+BH+"px;z-index:30;pointer-events:none;will-change:transform;opacity:0;transition:opacity .8s;"+
   "-webkit-mask-image:linear-gradient(#000 88%,transparent 100%);mask-image:linear-gradient(#000 88%,transparent 100%)";
 let renderer;
-try{renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+try{renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){fallback2d(); return}
 document.body.appendChild(cv);
+cv.addEventListener("webglcontextlost",e=>{e.preventDefault(); cv.style.display="none"; fallback2d()});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)); renderer.setSize(BW,BH,false);
 renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
 
@@ -264,7 +287,7 @@ function start(){
   }
 }
 const img=new Image();
-img.onload=()=>{try{build(img)}catch(e){console.warn("robot:",e);return} start()};
+img.onload=()=>{try{build(img)}catch(e){console.warn("robot:",e); cv.style.display="none"; fallback2d(); return} start()};
 img.onerror=()=>{};
 img.src=window.__ROBOT_IMG;
 })();
