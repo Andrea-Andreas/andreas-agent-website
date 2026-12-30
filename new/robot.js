@@ -24,24 +24,24 @@ function introDom(withScreen){
   const st=document.createElement("style"); st.id="introCss";
   st.textContent=
    "html.introing #bubble{display:none!important}"+
-   "#introDim{position:fixed;inset:0;z-index:42;background:radial-gradient(70% 70% at 50% 45%,rgba(18,10,56,.55),rgba(2,1,10,.94));opacity:0;transition:opacity .7s;cursor:pointer}"+
-   "#introFx{position:fixed;inset:0;z-index:43;pointer-events:none}"+
+   "#introDim{position:fixed;top:0;right:0;bottom:0;left:0;z-index:42;background:radial-gradient(70% 70% at 50% 45%,rgba(18,10,56,.55),rgba(2,1,10,.94));opacity:0;transition:opacity .7s;cursor:pointer}"+
+   "#introFx{position:fixed;top:0;right:0;bottom:0;left:0;z-index:43;pointer-events:none}"+
    "#introMon{position:absolute;box-sizing:border-box;border-radius:24px;background:#04050c;border:14px solid #161a2c;box-shadow:0 0 0 2px rgba(69,227,255,.6),0 0 80px rgba(69,227,255,.55),0 34px 90px rgba(0,0,0,.75),inset 0 0 70px rgba(0,0,0,.85);overflow:hidden;opacity:0;transition:opacity .35s}"+
-   "#introMon .scr{position:absolute;inset:0;background:radial-gradient(90% 90% at 50% 38%,rgba(46,120,215,.85),rgba(10,16,56,.97) 72%);transform-origin:50% 50%}"+
+   "#introMon .scr{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(90% 90% at 50% 38%,rgba(46,120,215,.85),rgba(10,16,56,.97) 72%);transform-origin:50% 50%}"+
    "#introMon.crt .scr{animation:inCrt .6s ease-out both}"+
    "@keyframes inCrt{0%{transform:scale(0,.006);filter:brightness(4)}45%{transform:scale(1,.006);filter:brightness(3)}100%{transform:scale(1,1);filter:brightness(1)}}"+
-   "#introMon .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px);animation:inScan .9s linear infinite}"+
+   "#introMon .scan{position:absolute;top:0;right:0;bottom:0;left:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px);animation:inScan .9s linear infinite}"+
    "@keyframes inScan{to{background-position:0 6px}}"+
    "#introMon .tag{position:absolute;left:14px;bottom:10px;font:600 12px/1 Inter,system-ui,sans-serif;color:#7fe9ff;letter-spacing:.6px;text-shadow:0 0 10px #45e3ff}"+
    "#introMon .tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a;margin-right:8px;animation:inBl 1s steps(2) infinite}@keyframes inBl{50%{opacity:.2}}"+
    "#introMon.dead .scr{background:#05060d;animation:none}#introMon.dead .tag{display:none}"+
    "#introGlass{position:fixed;z-index:48;pointer-events:none;border-radius:12px;overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 54%),linear-gradient(rgba(160,230,255,.06),rgba(160,230,255,.1));opacity:0}"+
-   "#introGlass svg{position:absolute;inset:0;width:100%;height:100%}"+
+   "#introGlass svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}"+
    "#introGlass path{fill:none;stroke:#fff;stroke-width:2px;stroke-linecap:round;filter:drop-shadow(0 0 4px #9ef)}"+
-   "#introShards{position:fixed;inset:0;z-index:49;pointer-events:none}"+
+   "#introShards{position:fixed;top:0;right:0;bottom:0;left:0;z-index:49;pointer-events:none}"+
    "#introShadow{position:fixed;z-index:46;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 60%,rgba(0,0,0,0));pointer-events:none;opacity:0}"+
    "#introShards div{position:absolute;background:linear-gradient(135deg,rgba(170,235,255,.5),rgba(255,255,255,.1) 60%,rgba(120,200,255,.35))}"+
-   "#introFlash{position:fixed;inset:0;z-index:51;background:#fff;opacity:0;pointer-events:none}"+
+   "#introFlash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:51;background:#fff;opacity:0;pointer-events:none}"+
    ".introRing{position:fixed;z-index:44;border-radius:50%;border:3px solid rgba(69,227,255,.95);box-shadow:0 0 30px rgba(255,79,184,.7),inset 0 0 30px rgba(69,227,255,.5);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.1)}"+
    ".introRing.go{animation:inRing 1.35s cubic-bezier(.1,.7,.3,1) forwards}.introRing.go.b{animation-delay:.14s;border-color:rgba(255,79,184,.95)}.introRing.go.c{animation-delay:.3s;border-color:rgba(255,255,255,.95)}"+
    "@keyframes inRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}"+
@@ -263,7 +263,13 @@ const polyMask=(w,h,x0,y0,pts,blur)=>{
   mg.fillStyle="#fff"; mg.beginPath();
   pts.forEach(([x,y],i)=>{const X=(x-x0)*SC,Y=(y-y0)*SC; i?mg.lineTo(X,Y):mg.moveTo(X,Y)}); mg.closePath(); mg.fill();
   if(!blur) return m;
-  const m2=mk(m.width,m.height), g2=m2.getContext("2d"); g2.filter="blur("+blur+"px)"; g2.drawImage(m,0,0); return m2;
+  const m2=mk(m.width,m.height), g2=m2.getContext("2d");
+  if("filter" in g2){ g2.filter="blur("+blur+"px)"; g2.drawImage(m,0,0); }
+  else{ /* Safari: no canvas filter, so a soft edge is made by drawing small and large again */
+    const f=Math.max(2,Math.round(blur*.7)), sw=Math.max(1,Math.round(m.width/f)), sh=Math.max(1,Math.round(m.height/f)), t1=mk(sw,sh), tg=t1.getContext("2d");
+    tg.drawImage(m,0,0,sw,sh); const sw2=Math.max(1,Math.round(sw/2)), sh2=Math.max(1,Math.round(sh/2)), t2=mk(sw2,sh2), tg2=t2.getContext("2d"); tg2.drawImage(t1,0,0,sw2,sh2);
+    tg.clearRect(0,0,sw,sh); tg.drawImage(t2,0,0,sw,sh); g2.drawImage(t1,0,0,m2.width,m2.height); }
+  return m2;
 };
 const sm01=k=>{k=Math.max(0,Math.min(1,k)); return k*k*(3-2*k)};
 /* pts: the outer outline. keep: an inner outline inside which nothing is removed; outside it the blue backdrop is keyed away */

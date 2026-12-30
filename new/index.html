@@ -27,7 +27,7 @@ a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 h1,h2,h3{font-variation-settings:"SHRP" 100;line-height:1.08;letter-spacing:-.022em}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+#sky{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:-2;display:block}
 .nogl #sky{display:none}
 .nogl body{background:radial-gradient(80% 60% at 70% 30%,#2a1463,transparent 70%),radial-gradient(60% 50% at 20% 80%,#3d0f4a,transparent 70%),var(--void)}
 
@@ -35,8 +35,8 @@ h1,h2,h3{font-variation-settings:"SHRP" 100;line-height:1.08;letter-spacing:-.02
 section{padding:110px 0}
 
 /* header */
-.promo{position:fixed;inset:0 0 auto 0;height:var(--pb);z-index:41;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;background:#ffc400;color:#1b1300;font-size:14px;font-weight:600;line-height:1.15;letter-spacing:.01em}
-.hd{position:fixed;inset:var(--pb) 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 32px;transition:background .3s}
+.promo{position:fixed;top:0;right:0;left:0;height:var(--pb);z-index:41;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;background:#ffc400;color:#1b1300;font-size:14px;font-weight:600;line-height:1.15;letter-spacing:.01em}
+.hd{position:fixed;top:var(--pb);right:0;left:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 32px;transition:background .3s}
 .hd.solid{background:rgba(5,3,15,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
 .logo svg{width:18px;height:18px;fill:var(--gold)}
@@ -157,7 +157,7 @@ h2{font-size:clamp(34px,4.6vw,60px);font-weight:650}
 .item b{font-weight:600;line-height:1.35}
 .item span{grid-column:1;color:var(--muted);font-size:14px;line-height:1.5}
 .item i{grid-column:2;grid-row:1;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1}
-.item[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.item[aria-pressed=true]{border-color:var(--c);background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 18%,transparent)}
 .item[aria-pressed=true] i{background:var(--c);border-color:var(--c);color:var(--void);font-weight:800}
 .item[aria-pressed=true] i::after{content:"\2713"}
 .side{position:sticky;top:90px;background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -211,8 +211,12 @@ textarea{min-height:96px;resize:vertical}
 .err{color:#ffb0b0;font-size:14px;min-height:20px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
+/* browsers without aspect-ratio and without <dialog> */
+@supports not (aspect-ratio:1/1){.card .ph{height:280px}}
+dialog:not([open]){display:none}
+dialog#gate.poly{display:block;position:fixed;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);z-index:60;box-shadow:0 0 0 100vmax rgba(5,3,15,.8),0 30px 80px rgba(0,0,0,.6)}
 /* visitor details before the social pages */
-dialog#gate{margin:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;border:1px solid var(--edge);border-radius:26px;background:#120b2a;color:var(--ink);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog#gate{margin:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);overflow:auto;border:1px solid var(--edge);border-radius:26px;background:#120b2a;color:var(--ink);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog#gate::backdrop{background:rgba(5,3,15,.78);backdrop-filter:blur(6px)}
 #gateForm{background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:12px;padding:26px;position:relative}
 #gateForm h3{font-size:26px;font-weight:600;padding-right:36px}
@@ -245,7 +249,7 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
 .fab{position:relative;width:84px;height:84px;padding:0;border-radius:50%;border:0;cursor:pointer;background:#120b2a;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 0 3px #fff;pointer-events:auto;transition:filter .2s,transform .2s}
 .fab img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 26%}
 /* alarm-like halo: two rings spread outwards one after the other, the glow breathes, and the icon gives a small shake now and then */
-.fab::before,.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #ff4fb8;opacity:0;pointer-events:none;animation:fabRing 1.9s ease-out infinite}
+.fab::before,.fab::after{content:"";position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px;border-radius:50%;border:3px solid #ff4fb8;opacity:0;pointer-events:none;animation:fabRing 1.9s ease-out infinite}
 .fab::after{border-color:#ffc773;animation-delay:.95s}
 .fab{animation:fabGlow 1.9s ease-in-out infinite,fabShake 5s ease-in-out infinite}
 @keyframes fabRing{0%{transform:scale(.9);opacity:.95}100%{transform:scale(1.7);opacity:0}}
@@ -254,7 +258,7 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
 .fab[aria-expanded="true"],.fab:hover{animation:none}
 .fab[aria-expanded="true"]::before,.fab[aria-expanded="true"]::after,.fab:hover::before,.fab:hover::after{display:none}
 .fab:hover{filter:brightness(1.12);transform:scale(1.05)}
-.chatw{position:fixed;right:20px;bottom:128px;z-index:46;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100svh - 160px));display:flex;flex-direction:column;background:#120b2a;border:1px solid var(--edge);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden;transform-origin:100% 100%;animation:chIn .22s ease-out}
+.chatw{position:fixed;right:20px;bottom:128px;z-index:46;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 160px));height:min(540px,calc(100svh - 160px));display:flex;flex-direction:column;background:#120b2a;border:1px solid var(--edge);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden;transform-origin:100% 100%;animation:chIn .22s ease-out}
 .chatw[hidden]{display:none}
 @keyframes chIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .ch-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--edge);background:linear-gradient(100deg,rgba(106,61,240,.4),rgba(217,49,143,.28))}
@@ -309,7 +313,7 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
  .cards{grid-template-columns:1fr;gap:34px}.cards .card,.cards .card:nth-child(4),.cards .card:nth-child(5){grid-column:auto}
  .card .ph{aspect-ratio:1/1;max-width:420px;margin:0 auto}
  .cookie{bottom:86px}
- .chatw{right:12px;bottom:120px;height:min(540px,calc(100svh - 146px))}
+ .chatw{right:12px;bottom:120px;height:min(540px,calc(100vh - 146px));height:min(540px,calc(100svh - 146px))}
  .fab{width:72px;height:72px}
 }
 @media (max-width:1000px){
@@ -319,7 +323,7 @@ form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--
  .bar.on{transform:none;visibility:visible}
  .bar .btn{padding:10px 22px}
  .has-bar .chat{bottom:88px}
- .has-bar .chatw{bottom:196px;height:min(540px,calc(100svh - 226px))}
+ .has-bar .chatw{bottom:196px;height:min(540px,calc(100vh - 226px));height:min(540px,calc(100svh - 226px))}
  .steps{grid-template-columns:1fr 1fr;gap:42px 24px}
  .req{grid-template-columns:1fr;gap:32px}
 }
@@ -601,7 +605,7 @@ if(/[?&]debug\b/.test(location.search)){(function(){
   addEventListener("load",()=>{setTimeout(show,2500); setTimeout(show,8000)});
 })()}
 </script>
-<script src="vendor/three.bundle.js"></script>
+<script src="vendor/three.bundle.js?v=48c8ff05"></script>
 <script>
 (function(){
 "use strict";
@@ -960,17 +964,19 @@ hoursNote();
 
 /* ---------- visitor details before the social pages ---------- */
 const gate=$("#gate"); let pending="", sum=0;
+const gateOpen=()=>{ if(typeof gate.showModal==="function") gate.showModal(); else {gate.setAttribute("open",""); gate.classList.add("poly")} };
+const gateClose=()=>{ if(typeof gate.close==="function") gate.close(); else {gate.removeAttribute("open"); gate.classList.remove("poly")} };
 const known=()=>{try{return localStorage.getItem("aa-lead")==="1"}catch(e){return false}};
 function ask(url){ /* every WhatsApp, Gmail and social link comes through here */
   if(known()){window.open(url,"_blank","noopener"); return}
   pending=url;
   const x=2+Math.floor(Math.random()*8), y=1+Math.floor(Math.random()*8); sum=x+y;
   $("#gQuizL").textContent=T[lang].gQ(x,y); $("#gQuiz").value=""; $("#gHuman").checked=false; $("#gQuizBox").hidden=true; $("#gErr").textContent="";
-  gate.showModal();
+  gateOpen();
 }
 $$("[data-social]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault(); ask(a.dataset.social)}));
 $$("[data-wa],[data-wa0]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault(); ask(a.href)}));
-$("#gateX").onclick=()=>gate.close();
+$("#gateX").onclick=gateClose;
 $("#gHuman").addEventListener("change",e=>{$("#gQuizBox").hidden=!e.target.checked; if(e.target.checked) $("#gQuiz").focus()});
 $("#gateForm").addEventListener("submit",e=>{
   e.preventDefault();
@@ -981,14 +987,14 @@ $("#gateForm").addEventListener("submit",e=>{
   if(!/^\+?\d{8,15}$/.test(tel)) return fail(D.gPhone,"#gTel");
   if(!$("#gHuman").checked) return fail(D.gHum,"#gHuman");
   if(Number($("#gQuiz").value)!==sum) return fail(D.gSum,"#gQuiz");
-  if($("#gWeb").value) return gate.close(); /* only a bot fills the hidden field */
+  if($("#gWeb").value) return gateClose(); /* only a bot fills the hidden field */
   window.open(pending,"_blank","noopener");
   if(CONFIG.leadUrl){
     fetch(CONFIG.leadUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({type:"visitor",name:name,email:mail,phone:tel,page:pending.split("?")[0],lang:lang})}).catch(()=>{});
     try{localStorage.setItem("aa-lead","1")}catch(err){}
   }
-  gate.close();
+  gateClose();
 });
 
 /* ---------- chat with Elizabeth: fixed questions and answers (no AI). The owner's rules 1 to 12. ---------- */
@@ -1565,7 +1571,7 @@ try{galaxy()}catch(err){document.documentElement.classList.add("nogl"); starfiel
 render();
 })();
 </script>
-<script src="assets/robot-img.js"></script>
-<script src="robot.js"></script>
+<script src="assets/robot-img.js?v=27c17ae5"></script>
+<script src="robot.js?v=b2ef518b"></script>
 </body>
 </html>
