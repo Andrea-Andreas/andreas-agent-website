@@ -5,6 +5,198 @@
 const T=window.__T&&window.__T.THREE, Room=window.__T&&window.__T.RoomEnvironment;
 /* If 3D cannot run on this phone, she still shows: the same portrait, still, with a soft float. */
 let fb=null;
+/* =====================  INTRO: she steps out of the monitor, through the glass, toward the visitor  ===================== */
+let intro=null, introAway=false, introEndedAt=-99;
+const GREET={
+  en:{lines:["Hello! I'm Elizabeth, the assistant of Andreas Agent.","Welcome to our site. I'm so glad you're here.","After you've looked around, I'll be waiting for you in the chat for more details."],chat:"Chat with Elizabeth",skip:"Skip"},
+  el:{lines:["\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u0395\u03af\u03bc\u03b1\u03b9 \u03b7 Elizabeth, \u03b7 \u03b2\u03bf\u03b7\u03b8\u03cc\u03c2 \u03c4\u03bf\u03c5 Andreas Agent.","\u039a\u03b1\u03bb\u03ce\u03c2 \u03ae\u03c1\u03b8\u03b5\u03c2 \u03c3\u03c4\u03b7\u03bd \u03b9\u03c3\u03c4\u03bf\u03c3\u03b5\u03bb\u03af\u03b4\u03b1 \u03bc\u03b1\u03c2. \u03a7\u03b1\u03af\u03c1\u03bf\u03bc\u03b1\u03b9 \u03c0\u03bf\u03c5 \u03b5\u03af\u03c3\u03b1\u03b9 \u03b5\u03b4\u03ce.","\u0391\u03c6\u03bf\u03cd \u03b4\u03b5\u03b9\u03c2 \u03c4\u03bf\u03bd \u03b9\u03c3\u03c4\u03cc\u03c4\u03bf\u03c0\u03bf, \u03b8\u03b1 \u03c3\u03b5 \u03c0\u03b5\u03c1\u03b9\u03bc\u03ad\u03bd\u03c9 \u03c3\u03c4\u03bf chat \u03b3\u03b9\u03b1 \u03c0\u03b5\u03c1\u03b9\u03c3\u03c3\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03bb\u03b5\u03c0\u03c4\u03bf\u03bc\u03ad\u03c1\u03b5\u03b9\u03b5\u03c2."],chat:"\u03a3\u03c5\u03b6\u03ae\u03c4\u03b7\u03c3\u03b7 \u03bc\u03b5 \u03c4\u03b7\u03bd Elizabeth",skip:"\u03a0\u03b1\u03c1\u03ac\u03bb\u03b5\u03b9\u03c8\u03b7"}
+};
+const T_ON=.55, T_LEAN=2.1, T_HIT=3.5, T_OUT=1.8, T_SET=T_HIT+T_OUT;
+const LINE_AT=[T_SET+.3,T_SET+2.7,T_SET+5.1], END_AT=T_SET+12.3;
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const backOut=(p,c1)=>{const c3=c1+1; return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+function introWanted(){
+  try{ if(/[?&]intro=0\b/.test(location.search)) return false }catch(e){}
+  return scrollY<80;
+}
+function introDom(withScreen){
+  const el=document.documentElement.lang==="el", G=GREET[el?"el":"en"], ph=innerWidth<700;
+  const st=document.createElement("style"); st.id="introCss";
+  st.textContent=
+   "html.introing #bubble{display:none!important}"+
+   "#introDim{position:fixed;inset:0;z-index:42;background:radial-gradient(70% 70% at 50% 45%,rgba(18,10,56,.55),rgba(2,1,10,.94));opacity:0;transition:opacity .7s;cursor:pointer}"+
+   "#introFx{position:fixed;inset:0;z-index:43;pointer-events:none}"+
+   "#introMon{position:absolute;box-sizing:border-box;border-radius:24px;background:#04050c;border:14px solid #161a2c;box-shadow:0 0 0 2px rgba(69,227,255,.6),0 0 80px rgba(69,227,255,.55),0 34px 90px rgba(0,0,0,.75),inset 0 0 70px rgba(0,0,0,.85);overflow:hidden;opacity:0;transition:opacity .35s}"+
+   "#introMon .scr{position:absolute;inset:0;background:radial-gradient(90% 90% at 50% 38%,rgba(46,120,215,.85),rgba(10,16,56,.97) 72%);transform-origin:50% 50%}"+
+   "#introMon.crt .scr{animation:inCrt .6s ease-out both}"+
+   "@keyframes inCrt{0%{transform:scale(0,.006);filter:brightness(4)}45%{transform:scale(1,.006);filter:brightness(3)}100%{transform:scale(1,1);filter:brightness(1)}}"+
+   "#introMon .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px);animation:inScan .9s linear infinite}"+
+   "@keyframes inScan{to{background-position:0 6px}}"+
+   "#introMon .tag{position:absolute;left:14px;bottom:10px;font:600 12px/1 Inter,system-ui,sans-serif;color:#7fe9ff;letter-spacing:.6px;text-shadow:0 0 10px #45e3ff}"+
+   "#introMon .tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a;margin-right:8px;animation:inBl 1s steps(2) infinite}@keyframes inBl{50%{opacity:.2}}"+
+   "#introMon.dead .scr{background:#05060d;animation:none}#introMon.dead .tag{display:none}"+
+   "#introGlass{position:fixed;z-index:48;pointer-events:none;border-radius:12px;overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 54%),linear-gradient(rgba(160,230,255,.06),rgba(160,230,255,.1));opacity:0}"+
+   "#introGlass svg{position:absolute;inset:0;width:100%;height:100%}"+
+   "#introGlass path{fill:none;stroke:#fff;stroke-width:2px;stroke-linecap:round;filter:drop-shadow(0 0 4px #9ef)}"+
+   "#introShards{position:fixed;inset:0;z-index:49;pointer-events:none}"+
+   "#introShadow{position:fixed;z-index:46;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 60%,rgba(0,0,0,0));pointer-events:none;opacity:0}"+
+   "#introShards div{position:absolute;background:linear-gradient(135deg,rgba(170,235,255,.5),rgba(255,255,255,.1) 60%,rgba(120,200,255,.35))}"+
+   "#introFlash{position:fixed;inset:0;z-index:51;background:#fff;opacity:0;pointer-events:none}"+
+   ".introRing{position:fixed;z-index:44;border-radius:50%;border:3px solid rgba(69,227,255,.95);box-shadow:0 0 30px rgba(255,79,184,.7),inset 0 0 30px rgba(69,227,255,.5);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.1)}"+
+   ".introRing.go{animation:inRing 1.35s cubic-bezier(.1,.7,.3,1) forwards}.introRing.go.b{animation-delay:.14s;border-color:rgba(255,79,184,.95)}.introRing.go.c{animation-delay:.3s;border-color:rgba(255,255,255,.95)}"+
+   "@keyframes inRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}"+
+   "#robotSay{position:fixed;z-index:50;left:50%;transform:translateX(-50%) translateY(12px);width:min(92vw,520px);box-sizing:border-box;padding:16px 20px 14px;border-radius:20px;background:rgba(14,9,36,.93);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(143,99,255,.35);color:#fff;font:500 16px/1.5 Inter,system-ui,sans-serif;opacity:0;transition:opacity .5s,transform .5s}"+
+   "#robotSay.on{opacity:1;transform:translateX(-50%)}"+
+   "#robotSay b{display:block;color:#ffc400;font-size:13px;margin-bottom:6px;letter-spacing:.2px}"+
+   "#robotSay p{display:none;margin:0 0 6px}#robotSay p.on{display:block;animation:inLine .6s ease-out}@keyframes inLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"+
+   "#robotSay .acts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}"+
+   "#robotSay button{font:600 14px Inter,system-ui,sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff}"+
+   "#robotSay button.go{background:linear-gradient(90deg,#7c4dff,#ff4fb8);border-color:transparent}"+
+   "@media (prefers-reduced-motion:reduce){#introMon .scan{animation:none}}";
+  document.head.appendChild(st);
+  const mk=(id,cls,parent)=>{const d=document.createElement("div"); if(id) d.id=id; if(cls) d.className=cls; (parent||document.body).appendChild(d); return d};
+  const o={el,G,ph};
+  if(withScreen){
+    o.dim=mk("introDim"); o.fx=mk("introFx"); o.mon=mk("introMon","",o.fx); o.mon.innerHTML="<div class=\"scr\"></div><div class=\"scan\"></div><div class=\"tag\"><i></i>ELIZABETH \u00b7 ONLINE</div>";
+    o.glass=mk("introGlass"); o.shadow=mk("introShadow"); o.shards=mk("introShards"); o.flash=mk("introFlash"); o.rings=[mk("","introRing"),mk("","introRing b"),mk("","introRing c")];
+    o.dim.addEventListener("click",()=>introEnd());
+    requestAnimationFrame(()=>{o.dim.style.opacity=1});
+  }
+  const say=mk("robotSay"); say.setAttribute("role","status"); say.setAttribute("aria-live","polite");
+  say.innerHTML="<b>Elizabeth</b>"+G.lines.map(l=>"<p>"+l+"</p>").join("")+"<div class=\"acts\"><button type=\"button\" class=\"go\">"+G.chat+"</button><button type=\"button\" class=\"sk\">"+G.skip+"</button></div>";
+  say.querySelector(".go").onclick=()=>{introEnd(); const b=document.getElementById("chatBtn"); if(b) b.click()};
+  say.querySelector(".sk").onclick=()=>introEnd();
+  o.say=say; o.paras=[...say.querySelectorAll("p")]; o.shown=0; o.acts=say.querySelector(".acts"); o.acts.style.display="none";
+  return o;
+}
+function sayPlace(o){ /* above the chat button and the cookie note, never over them */
+  const W=innerWidth, ck=document.querySelector(".cookie:not(.gone)"); let b=o.ph?108:40;
+  if(ck&&W<1300) b=Math.max(b,ck.offsetHeight+30);
+  o.say.style.bottom=b+"px";
+}
+function sayTick(o,k){
+  while(o.shown<LINE_AT.length&&k>=LINE_AT[o.shown]){ if(o.shown===0){sayPlace(o); o.say.classList.add("on")} o.paras[o.shown].classList.add("on"); o.shown++; if(o.shown===LINE_AT.length) o.acts.style.display="flex" }
+}
+/* cracks: rays from the hit point, drawn as paths */
+function crackPaths(fx,fy){
+  let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647}, out=[];
+  for(let i=0;i<13;i++){ const a=i/13*6.2832+rnd()*.35; let x=50,y=50,d="M"+(50*fx).toFixed(1)+" "+(50*fy).toFixed(1); const n=4+Math.floor(rnd()*3);
+    for(let k=1;k<=n;k++){ const L=(k<3?9:13)*(.7+rnd()*.7), aa=a+(rnd()-.5)*.55; x+=Math.cos(aa)*L*1.4; y+=Math.sin(aa)*L; d+=" L"+(x*fx).toFixed(1)+" "+(y*fy).toFixed(1); }
+    out.push(d); }
+  for(const rad of [9,19]){ let d=""; for(let i=0;i<=11;i++){ const a=i/11*6.2832, q=rad*(.8+rnd()*.4); d+=(i?" L":"M")+((50+Math.cos(a)*q*1.4)*fx).toFixed(1)+" "+((50+Math.sin(a)*q)*fy).toFixed(1) } out.push(d) }
+  return out;
+}
+function introLayout(o){
+  const W=innerWidth,H=innerHeight;
+  let fw,fh,cy;
+  if(o.ph){ fw=W*.92; fh=Math.min(H*.44,fw*1.02); cy=H*.40 }
+  else { fh=Math.min(H*.62,580); fw=Math.min(W*.8,fh*1.6); cy=H*.48 }
+  o.L={W,H,cx:W/2,cy,fw,fh,fl:W/2-fw/2,ft:cy-fh/2,sSmall:fh*.97,sBig:o.ph?Math.min(H*1.12,W*2.4):Math.min(H*1.5,1250),cyBig:o.ph?H*.44:H*.54};
+  const L=o.L, ms=o.mon.style; ms.left=L.fl.toFixed(0)+"px"; ms.top=L.ft.toFixed(0)+"px"; ms.width=L.fw.toFixed(0)+"px"; ms.height=L.fh.toFixed(0)+"px";
+  const gi=14; o.sc={l:L.fl+gi,t:L.ft+gi,r:L.fl+L.fw-gi,b:L.ft+L.fh-gi};
+  const gs=o.glass.style; gs.left=o.sc.l.toFixed(0)+"px"; gs.top=o.sc.t.toFixed(0)+"px"; gs.width=(o.sc.r-o.sc.l).toFixed(0)+"px"; gs.height=(o.sc.b-o.sc.t).toFixed(0)+"px";
+}
+function introBegin(){
+  const o=introDom(true); document.documentElement.classList.add("introing");
+  o.t=0; o.hit=false; o.crack=false; o.shatter=false; o.pr0=renderer.getPixelRatio(); o.sh=[];
+  introLayout(o); intro=o;
+  { const gw=o.sc.r-o.sc.l, gh=o.sc.b-o.sc.t; o.glass.innerHTML="<svg viewBox=\"0 0 "+gw.toFixed(0)+" "+gh.toFixed(0)+"\">"+crackPaths(gw/100,gh/100).map(d=>"<path d=\""+d+"\"/>").join("")+"</svg>";
+    o.glass.querySelectorAll("path").forEach(p=>{const n=p.getTotalLength()+2; p.style.strokeDasharray=n; p.style.strokeDashoffset=n; p.style.transition="stroke-dashoffset .22s ease-out"}); }
+  try{ renderer.setPixelRatio(Math.min(2.6,Math.max(o.pr0,(devicePixelRatio||1)*1.4))) }catch(e){}
+  cv.style.zIndex=47; cv.style.opacity=0;
+  o.mon.style.opacity=1; o.mon.classList.add("crt");
+  o.rs=()=>{ if(intro&&!intro.hit) introLayout(intro) }; addEventListener("resize",o.rs);
+  o.keys=e=>{ if(e.key==="Escape") introEnd() }; addEventListener("keydown",o.keys);
+  o.scr=()=>{ if(intro&&Math.abs(scrollY)>120) introEnd() }; addEventListener("scroll",o.scr,{passive:true});
+}
+function introEnd(){
+  const o=intro; if(!o) return; intro=null; introEndedAt=t; introAway=false;
+  removeEventListener("keydown",o.keys); removeEventListener("scroll",o.scr); removeEventListener("resize",o.rs);
+  [o.dim,o.fx,o.flash].forEach(x=>{ if(x){x.style.transition="opacity .7s"; x.style.opacity=0} });
+  o.say.classList.remove("on"); cv.style.clipPath="none"; cv.style.webkitClipPath="none"; cv.style.filter=""; if(o.shadow) o.shadow.style.transition="opacity .7s", o.shadow.style.opacity=0;
+  try{ renderer.setPixelRatio(o.pr0) }catch(e){}
+  setTimeout(()=>{ [o.dim,o.fx,o.glass,o.shadow,o.shards,o.flash,o.say,...(o.rings||[])].forEach(x=>x&&x.remove()); const s=document.getElementById("introCss"); if(s) s.remove(); document.documentElement.classList.remove("introing"); cv.style.zIndex=30 },900);
+  /* she glides from the middle back to her place, with the normal behaviour taking over */
+  vel.x.v=vel.y.v=vel.s.v=0; tgt=inHero()?heroSpot():findSpot(); at=-1; moveAt=t; cv.style.opacity=1;
+}
+function makeShards(o){
+  const sc=o.sc, w=sc.r-sc.l, h=sc.b-sc.t, cols=o.ph?5:8, rows=o.ph?5:5, cw=w/cols, ch=h/rows; let seed=5; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647};
+  o.shards.innerHTML=""; o.sh=[];
+  for(let i=0;i<cols;i++) for(let j=0;j<rows;j++) for(const tri of [0,1]){
+    const d=document.createElement("div"); d.style.cssText="left:"+(sc.l+i*cw).toFixed(1)+"px;top:"+(sc.t+j*ch).toFixed(1)+"px;width:"+(cw+1).toFixed(1)+"px;height:"+(ch+1).toFixed(1)+"px;clip-path:polygon("+(tri?"100% 0,100% 100%,0 100%":"0 0,100% 0,0 100%")+");-webkit-clip-path:polygon("+(tri?"100% 0,100% 100%,0 100%":"0 0,100% 0,0 100%")+")";
+    o.shards.appendChild(d);
+    const gx=sc.l+(i+.5)*cw-(sc.l+sc.r)/2, gy=sc.t+(j+.5)*ch-(sc.t+sc.b)/2, f=1.1+rnd()*1.6;
+    o.sh.push({d,vx:gx*f+(rnd()-.5)*90,vy:gy*f-60*rnd(),gain:1.1+rnd()*2.4,rot:(rnd()-.5)*260});
+  }
+}
+function introDrive(dt){
+  const o=intro; o.t+=dt; const k=o.t, L=o.L, W=L.W, H=L.H;
+  /* shake: grows while she presses on the glass, bursts at the hit, then dies down */
+  const amp=k<T_LEAN?0:k<T_HIT?1+10*Math.pow((k-T_LEAN)/(T_HIT-T_LEAN),2):Math.max(0,26*(1-(k-T_HIT)/1.0));
+  const sx=(Math.sin(k*61)+Math.sin(k*97+1))*.5*amp, sy=(Math.sin(k*73+2)+Math.sin(k*53))*.5*amp;
+  o.fx.style.transform="translate("+sx.toFixed(1)+"px,"+sy.toFixed(1)+"px)"; o.shards.style.transform=o.fx.style.transform;
+  const lean=clamp01((k-T_LEAN)/(T_HIT-T_LEAN)), leanE=lean*lean*(3-2*lean);
+  const pre=k<T_HIT;
+  /* the monitor: bulges as she leans on the glass */
+  if(pre){ o.mon.style.transform="scale("+(1+.035*leanE).toFixed(4)+")"; o.mon.style.boxShadow="0 0 0 2px rgba(69,227,255,.6),0 0 "+(80+90*leanE).toFixed(0)+"px rgba(69,227,255,"+(.55+.4*leanE).toFixed(2)+"),0 34px 90px rgba(0,0,0,.75),inset 0 0 70px rgba(0,0,0,.85)"; }
+  /* the glass over her: cracks at the hit */
+  o.glass.style.opacity=pre?clamp01((k-T_ON)/.6):0;
+  if(pre) o.glass.style.transform="translate("+sx.toFixed(1)+"px,"+sy.toFixed(1)+"px) scale("+(1+.035*leanE).toFixed(4)+")";
+  if(k>=T_HIT-.06&&!o.crack){ o.crack=true; o.glass.style.opacity=1; o.glass.querySelectorAll("path").forEach(p=>p.style.strokeDashoffset=0); }
+  if(k>=T_HIT&&!o.hit){ o.hit=true;
+    o.rings.forEach(rg=>{const d=Math.max(W,H)*1.9; rg.style.width=rg.style.height=d.toFixed(0)+"px"; rg.style.left=L.cx+"px"; rg.style.top=L.cy+"px"; rg.classList.add("go")});
+    cv.style.clipPath="none"; cv.style.webkitClipPath="none"; makeShards(o); o.shatter=true; o.glass.style.opacity=0; o.mon.classList.add("dead"); }
+  /* white flash */
+  o.flash.style.opacity=k<T_HIT-.04?0:Math.max(0,.95*(1-(k-(T_HIT-.04))/.5)).toFixed(3);
+  /* the glass flies at the viewer */
+  if(o.shatter){ const pp=(k-T_HIT)/1.7;
+    o.sh.forEach(s=>{ const q=clamp01(pp), e=q*q, x=s.vx*e*1.1, y=s.vy*e+620*q*q, sc=1+s.gain*e*1.8;
+      s.d.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) scale("+sc.toFixed(3)+") rotate("+(s.rot*e).toFixed(1)+"deg)"; s.d.style.opacity=(1-clamp01((q-.5)/.5)).toFixed(3) });
+    /* the empty monitor sinks back and fades */
+    const mq=clamp01((k-T_HIT-.7)/2.8); o.mon.style.transform="scale("+(1.035-.12*mq).toFixed(4)+")"; o.mon.style.opacity=(1-mq*mq).toFixed(3); }
+  /* HER: inside the screen, pressing forward, then out */
+  const sH=L.sSmall*1.42; let s,y;
+  if(pre){ const idle=clamp01((k-T_ON)/1.3); s=L.sSmall*(.9+.1*idle)*(1+.42*leanE); y=L.cy+L.sSmall*.04*leanE; }
+  else{ const q=clamp01((k-T_HIT)/T_OUT), e=backOut(q,1.9); s=sH+(L.sBig-sH)*e; y=(L.cy+L.sSmall*.04)+(L.cyBig-(L.cy+L.sSmall*.04))*e; }
+  const hold=k>T_SET?Math.sin((k-T_SET)*1.3)*6:0;
+  cur.x=L.cx; cur.s=s; cur.y=y+hold;
+  cam.position.z=10.6-(pre?.5*leanE:.5+1.7*Math.min(1.25,backOut(clamp01((k-T_HIT)/T_OUT),1.6)));
+  const m=.93+.07*smooth((k-T_SET)/1.8), sc=cur.s*m/BH;
+  if(pre){ cv.style.filter="none"; o.shadow.style.opacity=0 }
+  else{ const q=clamp01((k-T_HIT)/T_OUT), ee=Math.min(1,backOut(q,1.9)), bz=q<.45?(1-q/.45)*7:0;
+    cv.style.filter="blur("+bz.toFixed(1)+"px) drop-shadow(0 "+(6+26*ee).toFixed(0)+"px "+(10+34*ee).toFixed(0)+"px rgba(0,0,0,"+(.5+.3*ee).toFixed(2)+")) drop-shadow(0 0 "+(18+30*ee).toFixed(0)+"px rgba(69,227,255,"+(.22+.2*ee).toFixed(2)+"))";
+    const sh=o.shadow, w=cur.s*1.05, h=cur.s*.9; sh.style.cssText="left:"+(cur.x+sx-w/2).toFixed(0)+"px;top:"+(cur.y+sy+cur.s*.12-h/2).toFixed(0)+"px;width:"+w.toFixed(0)+"px;height:"+h.toFixed(0)+"px;opacity:"+(.85*Math.min(1,ee*1.3)).toFixed(2); }
+  cv.style.transform="translate("+(cur.x-BW/2+sx).toFixed(1)+"px,"+(cur.y-BH/2+sy).toFixed(1)+"px) scale("+sc.toFixed(4)+")";
+  if(pre){ /* she is kept inside the glass until the hit */
+    const bl=cur.x+sx-BW*sc/2, bt=cur.y+sy-BH*sc/2, S=o.sc, ins=[(S.t-bt)/sc,(bl+BW*sc-S.r)/sc,(bt+BH*sc-S.b)/sc,(S.l-bl)/sc].map(v=>Math.max(0,v).toFixed(1)+"px");
+    const cp="inset("+ins.join(" ")+" round 8px)"; cv.style.clipPath=cp; cv.style.webkitClipPath=cp; }
+  cv.style.opacity=clamp01((k-T_ON-.2)/.8).toFixed(2);
+  at=-1;                            /* no wave and no wink here: her natural pose is left alone */
+  mx=cur.x; my=cur.y;               /* she looks straight at the visitor */
+  sayTick(o,k);
+  if(k>=END_AT){ introEnd(); return false }
+  return true;
+}
+/* back at the top of the page: it plays again */
+function topWatch(){
+  if(intro) return;
+  if(scrollY>innerHeight*.7){ introAway=true; return }
+  if(introAway&&scrollY<40&&t-introEndedAt>4){
+    const cw=document.getElementById("chatw"); if(cw&&!cw.hidden) return;   /* never interrupt a chat */
+    introAway=false; introBegin();
+  }
+}
+/* when 3D cannot play the intro (no WebGL, or reduced motion): only the greeting, no zoom */
+function greetOnly(){
+  try{ if(!introWanted()) return }catch(e){}
+  const o=introDom(false); o.t=0; let last0=performance.now(), done=false;
+  (function tick(now){ if(done) return; const k=(now-last0)/1000+T_SET-1.2; sayTick(o,k);
+    if(k>=END_AT||!document.getElementById("robotSay")){done=true; o.say.classList.remove("on"); setTimeout(()=>{o.say.remove(); const s=document.getElementById("introCss"); if(s) s.remove()},700); return}
+    requestAnimationFrame(tick)})(last0);
+  o.say.querySelector(".sk").onclick=()=>{o.say.remove(); done=true};
+  o.say.querySelector(".go").onclick=()=>{o.say.remove(); done=true; const b=document.getElementById("chatBtn"); if(b) b.click()};
+}
+
 function fallback2d(){
   if(fb||!window.__ROBOT_IMG) return;
   try{
@@ -20,7 +212,7 @@ function fallback2d(){
       fb.style.cssText="position:absolute;left:"+(x-s/2).toFixed(0)+"px;top:"+(y-s/2).toFixed(0)+"px;width:"+s.toFixed(0)+"px;height:"+s.toFixed(0)+"px;object-fit:cover;z-index:5;pointer-events:none;"+
         "-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);animation:r2f 6s ease-in-out infinite";
     };
-    place(); document.body.appendChild(fb);
+    place(); document.body.appendChild(fb); setTimeout(()=>{try{greetOnly()}catch(e){}},1200);
     addEventListener("resize",place); addEventListener("load",()=>setTimeout(place,300)); setTimeout(place,1500);
   }catch(e){}
 }
@@ -231,6 +423,9 @@ function pose(u,sm,wk,br,closeW,closeB,wave){
 
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt;
+  const IN=intro?introDrive(dt):false;
+  if(!intro&&Math.abs(cam.position.z-10.6)>.002) cam.position.z+=(10.6-cam.position.z)*Math.min(1,dt*3.2); else if(!intro) cam.position.z=10.6;
+  if(!IN){
   const scrolling=t-scrollAt<.25;
   if(scrolling){
     if(t-checkAt>.8){checkAt=t; /* while scrolling, only move if she would cover something */
@@ -248,6 +443,7 @@ function frame(now){
   if(t-fadeAt>.3){ /* while she glides over text she turns a little transparent, so nothing is hidden */
     fadeAt=t; const c=inHero()?0:covered(cur.x,cur.y,cur.s*m,obstacles());
     cv.style.opacity=(1-.62*Math.min(1,c*3)).toFixed(2);
+  }
   }
 
   /* the greeting, played each time she arrives: wave, wink, smirk */
@@ -282,8 +478,12 @@ function start(){
     const still=()=>{const p=heroSpot(); cv.style.transform="translate("+(p.x-BW/2)+"px,"+(p.y-BH/2)+"px) scale("+(p.s/BH)+")"; cv.style.opacity=inHero()?1:0};
     pose(0,.8,0,.3,0,0,0); renderer.render(scene,cam); still();
     addEventListener("scroll",still,{passive:true}); addEventListener("resize",still);
+    greetOnly();
   }else{
-    Object.assign(cur,tgt); cv.style.opacity=1; last=performance.now(); requestAnimationFrame(frame);
+    Object.assign(cur,tgt); cv.style.opacity=1; last=performance.now();
+    if(introWanted()) introBegin();
+    addEventListener("scroll",topWatch,{passive:true});
+    requestAnimationFrame(frame);
   }
 }
 const img=new Image();
