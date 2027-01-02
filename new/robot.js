@@ -103,7 +103,7 @@ const SND=(function(){
     dlIn.connect(dl); dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(musF); dlp.connect(rvIn);
   }
   function out(g,rv,dl){ g.connect(mIn); if(rv){ const x=ctx.createGain(); x.gain.value=rv; g.connect(x); x.connect(rvIn) } if(dl){ const x=ctx.createGain(); x.gain.value=dl; g.connect(x); x.connect(dlIn) } }
-  function osc(type,f,t,dur,det){ const o=ctx.createOscillator(); o.type=type; o.frequency.value=f; if(det) o.detune.value=det; o.start(t); o.stop(t+dur); return o }
+  function osc(type,f,t,dur,det){ const o=ctx.createOscillator(); o.type=type; o.frequency.value=f; if(det&&o.detune) o.detune.value=det; o.start(t); o.stop(t+dur); return o }
   function nm(t,dur,type,f0,f1,peak,a,rv,dl,q){
     if(!live(t)) return; const src=ctx.createBufferSource(); src.buffer=noise; src.loop=true; const f=ctx.createBiquadFilter(); f.type=type; f.Q.value=q||1;
     f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur); const g=ctx.createGain(); env(g,t,a,peak,Math.max(.02,dur-a)); src.connect(f); f.connect(g); out(g,rv,dl); src.start(t); src.stop(t+dur+.05) }
@@ -126,7 +126,7 @@ const SND=(function(){
   function lead(t,m,dur,vel){
     if(!live(t)) return; const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vel,t+.5); g.gain.exponentialRampToValueAtTime(vel*.7,t+dur*.7); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.6);
     const lf=ctx.createOscillator(); lf.frequency.value=5.2; const lg=ctx.createGain(); lg.gain.value=6; lf.connect(lg);
-    [["sine",0],["triangle",7]].forEach(([ty,c])=>{ const o=osc(ty,mf(m),t,dur+.7,c); lg.connect(o.detune); o.connect(g) }); lf.start(t); lf.stop(t+dur+.7); out(g,.9,.5) }
+    [["sine",0],["triangle",7]].forEach(([ty,c])=>{ const o=osc(ty,mf(m),t,dur+.7,c); if(o.detune) lg.connect(o.detune); o.connect(g) }); lf.start(t); lf.stop(t+dur+.7); out(g,.9,.5) }
   /* k is where the intro clock is now; the music is laid out from the start of the intro, so the drop always meets the glass */
   /* the music breathes with the kick: everything but the reverb dips for a moment on each beat */
   function pumpAt(t,depth){ if(!pump||!live(t)) return; const g=pump.gain; g.setValueAtTime(1,t-.004); g.linearRampToValueAtTime(depth||.42,t+.03); g.linearRampToValueAtTime(1,t+B*.78) }
@@ -193,7 +193,9 @@ const SND=(function(){
     }
     mo+=(op-mo)*(1-Math.exp(-dt*(op>mo?55:22))); mw+=(wd-mw)*(1-Math.exp(-dt*26)); mp+=(pr-mp)*(1-Math.exp(-dt*40)); mt+=(tt-mt)*(1-Math.exp(-dt*30)); mg+=(tg-mg)*(1-Math.exp(-dt*30));
     mres.o=mo<.025?0:mo; mres.w=mw; mres.p=mp; mres.t=mt; mres.g=mg; return mres }
-  return { at(v){ AT=v||0 }, duck, music, musicLate, groove, musFade, mouth, supported(){ return !!(window.AudioContext||window.webkitAudioContext) }, ac, load, resume, running, can, speak, pos, stop, hush, fx,
+  const safe=f=>function(){ try{ return f.apply(null,arguments) }catch(e){ return false } };
+  const mouthSafe=dt=>{ try{ return mouth(dt) }catch(e){ mres.o=mres.w=mres.p=mres.t=mres.g=0; return mres } };
+  return { at(v){ AT=v||0 }, duck:safe(duck), music:safe(music), musicLate:safe(musicLate), groove:safe(groove), musFade:safe(musFade), mouth:mouthSafe, supported(){ return !!(window.AudioContext||window.webkitAudioContext) }, ac:safe(ac), load:safe(load), resume:function(){ try{ return resume() }catch(e){ return Promise.resolve(false) } }, running:function(){ try{ return running() }catch(e){ return false } }, can, speak, pos, stop, hush:safe(hush), fx:{ crack:safe(fx.crack), glass:safe(fx.glass) },
     muted(){ return muted }, setMuted(v){ muted=!!v; try{ if(localStorage.getItem("aa-ck")==="1") localStorage.setItem("aa_snd",v?"off":"on") }catch(e){} } };
 })();
 /* Browsers only allow sound after the visitor has touched the page once. Any click, tap or key (the sound button or anywhere else) frees it:
@@ -261,15 +263,15 @@ function introDom(withScreen){
    ".introRing{position:fixed;z-index:44;border-radius:50%;border:3px solid rgba(69,227,255,.95);box-shadow:0 0 30px rgba(255,79,184,.7),inset 0 0 30px rgba(69,227,255,.5);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.1)}"+
    ".introRing.go{animation:inRing 1.35s cubic-bezier(.1,.7,.3,1) forwards}.introRing.go.b{animation-delay:.14s;border-color:rgba(255,79,184,.95)}.introRing.go.c{animation-delay:.3s;border-color:rgba(255,255,255,.95)}"+
    "@keyframes inRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}"+
-   "#robotSay{position:fixed;z-index:50;left:50%;transform:translateX(-50%) translateY(12px);width:min(90vw,420px);box-sizing:border-box;padding:12px 16px 11px;border-radius:16px;background:rgba(14,9,36,.93);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(143,99,255,.35);color:#fff;font:500 14px/1.42 Inter,system-ui,sans-serif;opacity:0;transition:opacity .5s,transform .5s}"+
-   "#robotSay.on{opacity:1;transform:translateX(-50%)}#robotSay.L{left:28px;width:min(42vw,430px);font-size:14.5px;transform:translateY(12px)}#robotSay.L.on{transform:none}"+
+   "#robotSay{position:fixed;z-index:50;left:50%;transform:translateX(-50%) translateY(12px);width:90vw;max-width:420px;width:min(90vw,420px);box-sizing:border-box;padding:12px 16px 11px;border-radius:16px;background:rgba(14,9,36,.93);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(143,99,255,.35);color:#fff;font:500 14px/1.42 Inter,system-ui,sans-serif;opacity:0;transition:opacity .5s,transform .5s}"+
+   "#robotSay.on{opacity:1;transform:translateX(-50%)}#robotSay.L{left:28px;width:42vw;max-width:430px;width:min(42vw,430px);font-size:14.5px;transform:translateY(12px)}#robotSay.L.on{transform:none}"+
    "#robotSay b{display:block;color:#ffc400;font-size:12px;margin-bottom:4px;letter-spacing:.2px}"+
    "#robotSay p{display:none;margin:0 0 4px}#robotSay p.on{display:block;animation:inLine .6s ease-out}@keyframes inLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"+
-   "#robotSay .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}"+
+   "#robotSay .acts{display:flex;margin-top:6px;flex-wrap:wrap}#robotSay .acts button{margin:0 8px 4px 0}"+
    "#robotSay button{font:600 13px Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff}"+
    "#robotSay button.go{background:linear-gradient(90deg,#7c4dff,#ff4fb8);border-color:transparent}"+
-   "#robotSay .snd{position:absolute;top:6px;right:9px;display:flex;align-items:center;gap:5px;padding:4px 7px;font-size:10.5px;line-height:1}#robotSay .snd svg{display:block}#robotSay .snd.ask{border-color:rgba(255,196,0,.75);color:#ffc400;animation:inAsk 1.6s ease-in-out infinite}@keyframes inAsk{50%{box-shadow:0 0 0 5px rgba(255,196,0,.18)}}#robotSay .snd.off{opacity:.65}"+
-   "#introSnd{position:fixed;z-index:52;right:16px;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(14,9,36,.88);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .5s;box-shadow:0 6px 24px rgba(0,0,0,.45)}#introSnd.show{opacity:1}#introSnd svg{display:block}"+
+   "#robotSay .snd{position:absolute;top:6px;right:9px;display:flex;align-items:center;padding:4px 7px;font-size:10.5px;line-height:1}#robotSay .snd span{margin-left:5px}#robotSay .snd svg{display:block}#robotSay .snd.ask{border-color:rgba(255,196,0,.75);color:#ffc400;animation:inAsk 1.6s ease-in-out infinite}@keyframes inAsk{50%{box-shadow:0 0 0 5px rgba(255,196,0,.18)}}#robotSay .snd.off{opacity:.65}"+
+   "#introSnd{position:fixed;z-index:52;right:16px;display:flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(14,9,36,.88);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .5s;box-shadow:0 6px 24px rgba(0,0,0,.45)}#introSnd.show{opacity:1}#introSnd svg{display:block}#introSnd span{margin-left:7px}"+
    "#introSnd.ask{border-color:rgba(255,196,0,.85);color:#ffc400;animation:inAsk 1.6s ease-in-out infinite}#introSnd.off{opacity:.7}"+
    "@media (prefers-reduced-motion:reduce){#introMon .scan{animation:none}#robotSay .snd.ask,#introSnd.ask{animation:none}}";
   document.head.appendChild(st);
@@ -569,6 +571,7 @@ function build(img){
 function setMouth(M,op,wd,tt,tg){
   if(!M) return; op=Math.round(op*30)/30; wd=Math.round(wd*8)/8; tt=Math.round((tt||0)*5)/5; tg=Math.round((tg||0)*5)/5; const key=op+"|"+wd+"|"+tt+"|"+tg; if(key===M.k) return; M.k=key;
   const g=M.c.getContext("2d"); g.clearRect(0,0,160,100); M.t.needsUpdate=true; if(op<.04) return;
+  const ell=(cx,cy,rx,ry)=>{ if(g.ellipse) g.ellipse(cx,cy,rx,ry,0,0,6.2832); else { g.save(); g.translate(cx,cy); g.scale(rx,ry); g.arc(0,0,1,0,6.2832); g.restore() } };
   const wide=Math.max(0,wd), rd=Math.max(0,-wd), a=11+5*op+5*wide-3.5*rd, h=1.2+op*(9-2*wide+2.5*rd), kb=.78+.2*rd;
   g.save(); g.translate(80,50); g.scale(2,2);
   const shape=()=>{ g.beginPath(); g.moveTo(-a,.3); g.quadraticCurveTo(0,-1-op*1.3,a,.3); g.bezierCurveTo(a*kb,h*1.08,-a*kb,h*1.08,-a,.3); g.closePath() };
@@ -576,8 +579,8 @@ function setMouth(M,op,wd,tt,tg){
   g.save(); shape(); g.clip();
   const th=Math.min(h*.3,2.5)*(1-.6*rd)+1.1*tt*Math.min(1,h/3), tgr=g.createLinearGradient(0,-2,0,th); tgr.addColorStop(0,"#f3eee8"); tgr.addColorStop(1,"#cdc4ba"); g.fillStyle=tgr; g.fillRect(-a,-2,2*a,th+2);
   if((wide>.25&&op>.35)||(tt>.75&&h>1.8)){ g.fillStyle="rgba(222,214,205,.72)"; g.fillRect(-a*.8,h-1.5,1.6*a,1.5) }
-  if(tg>.3){ g.fillStyle="rgba(176,78,90,.92)"; g.beginPath(); g.ellipse(0,Math.min(h*.62,th+1.1),a*.34,.9+.7*tg,0,0,6.2832); g.fill() }
-  if(h>5){ g.fillStyle="rgba(118,36,48,.85)"; g.beginPath(); g.ellipse(0,h*.95,a*.5,h*.2,0,0,6.2832); g.fill() }
+  if(tg>.3){ g.fillStyle="rgba(176,78,90,.92)"; g.beginPath(); ell(0,Math.min(h*.62,th+1.1),a*.34,.9+.7*tg); g.fill() }
+  if(h>5){ g.fillStyle="rgba(118,36,48,.85)"; g.beginPath(); ell(0,h*.95,a*.5,h*.2); g.fill() }
   g.restore();
   shape(); g.strokeStyle="rgba(150,72,84,.5)"; g.lineWidth=1.6; g.stroke(); g.strokeStyle="rgba(44,10,14,.55)"; g.lineWidth=.6; g.stroke();
   g.restore();
