@@ -8,8 +8,8 @@ let fb=null;
 /* =====================  INTRO: she steps out of the monitor, through the glass, toward the visitor  ===================== */
 let intro=null, introAway=false, introEndedAt=-99;
 const GREET={
-  en:{lines:["Hello! I'm Elizabeth, the assistant of Andreas Agent.","Welcome to our site. I'm so glad you're here.","After you've looked around, I'll be waiting for you in the chat for more details."],chat:"Chat with Elizabeth",skip:"Skip"},
-  el:{lines:["\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u0395\u03af\u03bc\u03b1\u03b9 \u03b7 Elizabeth, \u03b7 \u03b2\u03bf\u03b7\u03b8\u03cc\u03c2 \u03c4\u03bf\u03c5 Andreas Agent.","\u039a\u03b1\u03bb\u03ce\u03c2 \u03ae\u03c1\u03b8\u03b5\u03c2 \u03c3\u03c4\u03b7\u03bd \u03b9\u03c3\u03c4\u03bf\u03c3\u03b5\u03bb\u03af\u03b4\u03b1 \u03bc\u03b1\u03c2. \u03a7\u03b1\u03af\u03c1\u03bf\u03bc\u03b1\u03b9 \u03c0\u03bf\u03c5 \u03b5\u03af\u03c3\u03b1\u03b9 \u03b5\u03b4\u03ce.","\u0391\u03c6\u03bf\u03cd \u03b4\u03b5\u03b9\u03c2 \u03c4\u03bf\u03bd \u03b9\u03c3\u03c4\u03cc\u03c4\u03bf\u03c0\u03bf, \u03b8\u03b1 \u03c3\u03b5 \u03c0\u03b5\u03c1\u03b9\u03bc\u03ad\u03bd\u03c9 \u03c3\u03c4\u03bf chat \u03b3\u03b9\u03b1 \u03c0\u03b5\u03c1\u03b9\u03c3\u03c3\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03bb\u03b5\u03c0\u03c4\u03bf\u03bc\u03ad\u03c1\u03b5\u03b9\u03b5\u03c2."],chat:"\u03a3\u03c5\u03b6\u03ae\u03c4\u03b7\u03c3\u03b7 \u03bc\u03b5 \u03c4\u03b7\u03bd Elizabeth",skip:"\u03a0\u03b1\u03c1\u03ac\u03bb\u03b5\u03b9\u03c8\u03b7"}
+  en:{lines:["Hello! I'm Elizabeth, the assistant of Andreas Agent.","Welcome to our site. I'm so glad you're here.","After you've looked around, I'll be waiting for you in the chat for more details."],snd:"Sound",sndOn:"Turn sound on",sndOff:"Turn sound off",chat:"Chat with Elizabeth",skip:"Skip"},
+  el:{lines:["\u0393\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5! \u0395\u03af\u03bc\u03b1\u03b9 \u03b7 Elizabeth, \u03b7 \u03b2\u03bf\u03b7\u03b8\u03cc\u03c2 \u03c4\u03bf\u03c5 Andreas Agent.","\u039a\u03b1\u03bb\u03ce\u03c2 \u03ae\u03c1\u03b8\u03b5\u03c2 \u03c3\u03c4\u03b7\u03bd \u03b9\u03c3\u03c4\u03bf\u03c3\u03b5\u03bb\u03af\u03b4\u03b1 \u03bc\u03b1\u03c2. \u03a7\u03b1\u03af\u03c1\u03bf\u03bc\u03b1\u03b9 \u03c0\u03bf\u03c5 \u03b5\u03af\u03c3\u03b1\u03b9 \u03b5\u03b4\u03ce.","\u0391\u03c6\u03bf\u03cd \u03b4\u03b5\u03b9\u03c2 \u03c4\u03bf\u03bd \u03b9\u03c3\u03c4\u03cc\u03c4\u03bf\u03c0\u03bf, \u03b8\u03b1 \u03c3\u03b5 \u03c0\u03b5\u03c1\u03b9\u03bc\u03ad\u03bd\u03c9 \u03c3\u03c4\u03bf chat \u03b3\u03b9\u03b1 \u03c0\u03b5\u03c1\u03b9\u03c3\u03c3\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03bb\u03b5\u03c0\u03c4\u03bf\u03bc\u03ad\u03c1\u03b5\u03b9\u03b5\u03c2."],snd:"\u0389\u03c7\u03bf\u03c2",sndOn:"\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03ae\u03c7\u03bf\u03c5",sndOff:"\u0391\u03c0\u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03ae\u03c7\u03bf\u03c5",chat:"\u03a3\u03c5\u03b6\u03ae\u03c4\u03b7\u03c3\u03b7 \u03bc\u03b5 \u03c4\u03b7\u03bd Elizabeth",skip:"\u03a0\u03b1\u03c1\u03ac\u03bb\u03b5\u03b9\u03c8\u03b7"}
 };
 const T_ON=.55, T_LEAN=2.1, T_HIT=3.5, T_OUT=1.8, T_SET=T_HIT+T_OUT;
 const LINE_AT=[T_SET+.3,T_SET+2.7,T_SET+5.1], END_AT=T_SET+7.8;
@@ -18,6 +18,209 @@ const backOut=(p,c1)=>{const c3=c1+1; return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-
 function introWanted(){
   try{ if(/[?&]intro=0\b/.test(location.search)) return false }catch(e){}
   return scrollY<80;
+}
+
+/* ---- sound: effects are made in code (no files); her voice is a recording ---- */
+const VOICE={ en:{src:"assets/voice-en.mp3?v=1",lines:[.05,3.9,7.2],vis:[[0.12,0.1,0,0,0,0],[0.17,0.42,0.09,0,0.2,0],[0.23,0.5,0.2,0,0.2,0],[0.285,0.55,-0.2,0,0.5,1],[0.385,0.8,-0.7,0,0.2,0],[0.48,0.2,-1,0,0.1,0],[0.78,0,0,0,0,0],[0.87,0.1,0,0,0,0],[0.935,1,0.2,0,0.3,0],[1.03,0.25,1,0,0.8,0],[1.065,0,0,1,0,0],[1.14,0.35,0.5,0,0.5,0],[1.225,0.34,0.34,0,0.5,1],[1.34,0.35,0.5,0,0.5,0],[1.41,0.23,0.53,0,1,0],[1.46,0.5,0.2,0,0.2,0],[1.515,0,0,1,0,0],[1.56,0.5,0.2,0,0.2,0],[1.625,0.37,0.14,0,0.6,1],[1.75,0,0,0,0,0],[1.88,0.1,0,0,0,0],[1.97,0.38,0.15,0,0.6,1],[2.04,0.5,0.2,0,0.2,0],[2.26,0.5,0.2,0,0.2,0],[2.385,0.23,0.53,0,1,0],[2.46,0.35,0.5,0,0.5,0],[2.542,0.23,0.53,0,1,0],[2.597,0.39,0.2,0,0.7,0.8],[2.62,0.5,0.2,0,0.2,0],[2.661,0.39,0.2,0,0.7,0.8],[2.699,0.39,0.2,0,0.7,0.8],[2.73,0.5,0.2,0,0.2,0],[2.805,0.34,0.2,0,1,0],[2.86,0.85,0.7,0,0.5,0],[2.876,0.55,0.43,0,0.7,0.8],[2.925,0.28,0.56,0,0.7,0.8],[2.976,0.27,0.12,0,0.2,0],[3.08,0.25,1,0,0.8,0],[3.25,0.5,0.2,0,0.2,0],[3.285,0.3,0.39,0,1,0],[3.375,0.6,0.5,0,0.4,0],[3.47,0.25,1,0,0.8,0],[3.486,0.34,-0.16,0,0.7,0],[3.56,0.5,0.2,0,0.2,0],[3.625,0.38,0.2,0,0.7,0.8],[3.675,0.38,0.2,0,0.7,0.8],[3.79,0,0,0,0,0],[3.97,0.1,0,0,0,0],[4.04,0.38,-0.33,0,0,0],[4.11,0.6,0.5,0,0.4,0],[4.208,0.46,0.34,0,0.5,1],[4.263,0.42,0.09,0,0.2,0],[4.36,0.5,0.2,0,0.2,0],[4.423,0,0,1,0,0],[4.478,0.26,-0.34,0,0.7,0.8],[4.59,0.2,-1,0,0.1,0],[4.705,1,0.2,0,0.3,0],[4.766,0.24,-0.78,0,0.2,0],[4.8,0.2,-1,0,0.1,0],[4.816,0.53,0.39,0,1,0],[4.845,1,0.2,0,0.3,0],[4.94,0.25,1,0,0.8,0],[4.956,0.28,0.52,0,0.7,0.8],[5.24,0,0,0,0,0],[5.35,0.1,0,0,0,0],[5.535,1,0.2,0,0.3,0],[5.63,0.25,1,0,0.8,0],[5.683,0,0,1,0,0],[5.737,0.44,-0.01,0,1,0],[5.795,0.8,-0.7,0,0.2,0],[5.89,0.2,-1,0,0.1,0],[5.953,0.58,0.32,0,0.2,0],[6.008,0.57,0.43,0,0.5,1],[6.15,0.85,0.7,0,0.5,0],[6.258,0.55,0.43,0,0.7,0.8],[6.313,0.3,0.15,0,0.5,0],[6.35,0.4,-0.4,0,0.2,0],[6.515,0.36,0.23,0,0.2,0],[6.63,0.35,0.5,0,0.5,0],[6.695,0.31,-0.16,0,0.2,0],[6.96,0,0,0,0,0],[7.29,0.1,0,0,0,0],[7.41,0.85,0.7,0,0.5,0],[7.533,0.49,0.43,0,1,0],[7.588,0.35,-0.07,0,0.7,0.8],[7.64,0.4,-0.4,0,0.2,0],[7.72,0.21,-0.12,0,0.5,0],[7.76,0.2,-1,0,0.1,0],[7.828,0.2,-0.34,0,1,0],[7.883,0.34,-0.16,0,0.5,1],[7.96,0.35,-0.6,0,0.1,0],[8.027,0.36,-0.27,0,0.2,0],[8.082,0.32,-0.16,0,0.7,0.8],[8.16,0.5,0.2,0,0.2,0],[8.22,0.6,-0.24,0,0.2,0],[8.236,1,0.2,0,0.3,0],[8.33,0.2,-1,0,0.1,0],[8.346,0.26,-0.28,0,0.7,0.8],[8.385,0.26,-0.28,0,0.7,0.8],[8.73,0,0,0,0,0],[8.85,0.1,0,0,0,0],[8.915,1,0.2,0,0.3,0],[9.01,0.25,1,0,0.8,0],[9.037,0.3,0.56,0,0.5,1],[9.092,0,0,1,0,0],[9.12,0.25,1,0,0.8,0],[9.225,0.38,-0.33,0,0,0],[9.255,0.6,0.5,0,0.4,0],[9.35,0.25,1,0,0.8,0],[9.39,0.32,0.34,0,0.7,0.8],[9.48,0.35,0.5,0,0.5,0],[9.558,0.32,0.23,0,0.2,0],[9.613,0.29,-0.07,0,1,0],[9.67,0.4,-0.4,0,0.2,0],[9.77,0.21,-0.12,0,0.5,0],[9.89,0.2,-1,0,0.1,0],[10.068,0.32,0.34,0,0.7,0.8],[10.084,0.35,0.5,0,0.5,0],[10.123,0.38,0.15,0,0.6,1],[10.27,0.5,0.2,0,0.2,0],[10.435,0.49,0.04,0,0.7,0],[10.55,0.85,0.7,0,0.5,0],[10.579,0.55,0.43,0,0.7,0.8],[10.611,0.29,-0.07,0,1,0],[10.64,0.4,-0.4,0,0.2,0],[10.68,0,0,1,0,0],[10.72,0.8,-0.7,0,0.2,0],[10.828,0.51,-0.65,0,0.2,0],[10.883,0.28,0.56,0,0.7,0.8],[10.94,0.25,1,0,0.8,0],[11.04,0.44,0.34,0,0.7,0.8],[11.185,0.6,0.5,0,0.4,0],[11.28,0.25,1,0,0.8,0],[11.296,0.3,0.52,0,0.5,1],[11.335,0.18,0.73,0,1,0],[11.59,0,0,0,0,0]]}, el:null };
+const SND=(function(){
+  let ctx=null, fxg=null, vg=null, master=null, noise=null, muted=false, an=null, td=null, fd=null, vAlive=false, mo=0, mw=0, mp=0, mt=0, mg=0, vT0=0, curVis=null; const mres={o:0,w:0,p:0,t:0,g:0}, vtmp=[0,0,0,0,0]; const bufs={}, loading={};
+  function ac(){
+    if(ctx) return ctx;
+    try{
+      const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+      ctx=new C(); master=ctx.createGain(); master.gain.value=.9;
+      if(ctx.createDynamicsCompressor){ const cp=ctx.createDynamicsCompressor(); master.connect(cp); cp.connect(ctx.destination) } else master.connect(ctx.destination);
+      vg=ctx.createGain(); vg.gain.value=1; vg.connect(master); newFx();
+      try{ an=ctx.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=0; an.minDecibels=-110; an.maxDecibels=-20; vg.connect(an); td=new Uint8Array(an.fftSize); fd=new Uint8Array(an.frequencyBinCount) }catch(e){ an=null }
+      const n=ctx.sampleRate*2, b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; noise=b;
+    }catch(e){ ctx=null }
+    return ctx;
+  }
+  function newFx(){ fxg=ctx.createGain(); fxg.gain.value=.5; fxg.connect(master) }
+  function running(){ return !!ctx&&ctx.state==="running" }
+  function resume(){
+    const c=ac(); if(!c) return Promise.resolve(false);
+    if(c.state==="running") return Promise.resolve(true);
+    return new Promise(res=>{ let done=false; const fin=()=>{ if(!done){done=true; res(c.state==="running")} };
+      try{ const p=c.resume(); if(p&&p.then) p.then(fin,fin); else setTimeout(fin,60) }catch(e){ fin() }
+      setTimeout(fin,500) });
+  }
+  function load(lang){
+    const v=VOICE[lang]; if(!v||bufs[lang]||loading[lang]) return; const c=ac(); if(!c) return; loading[lang]=1;
+    fetch(v.src).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{ const p=c.decodeAudioData(ab,res,rej); if(p&&p.then) p.then(res,rej) }))
+      .then(b=>{ bufs[lang]=b }).catch(()=>{ loading[lang]=0 });
+  }
+  function can(lang){ return !muted&&running()&&!!bufs[lang] }
+  /* her voice; returns a handle, or null */
+  function speak(lang,onEnd){
+    if(!can(lang)) return null;
+    try{
+      const src=ctx.createBufferSource(); src.buffer=bufs[lang]; const g=ctx.createGain(); g.gain.value=1; src.connect(g); g.connect(vg);
+      const h={src,g,t0:ctx.currentTime+.02,stopped:false}; let fired=false;
+      src.onended=()=>{ if(!fired){fired=true; vAlive=false; onEnd&&onEnd(h.stopped)} };
+      src.start(h.t0); vAlive=true; vT0=h.t0; curVis=(VOICE[lang]||{}).vis||null; return h;
+    }catch(e){ return null }
+  }
+  function pos(h){ return ctx.currentTime-h.t0 }
+  function stop(h){ if(!h||h.stopped) return; h.stopped=true; try{ h.g.gain.cancelScheduledValues(ctx.currentTime); h.g.gain.setValueAtTime(h.g.gain.value,ctx.currentTime); h.g.gain.linearRampToValueAtTime(0,ctx.currentTime+.18); h.src.stop(ctx.currentTime+.2) }catch(e){} }
+  /* effects */
+  let AT=0; const T0=()=>ctx.currentTime+.01+AT;
+  function env(g,t,a,peak,d){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d) }
+  function nz(t,dur,type,f0,f1,peak,a,q){
+    const s=ctx.createBufferSource(); s.buffer=noise; s.loop=true; const f=ctx.createBiquadFilter(); f.type=type; f.Q.value=q||1;
+    f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=ctx.createGain(); env(g,t,a,peak,Math.max(.02,dur-a)); s.connect(f); f.connect(g); g.connect(fxg); s.start(t); s.stop(t+dur+.05);
+  }
+  function tone(t,dur,type,f0,f1,peak,a){
+    const o=ctx.createOscillator(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=ctx.createGain(); env(g,t,a,peak,Math.max(.02,dur-a)); o.connect(g); g.connect(fxg); o.start(t); o.stop(t+dur+.05);
+  }
+  /* the glass: the only sound that is an effect. The rest is music. */
+  const fx={
+    crack(){ if(!running()) return; const t=T0(); nz(t,.1,"highpass",3600,3600,.8,.002); nz(t+.05,.09,"bandpass",5200,2400,.5,.002,3); nz(t+.12,.07,"highpass",4200,4200,.4,.002) },
+    glass(){ if(!running()) return; const t=T0();
+      nz(t,1.15,"highpass",2200,7000,.6,.004); nz(t+.05,.5,"bandpass",3800,9000,.35,.01,.7);
+      for(let i=0;i<78;i++){ const u=Math.random(), tt=t+.02+1.35*u*u, f=1900+Math.random()*7400; tone(tt,.12+Math.random()*.3,"sine",f,f*.985,(.05+Math.random()*.09)*(1-u*.55),.002) }
+      for(let i=0;i<9;i++){ const tt=t+.25+i*.09+Math.random()*.05; nz(tt,.06,"highpass",3000+Math.random()*3000,5000,.2*(1-i*.08),.002) } }
+  };
+
+  /* ---------- the music: futuristic and galactic, 137 bpm, A minor ----------
+     The build-up is exactly two bars (3.5 s), so the drop lands on the moment the glass breaks. */
+  const B=3.5/6, BAR=B*4, HIT=3.5;
+  const PROG=[[57,60,64,67,71],[53,57,60,64,67],[48,55,60,64,67],[55,59,62,66,69]], ROOT=[33,29,36,31], LEADN=[76,81,79,74];
+  let mT0=0, pump=null, mIn=null, rvIn=null, dlIn=null, musF=null, musG=null, irBuf=null;
+  const mf=m=>440*Math.pow(2,(m-69)/12);
+  const live=t=>t>=ctx.currentTime-.03;
+  function ir(){ if(irBuf) return irBuf; const n=Math.floor(ctx.sampleRate*2.4); irBuf=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d=irBuf.getChannelData(c); let lp=0; for(let i=0;i<n;i++){ const x=(Math.random()*2-1)*Math.pow(1-i/n,2.6); lp+=(x-lp)*(.55-.4*i/n); d[i]=lp*1.8 } }
+    return irBuf }
+  function newMus(){
+    musF=ctx.createBiquadFilter(); musF.type="lowpass"; musF.frequency.value=17000; musG=ctx.createGain(); musG.gain.value=.78; musF.connect(musG); musG.connect(master);
+    pump=ctx.createGain(); pump.connect(musF); mIn=ctx.createGain(); mIn.connect(pump);
+    rvIn=ctx.createGain(); const cv=ctx.createConvolver(); cv.buffer=ir(); rvIn.connect(cv); const rw=ctx.createGain(); rw.gain.value=.9; cv.connect(rw); rw.connect(musF);
+    dlIn=ctx.createGain(); const dl=ctx.createDelay(1); dl.delayTime.value=B*.75; const fb=ctx.createGain(); fb.gain.value=.4; const dlp=ctx.createBiquadFilter(); dlp.type="lowpass"; dlp.frequency.value=3200;
+    dlIn.connect(dl); dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(musF); dlp.connect(rvIn);
+  }
+  function out(g,rv,dl){ g.connect(mIn); if(rv){ const x=ctx.createGain(); x.gain.value=rv; g.connect(x); x.connect(rvIn) } if(dl){ const x=ctx.createGain(); x.gain.value=dl; g.connect(x); x.connect(dlIn) } }
+  function osc(type,f,t,dur,det){ const o=ctx.createOscillator(); o.type=type; o.frequency.value=f; if(det) o.detune.value=det; o.start(t); o.stop(t+dur); return o }
+  function nm(t,dur,type,f0,f1,peak,a,rv,dl,q){
+    if(!live(t)) return; const src=ctx.createBufferSource(); src.buffer=noise; src.loop=true; const f=ctx.createBiquadFilter(); f.type=type; f.Q.value=q||1;
+    f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur); const g=ctx.createGain(); env(g,t,a,peak,Math.max(.02,dur-a)); src.connect(f); f.connect(g); out(g,rv,dl); src.start(t); src.stop(t+dur+.05) }
+  function pluck(t,m,dur,vel,rv,dl){
+    if(!live(t)) return; const f=mf(m), g=ctx.createGain(), fl=ctx.createBiquadFilter(); fl.type="lowpass"; fl.Q.value=4; fl.frequency.setValueAtTime(4200,t); fl.frequency.exponentialRampToValueAtTime(900,t+dur);
+    env(g,t,.004,vel,dur); const o1=osc("sawtooth",f,t,dur+.06,-5), o2=osc("triangle",f*2,t,dur+.06,4); o1.connect(fl); o2.connect(fl); fl.connect(g); out(g,rv,dl) }
+  function pad(t,notes,dur,vel,f0,f1){
+    if(t+dur<ctx.currentTime) return; const st=Math.max(t,ctx.currentTime), fl=ctx.createBiquadFilter(); fl.type="lowpass"; fl.Q.value=.8; fl.frequency.setValueAtTime(f0,st); fl.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=ctx.createGain(); g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(vel,st+.45); g.gain.setValueAtTime(vel,Math.max(st+.46,t+dur-.1)); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.55); fl.connect(g); out(g,.7,0);
+    notes.forEach(m=>{ [-9,0,9].forEach(c=>{ const o=osc("sawtooth",mf(m),st,t+dur+.6-st,c), og=ctx.createGain(); og.gain.value=.3; o.connect(og); og.connect(fl) }) }) }
+  function bass(t,m,dur,vel){
+    if(!live(t)) return; const f=mf(m), g=ctx.createGain(), fl=ctx.createBiquadFilter(); fl.type="lowpass"; fl.frequency.setValueAtTime(700,t); fl.frequency.exponentialRampToValueAtTime(150,t+dur); env(g,t,.006,vel,dur);
+    const o1=osc("sawtooth",f,t,dur+.06), o2=osc("sine",f,t,dur+.06); o1.connect(fl); o2.connect(fl); fl.connect(g); out(g,0,0) }
+  function kick(t,vel,big){
+    if(!live(t)) return; const o=ctx.createOscillator(); o.type="sine"; o.frequency.setValueAtTime(170,t); o.frequency.exponentialRampToValueAtTime(44,t+.12); const g=ctx.createGain(); env(g,t,.003,vel,big?.55:.28);
+    o.connect(g); out(g,big?.3:0,0); o.start(t); o.stop(t+(big?.7:.4)); nm(t,.025,"highpass",3000,3000,vel*.35,.001,0,0) }
+  function clap(t,vel){ nm(t,.13,"bandpass",1700,1500,vel,.004,.5,.12,1.2); nm(t+.014,.1,"bandpass",2400,2000,vel*.6,.003,.4,0,1.2) }
+  function hat(t,vel){ nm(t,.05,"highpass",8000,9000,vel,.002,.15,0) }
+  function snare(t,vel){ nm(t,.12,"bandpass",2200,1800,vel,.003,.4,0,.9); if(!live(t)) return; const o=ctx.createOscillator(); o.type="triangle"; o.frequency.setValueAtTime(230,t); o.frequency.exponentialRampToValueAtTime(150,t+.08); const g=ctx.createGain(); env(g,t,.003,vel*.7,.09); o.connect(g); out(g,.2,0); o.start(t); o.stop(t+.15) }
+  function lead(t,m,dur,vel){
+    if(!live(t)) return; const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vel,t+.5); g.gain.exponentialRampToValueAtTime(vel*.7,t+dur*.7); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.6);
+    const lf=ctx.createOscillator(); lf.frequency.value=5.2; const lg=ctx.createGain(); lg.gain.value=6; lf.connect(lg);
+    [["sine",0],["triangle",7]].forEach(([ty,c])=>{ const o=osc(ty,mf(m),t,dur+.7,c); lg.connect(o.detune); o.connect(g) }); lf.start(t); lf.stop(t+dur+.7); out(g,.9,.5) }
+  /* k is where the intro clock is now; the music is laid out from the start of the intro, so the drop always meets the glass */
+  /* the music breathes with the kick: everything but the reverb dips for a moment on each beat */
+  function pumpAt(t,depth){ if(!pump||!live(t)) return; const g=pump.gain; g.setValueAtTime(1,t-.004); g.linearRampToValueAtTime(depth||.42,t+.03); g.linearRampToValueAtTime(1,t+B*.78) }
+  function music(k){
+    if(!running()||muted||k>3.2) return false; newMus();
+    const now=ctx.currentTime, t0=now-k+.04, T=x=>t0+x;
+    musG.gain.setValueAtTime(k<.05?.0001:.78,now); if(k<.05) musG.gain.linearRampToValueAtTime(.78,now+.8);
+    /* before the drop: the screen switches on, a pad opens up, a pulse and an arpeggio climb, a riser and a snare roll lead into the hit */
+    pluck(T(.55),81,.22,.05,.5,.6); pluck(T(.7),88,.22,.04,.5,.6);
+    pad(T(.05),[45,52,57,60,64],3.4,.07,220,3200);
+    for(let x=B*1.5;x<3.42;){ const late=x>=2.1; bass(T(x),33,.2,.09+.13*(x/3.4)); x+=late?B/4:B/2 }
+    for(let b=2;b<6;b++){ kick(T(b*B),.3); pumpAt(T(b*B),.55) }
+    { const seq=[57,60,64,69]; let n=0; for(let x=B*2;x<3.44;x+=B/4,n++){ pluck(T(x),seq[n%4]+(x>=2.1?12:0),.22,.03+.09*((x-1.1)/2.3),.5,.5) } }
+    nm(T(2.1),1.38,"highpass",500,9000,.34,1.25,.5,0);
+    [2.625,2.9167,3.1111,3.2083,3.3056,3.4028].forEach((x,i)=>snare(T(x),.06+.045*i));
+    /* the drop */
+    kick(T(HIT),.95,true); bass(T(HIT),33,BAR*.95,.34); nm(T(HIT),1.9,"highpass",5200,5200,.3,.005,.8,0);
+    PROG[0].forEach(m=>pluck(T(HIT),m,1.2,.1,.6,.3));
+    mT0=t0; return true }
+  /* the groove that follows, laid out a few bars at a time so no single moment has too much to do */
+  function groove(n0,n1){
+    if(!ctx||!mIn) return; const t0=mT0, T=x=>t0+x, pat=[0,2,4,2,1,3,4,3,0,2,4,2,3,1,0,1];
+    for(let n=n0;n<n1;n++){ const S=HIT+n*BAR; if(S>19.8) break; const ch=PROG[n%4];
+      pad(T(S),ch,BAR+.1,.055,900,2600);
+      if(n>0&&n%4===0) nm(T(S),1.8,"highpass",5200,5200,.16,.005,.8,0);                 /* a crash when the chords come round again */
+      for(let bt=0;bt<4;bt++){ if(!(n===0&&bt===0)) kick(T(S+bt*B),.42); pumpAt(T(S+bt*B),n===0&&bt===0?.3:.42); if(bt===1||bt===3) clap(T(S+bt*B),.2);
+        hat(T(S+bt*B+B/2),.1); hat(T(S+bt*B+B*.25),.035); hat(T(S+bt*B+B*.75),.035);
+        if(n>=1) ch.slice(0,3).forEach(m=>pluck(T(S+bt*B+B/2),m+12,.2,.032,.5,.6)) }   /* offbeat chord stabs */
+      if(n%4===3){ nm(T(S+2*B),2*B,"highpass",500,8000,.2,2*B*.9,.5,0); [0,.25,.5,.75].forEach((f,i)=>snare(T(S+3*B+f*B),.08+.05*i)) }   /* a build into the next chords */
+      for(let j=0;j<8;j++){ if(n===0&&j===0) continue; bass(T(S+j*B/2),ROOT[n%4]+(j%4===3?12:0),.24,.2) }
+      for(let q=0;q<16;q++){ if(n===0&&q<4) continue; pluck(T(S+q*B/4),ch[pat[q]]+12,.34,.075+(q%4===0?.035:0),.5,.55) }
+      if(n>=1) lead(T(S+.05),LEADN[n%4],BAR*.9,.045) } }
+  function musFade(sec){ if(!ctx||!musG) return; try{ const n=ctx.currentTime; musG.gain.cancelScheduledValues(n); musG.gain.setValueAtTime(musG.gain.value,n); musG.gain.linearRampToValueAtTime(0,n+(sec||.6)) }catch(e){} }
+  /* her voice comes first: the music sinks under it, and the glass tail with it */
+  function duck(){ if(!ctx) return; try{ const n=ctx.currentTime;
+    if(fxg){ fxg.gain.cancelScheduledValues(n); fxg.gain.setValueAtTime(fxg.gain.value,n); fxg.gain.linearRampToValueAtTime(.04,n+.25) }
+    if(musG){ musG.gain.cancelScheduledValues(n); musG.gain.setValueAtTime(musG.gain.value,n); musG.gain.linearRampToValueAtTime(.22,n+.45); musF.frequency.cancelScheduledValues(n); musF.frequency.setValueAtTime(musF.frequency.value,n); musF.frequency.linearRampToValueAtTime(3400,n+.45) } }catch(e){} }
+  /* everything that is still sounding fades out (skip, escape, chat, mute) */
+  function hush(sec){ if(!ctx) return; try{ const n=ctx.currentTime, old=fxg; old.gain.cancelScheduledValues(n); old.gain.setValueAtTime(old.gain.value,n); old.gain.linearRampToValueAtTime(0,n+.15); newFx(); musFade(sec||.15) }catch(e){} }
+  /* how far her mouth is open: follows the loudness of her voice, wider on bright sounds */
+  const c01=v=>v<0?0:v>1?1:v;
+  /* the mouth-shape timeline, read with a smooth curve through the key shapes */
+  function visAt(p,out){
+    const v=curVis, n=v.length; if(p<=v[0][0]||p>=v[n-1][0]){ out[0]=out[1]=out[2]=out[3]=out[4]=0; return }
+    let lo=0,hi=n-1; while(hi-lo>1){ const m=(lo+hi)>>1; if(v[m][0]<=p) lo=m; else hi=m }
+    const a=v[lo], b=v[lo+1], p0=v[Math.max(0,lo-1)], p3=v[Math.min(n-1,lo+2)], h=b[0]-a[0], u=(p-a[0])/h, u2=u*u, u3=u2*u;
+    for(let c=1;c<6;c++){ const m1=(b[c]-p0[c])/((b[0]-p0[0])||1)*h, m2=(p3[c]-a[c])/((p3[0]-a[0])||1)*h;
+      out[c-1]=(2*u3-3*u2+1)*a[c]+(u3-2*u2+u)*m1+(-2*u3+3*u2)*b[c]+(u3-u2)*m2 } }
+  /* her mouth: the shape comes from the words, how far it opens from the loudness of her voice */
+  function mouth(dt){
+    let op=0, wd=0, pr=0, tt=0, tg=0;
+    if(an&&vAlive){
+      an.getByteTimeDomainData(td); let sq=0; for(let i=0;i<td.length;i++){ const v=(td[i]-128)/128; sq+=v*v } const r=Math.sqrt(sq/td.length);
+      const A=Math.pow(c01((r-.013)/.12),.8);
+      if(curVis){
+        visAt(ctx.currentTime-vT0-(ctx.outputLatency||0),vtmp);
+        const vop=c01(vtmp[0]); wd=Math.max(-1,Math.min(1,vtmp[1])); pr=c01(vtmp[2]); tt=c01(vtmp[3]); tg=c01(vtmp[4]);
+        op=A*(.3+.95*vop); op=Math.max(op,.13*tt*Math.min(1,A*3)); op*=(1-pr); if(op>1) op=1;
+      }else op=A;
+    }
+    mo+=(op-mo)*(1-Math.exp(-dt*(op>mo?55:22))); mw+=(wd-mw)*(1-Math.exp(-dt*26)); mp+=(pr-mp)*(1-Math.exp(-dt*40)); mt+=(tt-mt)*(1-Math.exp(-dt*30)); mg+=(tg-mg)*(1-Math.exp(-dt*30));
+    mres.o=mo<.025?0:mo; mres.w=mw; mres.p=mp; mres.t=mt; mres.g=mg; return mres }
+  return { at(v){ AT=v||0 }, duck, music, groove, musFade, mouth, supported(){ return !!(window.AudioContext||window.webkitAudioContext) }, ac, load, resume, running, can, speak, pos, stop, hush, fx,
+    muted(){ return muted }, setMuted(v){ muted=!!v; try{ if(localStorage.getItem("aa-ck")==="1") localStorage.setItem("aa_snd",v?"off":"on") }catch(e){} } };
+})();
+/* no button: the sound starts by itself. Browsers only allow audio after the visitor has touched the page once, so the first touch (a click, a tap, a key) unlocks it for every later play */
+(function(){ const ev=["pointerdown","keydown","touchend","click"], f=()=>{ SND.resume().then(ok=>{ if(ok) ev.forEach(e=>removeEventListener(e,f,true)) }) }; ev.forEach(e=>addEventListener(e,f,true)) })();
+try{ if(/[?&]debug=1\b/.test(location.search)) window.__SND=SND }catch(e){}
+const SPK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>';
+const ICON_ON=SPK+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>', ICON_OFF=SPK+'<path d="m16 9 5 6M21 9l-5 6"/></svg>';
+/* the small sound button in her greeting box */
+function wireSnd(o){
+  const b=o.say.querySelector(".snd"); if(!b) return;
+  if(!o.withFx||!SND.supported()){ b.remove(); return }
+  const G=o.G;
+  o.paint=()=>{ const off=SND.muted(), live=o.vplay||(o.snd&&SND.running());
+    b.className="snd"+(off?" off":live?" on":" ask"); const lab=off?G.sndOn:G.sndOff; b.setAttribute("aria-label",lab); b.title=lab;
+    b.innerHTML=(off?ICON_OFF:ICON_ON)+((!off&&!live)?"<span>"+G.snd+"</span>":"") };
+  o.paint();
+  b.onclick=e=>{ e.stopPropagation();
+    if(!SND.muted()&&(o.vplay||o.snd&&SND.running())){ SND.setMuted(true); SND.stop(o.vh); SND.hush(.3); o.vplay=false; o.vmode=false; o.snd=false; o.paint(); return }
+    SND.setMuted(false);
+    SND.resume().then(ok=>{ if(ok){ o.snd=true; if(o.vtried) lateVoice(o) } o.paint() }); };
+}
+function voiceDone(o,stopped){ o.vplay=false; o.vdone=true; o.vdoneK=o.t; if(!stopped&&intro===o) SND.musFade(1); if(o.paint) o.paint() }
+/* voice started by a tap after the greeting has begun: it is spoken from its start */
+function lateVoice(o){
+  if(o.vplay||!intro||intro!==o) return;
+  const h=SND.speak(o.lang,st=>voiceDone(o,st)); if(h){ SND.duck(); o.vh=h; o.vplay=true; o.vmode=false }
+}
+function startVoice(o){
+  o.vtried=1;
+  if(!o.snd||!intro) return;
+  const h=SND.speak(o.lang,st=>voiceDone(o,st));
+  if(h){ SND.duck(); o.vh=h; o.vplay=true; o.vmode=true; o.vt=0; if(o.paint) o.paint() }
 }
 function introDom(withScreen){
   const el=document.documentElement.lang==="el", G=GREET[el?"el":"en"], ph=innerWidth<700;
@@ -45,14 +248,15 @@ function introDom(withScreen){
    ".introRing{position:fixed;z-index:44;border-radius:50%;border:3px solid rgba(69,227,255,.95);box-shadow:0 0 30px rgba(255,79,184,.7),inset 0 0 30px rgba(69,227,255,.5);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.1)}"+
    ".introRing.go{animation:inRing 1.35s cubic-bezier(.1,.7,.3,1) forwards}.introRing.go.b{animation-delay:.14s;border-color:rgba(255,79,184,.95)}.introRing.go.c{animation-delay:.3s;border-color:rgba(255,255,255,.95)}"+
    "@keyframes inRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}"+
-   "#robotSay{position:fixed;z-index:50;left:50%;transform:translateX(-50%) translateY(12px);width:min(92vw,520px);box-sizing:border-box;padding:16px 20px 14px;border-radius:20px;background:rgba(14,9,36,.93);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(143,99,255,.35);color:#fff;font:500 16px/1.5 Inter,system-ui,sans-serif;opacity:0;transition:opacity .5s,transform .5s}"+
-   "#robotSay.on{opacity:1;transform:translateX(-50%)}"+
-   "#robotSay b{display:block;color:#ffc400;font-size:13px;margin-bottom:6px;letter-spacing:.2px}"+
-   "#robotSay p{display:none;margin:0 0 6px}#robotSay p.on{display:block;animation:inLine .6s ease-out}@keyframes inLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"+
-   "#robotSay .acts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}"+
-   "#robotSay button{font:600 14px Inter,system-ui,sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff}"+
+   "#robotSay{position:fixed;z-index:50;left:50%;transform:translateX(-50%) translateY(12px);width:min(90vw,420px);box-sizing:border-box;padding:12px 16px 11px;border-radius:16px;background:rgba(14,9,36,.93);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(143,99,255,.35);color:#fff;font:500 14px/1.42 Inter,system-ui,sans-serif;opacity:0;transition:opacity .5s,transform .5s}"+
+   "#robotSay.on{opacity:1;transform:translateX(-50%)}#robotSay.L{left:28px;width:min(42vw,430px);font-size:14.5px;transform:translateY(12px)}#robotSay.L.on{transform:none}"+
+   "#robotSay b{display:block;color:#ffc400;font-size:12px;margin-bottom:4px;letter-spacing:.2px}"+
+   "#robotSay p{display:none;margin:0 0 4px}#robotSay p.on{display:block;animation:inLine .6s ease-out}@keyframes inLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"+
+   "#robotSay .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}"+
+   "#robotSay button{font:600 13px Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff}"+
    "#robotSay button.go{background:linear-gradient(90deg,#7c4dff,#ff4fb8);border-color:transparent}"+
-   "@media (prefers-reduced-motion:reduce){#introMon .scan{animation:none}}";
+   "#robotSay .snd{position:absolute;top:6px;right:9px;display:flex;align-items:center;gap:5px;padding:4px 7px;font-size:10.5px;line-height:1}#robotSay .snd svg{display:block}#robotSay .snd.ask{border-color:rgba(255,196,0,.75);color:#ffc400;animation:inAsk 1.6s ease-in-out infinite}@keyframes inAsk{50%{box-shadow:0 0 0 5px rgba(255,196,0,.18)}}#robotSay .snd.off{opacity:.65}"+
+   "@media (prefers-reduced-motion:reduce){#introMon .scan{animation:none}#robotSay .snd.ask{animation:none}}";
   document.head.appendChild(st);
   const mk=(id,cls,parent)=>{const d=document.createElement("div"); if(id) d.id=id; if(cls) d.className=cls; (parent||document.body).appendChild(d); return d};
   const o={el,G,ph};
@@ -66,16 +270,20 @@ function introDom(withScreen){
   say.innerHTML="<b>Elizabeth</b>"+G.lines.map(l=>"<p>"+l+"</p>").join("")+"<div class=\"acts\"><button type=\"button\" class=\"go\">"+G.chat+"</button><button type=\"button\" class=\"sk\">"+G.skip+"</button></div>";
   say.querySelector(".go").onclick=()=>{introEnd(); const b=document.getElementById("chatBtn"); if(b) b.click()};
   say.querySelector(".sk").onclick=()=>introEnd();
-  o.say=say; o.paras=[...say.querySelectorAll("p")]; o.shown=0; o.acts=say.querySelector(".acts"); o.acts.style.display="none";
+  o.say=say; o.lang=el?"el":"en"; o.withFx=!!withScreen; o.paras=[...say.querySelectorAll("p")]; o.shown=0; o.acts=say.querySelector(".acts"); o.acts.style.display="none";
+  wireSnd(o);
   return o;
 }
 function sayPlace(o){ /* above the chat button and the cookie note, never over them */
   const W=innerWidth, ck=document.querySelector(".cookie:not(.gone)"); let b=o.ph?108:40;
-  if(ck&&W<1300) b=Math.max(b,ck.offsetHeight+30);
+  const L=W>=1000; o.say.classList.toggle("L",L);   /* on a wide screen the box sits in the left corner, so her face and lips stay free */
+  if(ck&&(L||W<1300)) b=Math.max(b,ck.offsetHeight+30);
   o.say.style.bottom=b+"px";
 }
 function sayTick(o,k){
-  while(o.shown<LINE_AT.length&&k>=LINE_AT[o.shown]){ if(o.shown===0){sayPlace(o); o.say.classList.add("on")} o.paras[o.shown].classList.add("on"); o.shown++; if(o.shown===LINE_AT.length) o.acts.style.display="flex" }
+  let tv=k, arr=LINE_AT;
+  if(o.vmode){ if(!(o.vt>=0)) return; tv=o.vt; arr=VOICE[o.lang].lines }
+  while(o.shown<arr.length&&tv>=arr[o.shown]){ if(o.shown===0){sayPlace(o); o.say.classList.add("on")} o.paras[o.shown].classList.add("on"); o.shown++; if(o.shown===arr.length) o.acts.style.display="flex" }
 }
 /* cracks: rays from the hit point, drawn as paths */
 function crackPaths(fx,fy){
@@ -99,6 +307,9 @@ function introLayout(o){
 function introBegin(){
   const o=introDom(true); document.documentElement.classList.add("introing");
   o.t=0; o.hit=false; o.crack=false; o.shatter=false; o.pr0=renderer.getPixelRatio(); o.sh=[];
+  o.snd=false; o.vmode=false; o.vplay=false; o.vdone=false; o.vdoneK=-99; o.vtried=0; o.vt=-1; o.sf=0; o.mus=0; o.mfade=0;
+  if(SND.supported()){ SND.load(o.lang); } if(SND.supported()&&!SND.muted()){ if(SND.running()) o.snd=true; else SND.resume().then(ok=>{ if(ok&&intro===o){ o.snd=true; if(o.paint) o.paint() } }) }
+  if(o.paint) o.paint();
   introLayout(o); intro=o;
   { const gw=o.sc.r-o.sc.l, gh=o.sc.b-o.sc.t; o.glass.innerHTML="<svg viewBox=\"0 0 "+gw.toFixed(0)+" "+gh.toFixed(0)+"\">"+crackPaths(gw/100,gh/100).map(d=>"<path d=\""+d+"\"/>").join("")+"</svg>";
     o.glass.querySelectorAll("path").forEach(p=>{const n=p.getTotalLength()+2; p.style.strokeDasharray=n; p.style.strokeDashoffset=n; p.style.transition="stroke-dashoffset .22s ease-out"}); }
@@ -111,6 +322,7 @@ function introBegin(){
 }
 function introEnd(){
   const o=intro; if(!o) return; intro=null; introEndedAt=t; introAway=false;
+  try{ if(o.vh) SND.stop(o.vh); SND.hush(.8) }catch(e){}
   removeEventListener("keydown",o.keys); removeEventListener("scroll",o.scr); removeEventListener("resize",o.rs);
   [o.dim,o.fx,o.flash].forEach(x=>{ if(x){x.style.transition="opacity .7s"; x.style.opacity=0} });
   o.say.classList.remove("on"); cv.style.clipPath="none"; cv.style.webkitClipPath="none"; cv.style.filter=""; if(o.shadow) o.shadow.style.transition="opacity .7s", o.shadow.style.opacity=0;
@@ -173,8 +385,18 @@ function introDrive(dt){
   cv.style.opacity=clamp01((k-T_ON-.2)/.8).toFixed(2);
   at=-1;                            /* no wave and no wink here: her natural pose is left alone */
   mx=cur.x; my=cur.y;               /* she looks straight at the visitor */
+  /* sound: the music is laid out from the start, the glass is an effect at the hit */
+  if(o.snd){
+    if(!o.mus){ o.mus=1; o.gv=0; if(!SND.music(k)) o.mus=2 }
+    if(o.mus===1){ if(o.gv===0&&k>=1.5){ o.gv=1; SND.groove(0,4) } else if(o.gv===1&&k>=6){ o.gv=2; SND.groove(4,8) } else if(o.gv===2&&k>=10.5){ o.gv=3; SND.groove(8,10) } }
+    if(k>=T_HIT-.06&&o.sf<1){ o.sf=1; SND.fx.crack() }
+    if(k>=T_HIT&&o.sf<2){ o.sf=2; SND.fx.glass() } }
+  if(!o.vmode&&!o.vplay&&!o.mfade&&k>=END_AT-.9){ o.mfade=1; SND.musFade(.9) }
+  if(!o.vtried&&k>=T_SET+.05) startVoice(o);
+  if(o.vplay&&o.vh&&o.vmode) o.vt=SND.pos(o.vh);
   sayTick(o,k);
-  if(k>=END_AT){ introEnd(); return false }
+  if(o.vmode){ if(o.vdone&&k>=o.vdoneK+.9){ introEnd(); return false } }
+  else if(k>=END_AT&&!o.vplay&&k>=o.vdoneK+.9){ introEnd(); return false }
   return true;
 }
 /* back at the top of the page: it plays again */
@@ -254,7 +476,7 @@ const px=x=>(x-PVX)*P, py=y=>(PVY-y)*P; /* image point to a spot relative to tha
 
 const bot=new T.Group(); scene.add(bot);
 const head=new T.Group(); head.position.set(wx(PVX),wy(PVY),.03); bot.add(head);
-let face, base, vix, viy, eyes=[], ready=false;
+let face, base, vix, viy, eyes=[], ready=false, mouthO=null;
 
 /* ---------- cut the portrait into two layers: body and head ---------- */
 const SC=2;
@@ -322,7 +544,28 @@ function build(img){
     const m=mesh(new T.PlaneGeometry(40*P,20*P),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthWrite:false}),head,px(ex),py(ey),.004);
     m.renderOrder=2; eyes.push({c,t,low:k?low.map(v=>v*.78|0):low,s,cl:-1,m});
   });
+  /* the inside of her mouth, drawn over the lips when they part */
+  { const mc=mk(160,100), mt=new T.CanvasTexture(mc); mt.colorSpace=T.SRGBColorSpace;
+    const mm=mesh(new T.PlaneGeometry(80*P,50*P),flat(mt),head,px(MOUTH[0]),py(MOUTH[1]),.004); mm.renderOrder=2; mouthO={c:mc,t:mt,k:"",m:mm}; }
   ready=true;
+}
+
+/* draw the open mouth: op is how far the lips part (0..1), wd how wide she smiles on bright sounds */
+function setMouth(M,op,wd,tt,tg){
+  if(!M) return; op=Math.round(op*30)/30; wd=Math.round(wd*8)/8; tt=Math.round((tt||0)*5)/5; tg=Math.round((tg||0)*5)/5; const key=op+"|"+wd+"|"+tt+"|"+tg; if(key===M.k) return; M.k=key;
+  const g=M.c.getContext("2d"); g.clearRect(0,0,160,100); M.t.needsUpdate=true; if(op<.04) return;
+  const wide=Math.max(0,wd), rd=Math.max(0,-wd), a=11+5*op+5*wide-3.5*rd, h=1.2+op*(9-2*wide+2.5*rd), kb=.78+.2*rd;
+  g.save(); g.translate(80,50); g.scale(2,2);
+  const shape=()=>{ g.beginPath(); g.moveTo(-a,.3); g.quadraticCurveTo(0,-1-op*1.3,a,.3); g.bezierCurveTo(a*kb,h*1.08,-a*kb,h*1.08,-a,.3); g.closePath() };
+  shape(); const gr=g.createLinearGradient(0,-1,0,h); gr.addColorStop(0,"#3a0f15"); gr.addColorStop(.5,"#260a0f"); gr.addColorStop(1,"#130508"); g.fillStyle=gr; g.fill();
+  g.save(); shape(); g.clip();
+  const th=Math.min(h*.3,2.5)*(1-.6*rd)+1.1*tt*Math.min(1,h/3), tgr=g.createLinearGradient(0,-2,0,th); tgr.addColorStop(0,"#f3eee8"); tgr.addColorStop(1,"#cdc4ba"); g.fillStyle=tgr; g.fillRect(-a,-2,2*a,th+2);
+  if((wide>.25&&op>.35)||(tt>.75&&h>1.8)){ g.fillStyle="rgba(222,214,205,.72)"; g.fillRect(-a*.8,h-1.5,1.6*a,1.5) }
+  if(tg>.3){ g.fillStyle="rgba(176,78,90,.92)"; g.beginPath(); g.ellipse(0,Math.min(h*.62,th+1.1),a*.34,.9+.7*tg,0,0,6.2832); g.fill() }
+  if(h>5){ g.fillStyle="rgba(118,36,48,.85)"; g.beginPath(); g.ellipse(0,h*.95,a*.5,h*.2,0,0,6.2832); g.fill() }
+  g.restore();
+  shape(); g.strokeStyle="rgba(150,72,84,.5)"; g.lineWidth=1.6; g.stroke(); g.strokeStyle="rgba(44,10,14,.55)"; g.lineWidth=.6; g.stroke();
+  g.restore();
 }
 
 /* draw a closing eyelid: c is 0 (open) to 1 (shut) */
@@ -348,7 +591,8 @@ function setLid(E,c){
 
 /* bend the face: sm is a smile, wk the cheek lifting with a wink, br the brows going up (all 0..1) */
 const G=(dx,dy,s)=>Math.exp(-(dx*dx+dy*dy)/(2*s*s));
-function bend(sm,wk,br){
+function bend(sm,wk,br,op,wd,pr){
+  const wide=Math.max(0,wd), rd=Math.max(0,-wd);
   const p=face.geometry.attributes.position.array, n=vix.length;
   for(let i=0;i<n;i++){
     const x=vix[i], y=viy[i]; let dx=0, dy=0;
@@ -358,6 +602,12 @@ function bend(sm,wk,br){
       if(s<0) dy-=2.8*wk*G(x-192,y-218,13);
       dy-=2*br*G(x-(MOUTH[0]+s*40),y-178,14);
     }
+    if(op>.02){ const lx=x-MOUTH[0]; /* the lower lip and the chin drop, the upper lip lifts a little */
+      dy+=7*op*G(lx,y-(MOUTH[1]+7),11)+4*op*G(lx,y-(MOUTH[1]+27),17)-1.4*op*G(lx,y-(MOUTH[1]-5),8);
+      for(let k2=0;k2<2;k2++){ const s2=k2?1:-1; dx+=s2*(2.4*wide-3.3*rd)*G(x-(MOUTH[0]+s2*29),y-MOUTH[1],9) } }   /* the corners spread on "ee" and draw in on "oo" */
+    if(pr>.02){ const lx=x-MOUTH[0]; /* lips pressed together for m, b and p */
+      dy+=1.3*pr*G(lx,y-(MOUTH[1]-3),8)-1.1*pr*G(lx,y-(MOUTH[1]+5),8);
+      for(let k2=0;k2<2;k2++){ const s2=k2?1:-1; dx-=s2*1.6*pr*G(x-(MOUTH[0]+s2*29),y-MOUTH[1],9) } }
     p[i*3]=base[i*3]+dx*P; p[i*3+1]=base[i*3+1]-dy*P;
   }
   face.geometry.attributes.position.needsUpdate=true;
@@ -423,8 +673,8 @@ addEventListener("scroll",()=>{scrollAt=t},{passive:true});
 addEventListener("resize",()=>{tgt=findSpot(); at=0});
 const arrived=()=>Math.hypot(tgt.x-cur.x,tgt.y-cur.y)<22&&Math.abs(tgt.s-cur.s)<16;
 
-function pose(u,sm,wk,br,closeW,closeB,wave){
-  bend(sm,wk,br); setLid(eyes[0],closeW); setLid(eyes[1],closeB);
+function pose(u,sm,wk,br,closeW,closeB,wave,op,wd,pr,tt,tg){
+  bend(sm,wk,br,op||0,wd||0,pr||0); setMouth(mouthO,op||0,wd||0,tt||0,tg||0); setLid(eyes[0],closeW); setLid(eyes[1],closeB);
 }
 
 function frame(now){
@@ -465,7 +715,8 @@ function frame(now){
   const looking=g>.6&&g<4.2?0:1;
   const tx=Math.max(-1,Math.min(1,(mx-cur.x)/600)), ty=Math.max(-1,Math.min(1,(my-cur.y)/600));
   lookX+=(tx*looking-lookX)*Math.min(1,dt*3); lookY+=(ty*looking-lookY)*Math.min(1,dt*3);
-  pose(u,sm,wink,.15+.5*smirk,closeR,closeL,g);
+  const mv=SND.mouth(dt); let mo=mv.o, mw=mv.w, mp=mv.p, mt=mv.t, mg=mv.g; if(window.__mouthTest>=0){ mo=window.__mouthTest; mw=window.__mouthW||0; mp=window.__mouthP||0; mt=window.__mouthT||0; mg=window.__mouthG||0 }
+  pose(u,sm,wink,.15+.5*smirk,closeR,closeL,g,mo,mw,mp,mt,mg);
 
   /* body language: soft, slow */
   bot.position.y=Math.sin(t*1.3)*.04;
