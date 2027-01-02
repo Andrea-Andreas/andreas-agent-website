@@ -24,6 +24,7 @@ function introWanted(){
 const VOICE={ en:{src:"assets/voice-en.mp3?v=1",lines:[.05,3.9,7.2],vis:[[0.12,0.1,0,0,0,0],[0.17,0.42,0.09,0,0.2,0],[0.23,0.5,0.2,0,0.2,0],[0.285,0.55,-0.2,0,0.5,1],[0.385,0.8,-0.7,0,0.2,0],[0.48,0.2,-1,0,0.1,0],[0.78,0,0,0,0,0],[0.87,0.1,0,0,0,0],[0.935,1,0.2,0,0.3,0],[1.03,0.25,1,0,0.8,0],[1.065,0,0,1,0,0],[1.14,0.35,0.5,0,0.5,0],[1.225,0.34,0.34,0,0.5,1],[1.34,0.35,0.5,0,0.5,0],[1.41,0.23,0.53,0,1,0],[1.46,0.5,0.2,0,0.2,0],[1.515,0,0,1,0,0],[1.56,0.5,0.2,0,0.2,0],[1.625,0.37,0.14,0,0.6,1],[1.75,0,0,0,0,0],[1.88,0.1,0,0,0,0],[1.97,0.38,0.15,0,0.6,1],[2.04,0.5,0.2,0,0.2,0],[2.26,0.5,0.2,0,0.2,0],[2.385,0.23,0.53,0,1,0],[2.46,0.35,0.5,0,0.5,0],[2.542,0.23,0.53,0,1,0],[2.597,0.39,0.2,0,0.7,0.8],[2.62,0.5,0.2,0,0.2,0],[2.661,0.39,0.2,0,0.7,0.8],[2.699,0.39,0.2,0,0.7,0.8],[2.73,0.5,0.2,0,0.2,0],[2.805,0.34,0.2,0,1,0],[2.86,0.85,0.7,0,0.5,0],[2.876,0.55,0.43,0,0.7,0.8],[2.925,0.28,0.56,0,0.7,0.8],[2.976,0.27,0.12,0,0.2,0],[3.08,0.25,1,0,0.8,0],[3.25,0.5,0.2,0,0.2,0],[3.285,0.3,0.39,0,1,0],[3.375,0.6,0.5,0,0.4,0],[3.47,0.25,1,0,0.8,0],[3.486,0.34,-0.16,0,0.7,0],[3.56,0.5,0.2,0,0.2,0],[3.625,0.38,0.2,0,0.7,0.8],[3.675,0.38,0.2,0,0.7,0.8],[3.79,0,0,0,0,0],[3.97,0.1,0,0,0,0],[4.04,0.38,-0.33,0,0,0],[4.11,0.6,0.5,0,0.4,0],[4.208,0.46,0.34,0,0.5,1],[4.263,0.42,0.09,0,0.2,0],[4.36,0.5,0.2,0,0.2,0],[4.423,0,0,1,0,0],[4.478,0.26,-0.34,0,0.7,0.8],[4.59,0.2,-1,0,0.1,0],[4.705,1,0.2,0,0.3,0],[4.766,0.24,-0.78,0,0.2,0],[4.8,0.2,-1,0,0.1,0],[4.816,0.53,0.39,0,1,0],[4.845,1,0.2,0,0.3,0],[4.94,0.25,1,0,0.8,0],[4.956,0.28,0.52,0,0.7,0.8],[5.24,0,0,0,0,0],[5.35,0.1,0,0,0,0],[5.535,1,0.2,0,0.3,0],[5.63,0.25,1,0,0.8,0],[5.683,0,0,1,0,0],[5.737,0.44,-0.01,0,1,0],[5.795,0.8,-0.7,0,0.2,0],[5.89,0.2,-1,0,0.1,0],[5.953,0.58,0.32,0,0.2,0],[6.008,0.57,0.43,0,0.5,1],[6.15,0.85,0.7,0,0.5,0],[6.258,0.55,0.43,0,0.7,0.8],[6.313,0.3,0.15,0,0.5,0],[6.35,0.4,-0.4,0,0.2,0],[6.515,0.36,0.23,0,0.2,0],[6.63,0.35,0.5,0,0.5,0],[6.695,0.31,-0.16,0,0.2,0],[6.96,0,0,0,0,0],[7.29,0.1,0,0,0,0],[7.41,0.85,0.7,0,0.5,0],[7.533,0.49,0.43,0,1,0],[7.588,0.35,-0.07,0,0.7,0.8],[7.64,0.4,-0.4,0,0.2,0],[7.72,0.21,-0.12,0,0.5,0],[7.76,0.2,-1,0,0.1,0],[7.828,0.2,-0.34,0,1,0],[7.883,0.34,-0.16,0,0.5,1],[7.96,0.35,-0.6,0,0.1,0],[8.027,0.36,-0.27,0,0.2,0],[8.082,0.32,-0.16,0,0.7,0.8],[8.16,0.5,0.2,0,0.2,0],[8.22,0.6,-0.24,0,0.2,0],[8.236,1,0.2,0,0.3,0],[8.33,0.2,-1,0,0.1,0],[8.346,0.26,-0.28,0,0.7,0.8],[8.385,0.26,-0.28,0,0.7,0.8],[8.73,0,0,0,0,0],[8.85,0.1,0,0,0,0],[8.915,1,0.2,0,0.3,0],[9.01,0.25,1,0,0.8,0],[9.037,0.3,0.56,0,0.5,1],[9.092,0,0,1,0,0],[9.12,0.25,1,0,0.8,0],[9.225,0.38,-0.33,0,0,0],[9.255,0.6,0.5,0,0.4,0],[9.35,0.25,1,0,0.8,0],[9.39,0.32,0.34,0,0.7,0.8],[9.48,0.35,0.5,0,0.5,0],[9.558,0.32,0.23,0,0.2,0],[9.613,0.29,-0.07,0,1,0],[9.67,0.4,-0.4,0,0.2,0],[9.77,0.21,-0.12,0,0.5,0],[9.89,0.2,-1,0,0.1,0],[10.068,0.32,0.34,0,0.7,0.8],[10.084,0.35,0.5,0,0.5,0],[10.123,0.38,0.15,0,0.6,1],[10.27,0.5,0.2,0,0.2,0],[10.435,0.49,0.04,0,0.7,0],[10.55,0.85,0.7,0,0.5,0],[10.579,0.55,0.43,0,0.7,0.8],[10.611,0.29,-0.07,0,1,0],[10.64,0.4,-0.4,0,0.2,0],[10.68,0,0,1,0,0],[10.72,0.8,-0.7,0,0.2,0],[10.828,0.51,-0.65,0,0.2,0],[10.883,0.28,0.56,0,0.7,0.8],[10.94,0.25,1,0,0.8,0],[11.04,0.44,0.34,0,0.7,0.8],[11.185,0.6,0.5,0,0.4,0],[11.28,0.25,1,0,0.8,0],[11.296,0.3,0.52,0,0.5,1],[11.335,0.18,0.73,0,1,0],[11.59,0,0,0,0,0]]}, el:null };
 const SND=(function(){
   let ctx=null, fxg=null, vg=null, master=null, noise=null, muted=false, an=null, td=null, fd=null, vAlive=false, mo=0, mw=0, mp=0, mt=0, mg=0, vT0=0, curVis=null; const mres={o:0,w:0,p:0,t:0,g:0}, vtmp=[0,0,0,0,0]; const bufs={}, loading={};
+  try{ muted=localStorage.getItem("aa_snd")==="off" }catch(e){}
   function ac(){
     if(ctx) return ctx;
     try{
@@ -158,6 +159,10 @@ const SND=(function(){
       for(let j=0;j<8;j++){ if(n===0&&j===0) continue; bass(T(S+j*B/2),ROOT[n%4]+(j%4===3?12:0),.24,.2) }
       for(let q=0;q<16;q++){ if(n===0&&q<4) continue; pluck(T(S+q*B/4),ch[pat[q]]+12,.34,.075+(q%4===0?.035:0),.5,.55) }
       if(n>=1) lead(T(S+.05),LEADN[n%4],BAR*.9,.045) } }
+  /* a touch came after the drop: the groove starts at once, on a bar line, in the same key */
+  function musicLate(){
+    if(!running()||muted) return false; newMus(); const now=ctx.currentTime; musG.gain.setValueAtTime(.0001,now); musG.gain.linearRampToValueAtTime(.78,now+.4);
+    mT0=now+.05-(HIT+BAR); groove(1,7); return true }
   function musFade(sec){ if(!ctx||!musG) return; try{ const n=ctx.currentTime; musG.gain.cancelScheduledValues(n); musG.gain.setValueAtTime(musG.gain.value,n); musG.gain.linearRampToValueAtTime(0,n+(sec||.6)) }catch(e){} }
   /* her voice comes first: the music sinks under it, and the glass tail with it */
   function duck(){ if(!ctx) return; try{ const n=ctx.currentTime;
@@ -188,11 +193,13 @@ const SND=(function(){
     }
     mo+=(op-mo)*(1-Math.exp(-dt*(op>mo?55:22))); mw+=(wd-mw)*(1-Math.exp(-dt*26)); mp+=(pr-mp)*(1-Math.exp(-dt*40)); mt+=(tt-mt)*(1-Math.exp(-dt*30)); mg+=(tg-mg)*(1-Math.exp(-dt*30));
     mres.o=mo<.025?0:mo; mres.w=mw; mres.p=mp; mres.t=mt; mres.g=mg; return mres }
-  return { at(v){ AT=v||0 }, duck, music, groove, musFade, mouth, supported(){ return !!(window.AudioContext||window.webkitAudioContext) }, ac, load, resume, running, can, speak, pos, stop, hush, fx,
+  return { at(v){ AT=v||0 }, duck, music, musicLate, groove, musFade, mouth, supported(){ return !!(window.AudioContext||window.webkitAudioContext) }, ac, load, resume, running, can, speak, pos, stop, hush, fx,
     muted(){ return muted }, setMuted(v){ muted=!!v; try{ if(localStorage.getItem("aa-ck")==="1") localStorage.setItem("aa_snd",v?"off":"on") }catch(e){} } };
 })();
-/* no button: the sound starts by itself. Browsers only allow audio after the visitor has touched the page once, so the first touch (a click, a tap, a key) unlocks it for every later play */
-(function(){ const ev=["pointerdown","keydown","touchend","click"], f=()=>{ SND.resume().then(ok=>{ if(ok) ev.forEach(e=>removeEventListener(e,f,true)) }) }; ev.forEach(e=>addEventListener(e,f,true)) })();
+/* Browsers only allow sound after the visitor has touched the page once. Any click, tap or key (the sound button or anywhere else) frees it:
+   if the greeting is already playing in silence, the music and her voice start right then; every later play has sound from its first second. */
+(function(){ const ev=["pointerdown","keydown","touchend","click"], f=()=>{ SND.resume().then(ok=>{ if(!ok) return; ev.forEach(e=>removeEventListener(e,f,true));
+    const o=intro; if(o&&!o.snd&&!SND.muted()){ o.snd=true; o.ul=performance.now(); if(o.vtried) lateVoice(o); if(o.paint) o.paint() } }) }; ev.forEach(e=>addEventListener(e,f,true)) })();
 try{ if(/[?&]debug=1\b/.test(location.search)) window.__SND=SND }catch(e){}
 const SPK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>';
 const ICON_ON=SPK+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>', ICON_OFF=SPK+'<path d="m16 9 5 6M21 9l-5 6"/></svg>';
@@ -200,15 +207,21 @@ const ICON_ON=SPK+'<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0
 function wireSnd(o){
   const b=o.say.querySelector(".snd"); if(!b) return;
   if(!o.withFx||!SND.supported()){ b.remove(); return }
-  const G=o.G;
-  o.paint=()=>{ const off=SND.muted(), live=o.vplay||(o.snd&&SND.running());
-    b.className="snd"+(off?" off":live?" on":" ask"); const lab=off?G.sndOn:G.sndOff; b.setAttribute("aria-label",lab); b.title=lab;
-    b.innerHTML=(off?ICON_OFF:ICON_ON)+((!off&&!live)?"<span>"+G.snd+"</span>":"") };
+  const G=o.G, cb=document.createElement("button"); cb.type="button"; cb.id="introSnd";
+  { /* a second sound button in the corner, there from the very start of the show, so nobody misses that it has sound */
+    const hd=document.querySelector(".hd"), pm=document.getElementById("promo"); let top=(pm?pm.offsetHeight:0)+10;
+    if(hd){ const r=hd.getBoundingClientRect(); if(r.bottom>0&&r.bottom<300) top=r.bottom+4 } cb.style.top=top+"px" }
+  document.body.appendChild(cb); o.cb=cb; requestAnimationFrame(()=>{ cb.classList.add("show") });
+  const btns=[b,cb];
+  o.paint=()=>{ const off=SND.muted(), live=o.vplay||(o.snd&&SND.running()), st=off?" off":live?" on":" ask", lab=off?G.sndOn:G.sndOff;
+    btns.forEach(x=>{ x.className=(x===cb?"tsnd show":"snd")+st; x.setAttribute("aria-label",lab); x.title=lab;
+      x.innerHTML=(off?ICON_OFF:ICON_ON)+((!off&&!live)?"<span>"+(x===cb?G.sndOn:G.snd)+"</span>":"") }) };
   o.paint();
-  b.onclick=e=>{ e.stopPropagation();
+  const click=e=>{ e.stopPropagation(); if(o.ul&&performance.now()-o.ul<1200){ o.paint(); return }   /* this very touch just freed the sound */
     if(!SND.muted()&&(o.vplay||o.snd&&SND.running())){ SND.setMuted(true); SND.stop(o.vh); SND.hush(.3); o.vplay=false; o.vmode=false; o.snd=false; o.paint(); return }
     SND.setMuted(false);
     SND.resume().then(ok=>{ if(ok){ o.snd=true; if(o.vtried) lateVoice(o) } o.paint() }); };
+  btns.forEach(x=>{ x.onclick=click });
 }
 function voiceDone(o,stopped){ o.vplay=false; o.vdone=true; o.vdoneK=o.t; if(!stopped&&intro===o) SND.musFade(1); if(o.paint) o.paint() }
 /* voice started by a tap after the greeting has begun: it is spoken from its start */
@@ -256,18 +269,20 @@ function introDom(withScreen){
    "#robotSay button{font:600 13px Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff}"+
    "#robotSay button.go{background:linear-gradient(90deg,#7c4dff,#ff4fb8);border-color:transparent}"+
    "#robotSay .snd{position:absolute;top:6px;right:9px;display:flex;align-items:center;gap:5px;padding:4px 7px;font-size:10.5px;line-height:1}#robotSay .snd svg{display:block}#robotSay .snd.ask{border-color:rgba(255,196,0,.75);color:#ffc400;animation:inAsk 1.6s ease-in-out infinite}@keyframes inAsk{50%{box-shadow:0 0 0 5px rgba(255,196,0,.18)}}#robotSay .snd.off{opacity:.65}"+
-   "@media (prefers-reduced-motion:reduce){#introMon .scan{animation:none}#robotSay .snd.ask{animation:none}}";
+   "#introSnd{position:fixed;z-index:52;right:16px;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(14,9,36,.88);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .5s;box-shadow:0 6px 24px rgba(0,0,0,.45)}#introSnd.show{opacity:1}#introSnd svg{display:block}"+
+   "#introSnd.ask{border-color:rgba(255,196,0,.85);color:#ffc400;animation:inAsk 1.6s ease-in-out infinite}#introSnd.off{opacity:.7}"+
+   "@media (prefers-reduced-motion:reduce){#introMon .scan{animation:none}#robotSay .snd.ask,#introSnd.ask{animation:none}}";
   document.head.appendChild(st);
   const mk=(id,cls,parent)=>{const d=document.createElement("div"); if(id) d.id=id; if(cls) d.className=cls; (parent||document.body).appendChild(d); return d};
   const o={el,G,ph};
   if(withScreen){
     o.dim=mk("introDim"); o.fx=mk("introFx"); o.mon=mk("introMon","",o.fx); o.mon.innerHTML="<div class=\"scr\"></div><div class=\"scan\"></div><div class=\"tag\"><i></i>ELIZABETH \u00b7 ONLINE</div>";
     o.glass=mk("introGlass"); o.shadow=mk("introShadow"); o.shards=mk("introShards"); o.flash=mk("introFlash"); o.rings=[mk("","introRing"),mk("","introRing b"),mk("","introRing c")];
-    o.dim.addEventListener("click",()=>introEnd());
+    o.dim.addEventListener("click",()=>{ if(o.ul&&performance.now()-o.ul<1200) return; introEnd() });
     requestAnimationFrame(()=>{o.dim.style.opacity=1});
   }
   const say=mk("robotSay"); say.setAttribute("role","status"); say.setAttribute("aria-live","polite");
-  say.innerHTML="<b>Elizabeth</b>"+G.lines.map(l=>"<p>"+l+"</p>").join("")+"<div class=\"acts\"><button type=\"button\" class=\"go\">"+G.chat+"</button><button type=\"button\" class=\"sk\">"+G.skip+"</button></div>";
+  say.innerHTML="<button type=\"button\" class=\"snd\"></button><b>Elizabeth</b>"+G.lines.map(l=>"<p>"+l+"</p>").join("")+"<div class=\"acts\"><button type=\"button\" class=\"go\">"+G.chat+"</button><button type=\"button\" class=\"sk\">"+G.skip+"</button></div>";
   say.querySelector(".go").onclick=()=>{introEnd(); const b=document.getElementById("chatBtn"); if(b) b.click()};
   say.querySelector(".sk").onclick=()=>introEnd();
   o.say=say; o.lang=el?"el":"en"; o.withFx=!!withScreen; o.paras=[...say.querySelectorAll("p")]; o.shown=0; o.acts=say.querySelector(".acts"); o.acts.style.display="none";
@@ -324,10 +339,10 @@ function introEnd(){
   const o=intro; if(!o) return; intro=null; introEndedAt=t; introAway=false;
   try{ if(o.vh) SND.stop(o.vh); SND.hush(.8) }catch(e){}
   removeEventListener("keydown",o.keys); removeEventListener("scroll",o.scr); removeEventListener("resize",o.rs);
-  [o.dim,o.fx,o.flash].forEach(x=>{ if(x){x.style.transition="opacity .7s"; x.style.opacity=0} });
+  [o.dim,o.fx,o.flash,o.cb].forEach(x=>{ if(x){x.style.transition="opacity .7s"; x.style.opacity=0} });
   o.say.classList.remove("on"); cv.style.clipPath="none"; cv.style.webkitClipPath="none"; cv.style.filter=""; if(o.shadow) o.shadow.style.transition="opacity .7s", o.shadow.style.opacity=0;
   try{ renderer.setPixelRatio(o.pr0) }catch(e){}
-  setTimeout(()=>{ [o.dim,o.fx,o.glass,o.shadow,o.shards,o.flash,o.say,...(o.rings||[])].forEach(x=>x&&x.remove()); const s=document.getElementById("introCss"); if(s) s.remove(); document.documentElement.classList.remove("introing"); cv.style.zIndex=30 },900);
+  setTimeout(()=>{ [o.dim,o.fx,o.glass,o.shadow,o.shards,o.flash,o.say,o.cb,...(o.rings||[])].forEach(x=>x&&x.remove()); const s=document.getElementById("introCss"); if(s) s.remove(); document.documentElement.classList.remove("introing"); cv.style.zIndex=30 },900);
   /* she glides from the middle back to her place, with the normal behaviour taking over */
   vel.x.v=vel.y.v=vel.s.v=0; tgt=inHero()?heroSpot():findSpot(); at=-1; moveAt=t; cv.style.opacity=1;
 }
@@ -387,7 +402,7 @@ function introDrive(dt){
   mx=cur.x; my=cur.y;               /* she looks straight at the visitor */
   /* sound: the music is laid out from the start, the glass is an effect at the hit */
   if(o.snd){
-    if(!o.mus){ o.mus=1; o.gv=0; if(!SND.music(k)) o.mus=2 }
+    if(!o.mus){ o.mus=1; o.gv=0; if(!SND.music(k)){ o.mus=2; if(k>3.2) SND.musicLate() } }
     if(o.mus===1){ if(o.gv===0&&k>=1.5){ o.gv=1; SND.groove(0,4) } else if(o.gv===1&&k>=6){ o.gv=2; SND.groove(4,8) } else if(o.gv===2&&k>=10.5){ o.gv=3; SND.groove(8,10) } }
     if(k>=T_HIT-.06&&o.sf<1){ o.sf=1; SND.fx.crack() }
     if(k>=T_HIT&&o.sf<2){ o.sf=2; SND.fx.glass() } }
