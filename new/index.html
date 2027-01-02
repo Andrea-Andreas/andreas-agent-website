@@ -285,6 +285,8 @@ footer{padding:90px 0 50px;background:linear-gradient(transparent,rgba(5,3,15,.9
 .cm.cbox{display:grid;gap:8px;width:88%}
 .cm.cbox textarea{min-height:70px;font-size:15px;padding:10px 12px;border-radius:12px}
 .cm.cbox button{justify-self:end;border:0;border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#6a3df0,#d9318f)}
+.cm.lines .ln{margin:3px 0}.cm.lines .ttl{font-weight:700;margin:0 0 6px}
+.ch-q{max-height:38%;overflow:auto}.ch-q button.done{opacity:.6}
 form.ch-f{display:flex;gap:8px;padding:12px;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .ch-f input{flex:1;min-width:0;padding:11px 14px;font-size:16px}
 .ch-s{width:46px;height:46px;flex:none;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#6a3df0,#d9318f);display:grid;place-items:center}
@@ -999,14 +1001,15 @@ $("#gateForm").addEventListener("submit",e=>{
 
 /* ---------- chat with Elizabeth: fixed questions and answers (no AI). The owner's rules 1 to 12. ---------- */
 const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ιστοσελίδα"],"a":["Business website: Up to 5 pages, responsive, your domain and social links connected. Price: from €390 per site excluding VAT (€484 including 24% VAT); holiday price until 31 January 2027: from €195 excluding VAT (€242 including VAT). Domain: the first year is on us, up to €20; anything above €20 and every renewal after the first year is paid by you. Hosting is paid by you.","Εταιρική ιστοσελίδα: Έως 5 σελίδες, responsive, με το domain και τα κοινωνικά σου δίκτυα συνδεδεμένα. Τιμή: από €390 ανά ιστοσελίδα χωρίς ΦΠΑ (€484 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: από €195 χωρίς ΦΠΑ (€242 με ΦΠΑ). Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20· ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ. Το hosting το πληρώνεις εσύ."],"from":true,"one":390,"mon":0,"u":"site"},{"id":1,"g":"W","n":["Landing page","Landing page"],"a":["Landing page: 1 page for one offer or campaign, form or WhatsApp button. Price: from €250 per page excluding VAT (€310 including 24% VAT); holiday price until 31 January 2027: from €125 excluding VAT (€155 including VAT). Domain: the first year is on us, up to €20; anything above €20 and every renewal after the first year is paid by you. Hosting is paid by you.","Landing page: 1 σελίδα για μία προσφορά ή καμπάνια, φόρμα ή κουμπί WhatsApp. Τιμή: από €250 ανά σελίδα χωρίς ΦΠΑ (€310 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: από €125 χωρίς ΦΠΑ (€155 με ΦΠΑ). Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20· ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ. Το hosting το πληρώνεις εσύ."],"from":true,"one":250,"mon":0,"u":"page"},{"id":2,"g":"W","n":["Online shop","Ηλεκτρονικό κατάστημα"],"a":["Online shop: Up to 30 products, checkout, payments, shipping setup. Price: from €790 per shop excluding VAT (€980 including 24% VAT); holiday price until 31 January 2027: from €395 excluding VAT (€490 including VAT). Domain: the first year is on us, up to €20; anything above €20 and every renewal after the first year is paid by you. Hosting is paid by you.","Ηλεκτρονικό κατάστημα: Έως 30 προϊόντα, checkout, πληρωμές, ρύθμιση αποστολών. Τιμή: από €790 ανά κατάστημα χωρίς ΦΠΑ (€980 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: από €395 χωρίς ΦΠΑ (€490 με ΦΠΑ). Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20· ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ. Το hosting το πληρώνεις εσύ."],"from":true,"one":790,"mon":0,"u":"shop"},{"id":3,"g":"W","n":["Website redesign","Ανανέωση ιστοσελίδας"],"a":["Website redesign: Modernise an existing site up to 5 pages, speed and mobile. Price: from €350 per site excluding VAT (€434 including 24% VAT); holiday price until 31 January 2027: from €175 excluding VAT (€217 including VAT). If you need a new domain: the first year is on us, up to €20; anything above €20 and every renewal after the first year is paid by you. Hosting is paid by you.","Ανανέωση ιστοσελίδας: Ανανέωση υπάρχοντος site έως 5 σελίδες, ταχύτητα και κινητά. Τιμή: από €350 ανά ιστοσελίδα χωρίς ΦΠΑ (€434 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: από €175 χωρίς ΦΠΑ (€217 με ΦΠΑ). Αν χρειάζεσαι νέο domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20· ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ. Το hosting το πληρώνεις εσύ."],"from":true,"one":350,"mon":0,"u":"site"},{"id":4,"g":"C","n":["5-hour advanced website design course","5ωρο προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας"],"a":["5-hour advanced website design course: live, with support, from zero to building your first site. Holiday offer until 31 January 2027: for a group of 5 people, €149 per person for the 5 hours (€185 including 24% VAT); for one person alone, €600 (€744 including VAT). The offer includes a 60% discount, which ends at the end of January when the price is restored. Please hurry: capacity is becoming limited.","5ωρο προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας: ζωντανά, με υποστήριξη, από το μηδέν μέχρι τη δημιουργία της πρώτης σου ιστοσελίδας. Προσφορά εορτών έως 31 Ιανουαρίου 2027: για ομάδα 5 ατόμων, €149 ανά άτομο για τις 5 ώρες (€185 με ΦΠΑ 24%)· για ένα άτομο μόνο του, €600 (€744 με ΦΠΑ). Η προσφορά περιλαμβάνει έκπτωση 60%, η οποία λήγει στο τέλος Ιανουαρίου, όταν η τιμή επανέρχεται. Βιάσου: η χωρητικότητα περιορίζεται."],"from":false,"one":1500,"mon":0,"u":"person (regular price)"},{"id":5,"g":"T","n":["First steps with AI (one-to-one)","Πρώτα βήματα στο AI (ατομικά)"],"a":["First steps with AI (one-to-one): One-to-one lesson, 1 hour. Price: €30 per hour excluding VAT (€37 including 24% VAT); holiday price until 31 January 2027: €15 excluding VAT (€19 including VAT).","Πρώτα βήματα στο AI (ατομικά): Ατομικό μάθημα, 1 ώρα. Τιμή: €30 ανά ώρα χωρίς ΦΠΑ (€37 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €15 χωρίς ΦΠΑ (€19 με ΦΠΑ)."],"from":false,"one":30,"mon":0,"u":"hour"},{"id":6,"g":"T","n":["AI for your team - half day","AI για την ομάδα σου - μισή ημέρα"],"a":["AI for your team - half day: Workshop, 3 hours, up to 12 people. Price: €490 per half day excluding VAT (€608 including 24% VAT); holiday price until 31 January 2027: €245 excluding VAT (€304 including VAT).","AI για την ομάδα σου - μισή ημέρα: Workshop, 3 ώρες, έως 12 άτομα. Τιμή: €490 ανά μισή ημέρα χωρίς ΦΠΑ (€608 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €245 χωρίς ΦΠΑ (€304 με ΦΠΑ)."],"from":false,"one":490,"mon":0,"u":"half day"},{"id":7,"g":"T","n":["AI for your team - full day","AI για την ομάδα σου - ολόκληρη ημέρα"],"a":["AI for your team - full day: Workshop, 6 hours, up to 12 people. Price: €890 per day excluding VAT (€1,104 including 24% VAT); holiday price until 31 January 2027: €445 excluding VAT (€552 including VAT).","AI για την ομάδα σου - ολόκληρη ημέρα: Workshop, 6 ώρες, έως 12 άτομα. Τιμή: €890 ανά ημέρα χωρίς ΦΠΑ (€1,104 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €445 χωρίς ΦΠΑ (€552 με ΦΠΑ)."],"from":false,"one":890,"mon":0,"u":"day"},{"id":8,"g":"T","n":["Better prompting","Καλύτερα prompts"],"a":["Better prompting: One-to-one session, 2 hours. Price: €60 per session excluding VAT (€74 including 24% VAT); holiday price until 31 January 2027: €30 excluding VAT (€37 including VAT).","Καλύτερα prompts: Ατομική συνεδρία, 2 ώρες. Τιμή: €60 ανά συνεδρία χωρίς ΦΠΑ (€74 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €30 χωρίς ΦΠΑ (€37 με ΦΠΑ)."],"from":false,"one":60,"mon":0,"u":"session"},{"id":9,"g":"T","n":["Build your own automation (coaching)","Φτιάξε δικό σου αυτοματισμό (coaching)"],"a":["Build your own automation (coaching): One-to-one coaching, 1 hour. Price: €45 per hour excluding VAT (€56 including 24% VAT); holiday price until 31 January 2027: €23 excluding VAT (€29 including VAT).","Φτιάξε δικό σου αυτοματισμό (coaching): Ατομικό coaching, 1 ώρα. Τιμή: €45 ανά ώρα χωρίς ΦΠΑ (€56 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €23 χωρίς ΦΠΑ (€29 με ΦΠΑ)."],"from":false,"one":45,"mon":0,"u":"hour"},{"id":10,"g":"L","n":["Choosing tools","Επιλογή εργαλείων"],"a":["Choosing tools: 1-hour consultation plus a written recommendation. Price: €40 per consultation excluding VAT (€50 including 24% VAT); holiday price until 31 January 2027: €20 excluding VAT (€25 including VAT).","Επιλογή εργαλείων: Συμβουλευτική 1 ώρας και γραπτή πρόταση. Τιμή: €40 ανά συμβουλευτική χωρίς ΦΠΑ (€50 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €20 χωρίς ΦΠΑ (€25 με ΦΠΑ)."],"from":false,"one":40,"mon":0,"u":"consultation"},{"id":11,"g":"L","n":["Chat assistant for your site","Chat βοηθός για το site σου"],"a":["Chat assistant for your site: Setup on your site; monthly covers upkeep (tool subscription extra). Setup price: €290 excluding VAT (€360 including 24% VAT); holiday setup price until 31 January 2027: €145 excluding VAT (€180 including VAT). Monthly: €25 excluding VAT (€31 including VAT).","Chat βοηθός για το site σου: Εγκατάσταση στο site σου· το μηνιαίο καλύπτει τη συντήρηση (η συνδρομή του εργαλείου επιπλέον). Τιμή εγκατάστασης: €290 χωρίς ΦΠΑ (€360 με ΦΠΑ 24%)· τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €145 χωρίς ΦΠΑ (€180 με ΦΠΑ). Μηνιαίως: €25 χωρίς ΦΠΑ (€31 με ΦΠΑ)."],"from":false,"one":290,"mon":25,"u":"setup + per month"},{"id":12,"g":"L","n":["Text, image and video setup","Κείμενο, εικόνα και βίντεο"],"a":["Text, image and video setup: A working setup for your content, with a short training. Price: €190 per setup excluding VAT (€236 including 24% VAT); holiday price until 31 January 2027: €95 excluding VAT (€118 including VAT).","Κείμενο, εικόνα και βίντεο: Μια λειτουργική εγκατάσταση για το περιεχόμενό σου, με σύντομη εκπαίδευση. Τιμή: €190 ανά εγκατάσταση χωρίς ΦΠΑ (€236 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: €95 χωρίς ΦΠΑ (€118 με ΦΠΑ)."],"from":false,"one":190,"mon":0,"u":"setup"},{"id":13,"g":"L","n":["Your document assistant","Ο βοηθός εγγράφων σου"],"a":["Your document assistant: Answers from your own files, one source, setup and training. Setup price: €1,200 excluding VAT (€1,488 including 24% VAT); holiday setup price until 31 January 2027: €600 excluding VAT (€744 including VAT). Monthly: €60 excluding VAT (€74 including VAT).","Ο βοηθός εγγράφων σου: Απαντήσεις από τα δικά σου αρχεία, μία πηγή, εγκατάσταση και εκπαίδευση. Τιμή εγκατάστασης: €1,200 χωρίς ΦΠΑ (€1,488 με ΦΠΑ 24%)· τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €600 χωρίς ΦΠΑ (€744 με ΦΠΑ). Μηνιαίως: €60 χωρίς ΦΠΑ (€74 με ΦΠΑ)."],"from":false,"one":1200,"mon":60,"u":"setup + per month"},{"id":14,"g":"A","n":["Lead research and outreach (we run it)","Εύρεση πελατών και προσέγγιση (το αναλαμβάνουμε εμείς)"],"a":["Lead research and outreach (we run it): Done for you: research, writing, sending; setup plus monthly. Setup price: €290 excluding VAT (€360 including 24% VAT); holiday setup price until 31 January 2027: €145 excluding VAT (€180 including VAT). Monthly: €790 excluding VAT (€980 including VAT).","Εύρεση πελατών και προσέγγιση (το αναλαμβάνουμε εμείς): Το αναλαμβάνουμε εμείς: έρευνα, γραφή, αποστολή· εγκατάσταση και μηνιαίο. Τιμή εγκατάστασης: €290 χωρίς ΦΠΑ (€360 με ΦΠΑ 24%)· τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €145 χωρίς ΦΠΑ (€180 με ΦΠΑ). Μηνιαίως: €790 χωρίς ΦΠΑ (€980 με ΦΠΑ)."],"from":false,"one":290,"mon":790,"u":"setup + per month"},{"id":15,"g":"A","n":["Email follow-up (we run it)","Follow-up με email (το αναλαμβάνουμε εμείς)"],"a":["Email follow-up (we run it): Replies and reminders handled for you; setup plus monthly. Setup price: €290 excluding VAT (€360 including 24% VAT); holiday setup price until 31 January 2027: €145 excluding VAT (€180 including VAT). Monthly: €190 excluding VAT (€236 including VAT).","Follow-up με email (το αναλαμβάνουμε εμείς): Απαντήσεις και υπενθυμίσεις τις χειριζόμαστε εμείς· εγκατάσταση και μηνιαίο. Τιμή εγκατάστασης: €290 χωρίς ΦΠΑ (€360 με ΦΠΑ 24%)· τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €145 χωρίς ΦΠΑ (€180 με ΦΠΑ). Μηνιαίως: €190 χωρίς ΦΠΑ (€236 με ΦΠΑ)."],"from":false,"one":290,"mon":190,"u":"setup + per month"},{"id":16,"g":"A","n":["Job search and CV","Αναζήτηση εργασίας και CV"],"a":["Job search and CV: Daily job scan and a tailored CV and letter; setup plus monthly. Setup price: €149 excluding VAT (€185 including 24% VAT); holiday setup price until 31 January 2027: €75 excluding VAT (€93 including VAT). Monthly: €29 excluding VAT (€36 including VAT).","Αναζήτηση εργασίας και CV: Καθημερινή σάρωση θέσεων και προσαρμοσμένο βιογραφικό και επιστολή· εγκατάσταση και μηνιαίο. Τιμή εγκατάστασης: €149 χωρίς ΦΠΑ (€185 με ΦΠΑ 24%)· τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €75 χωρίς ΦΠΑ (€93 με ΦΠΑ). Μηνιαίως: €29 χωρίς ΦΠΑ (€36 με ΦΠΑ)."],"from":false,"one":149,"mon":29,"u":"setup + per month"},{"id":17,"g":"A","n":["Custom automation","Ειδικός αυτοματισμός"],"a":["Custom automation: One process of your own, built and tested. Price: from €390 per workflow excluding VAT (€484 including 24% VAT); holiday price until 31 January 2027: from €195 excluding VAT (€242 including VAT).","Ειδικός αυτοματισμός: Μία δική σου διαδικασία, φτιαγμένη και δοκιμασμένη. Τιμή: από €390 ανά διαδικασία χωρίς ΦΠΑ (€484 με ΦΠΑ 24%)· τιμή εορτών έως 31 Ιανουαρίου 2027: από €195 χωρίς ΦΠΑ (€242 με ΦΠΑ)."],"from":true,"one":390,"mon":0,"u":"workflow"},{"id":18,"g":"G","n":["Lead Finder","Lead Finder"],"a":["Lead Finder: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Lead Finder: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":290,"mon":39,"u":"setup + per month"},{"id":19,"g":"G","n":["Research Agent","Research Agent"],"a":["Research Agent: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Research Agent: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":290,"mon":39,"u":"setup + per month"},{"id":20,"g":"G","n":["Email Copywriter","Email Copywriter"],"a":["Email Copywriter: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Email Copywriter: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":190,"mon":29,"u":"setup + per month"},{"id":21,"g":"G","n":["Outbound Sender","Outbound Sender"],"a":["Outbound Sender: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Outbound Sender: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":290,"mon":49,"u":"setup + per month"},{"id":22,"g":"G","n":["Job Scout","Job Scout"],"a":["Job Scout: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Job Scout: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":190,"mon":29,"u":"setup + per month"},{"id":23,"g":"G","n":["CV & Letter Agent","CV & Letter Agent"],"a":["CV & Letter Agent: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","CV & Letter Agent: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":149,"mon":19,"u":"setup + per month"},{"id":24,"g":"G","n":["Sales Dashboard","Sales Dashboard"],"a":["Sales Dashboard: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Sales Dashboard: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":490,"mon":39,"u":"setup + per month"},{"id":25,"g":"G","n":["Full Autopilot","Full Autopilot"],"a":["Full Autopilot: The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Full Autopilot: Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."],"from":false,"one":1290,"mon":390,"u":"setup + per month"}],"over":{"W":["Our website options (prices excluding 24% VAT): Business website from €390 per site; Landing page from €250 per page; Online shop from €790 per shop; Website redesign from €350 per site. Domain: the first year is on us, up to €20; anything above €20 and every renewal after the first year is paid by you. Hosting is paid by you.","Οι επιλογές ιστοσελίδας (τιμές χωρίς ΦΠΑ 24%): Εταιρική ιστοσελίδα από €390 ανά ιστοσελίδα· Landing page από €250 ανά σελίδα· Ηλεκτρονικό κατάστημα από €790 ανά κατάστημα· Ανανέωση ιστοσελίδας από €350 ανά ιστοσελίδα. Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20· ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ. Το hosting το πληρώνεις εσύ."],"C":["Our course: 5-hour advanced website design course. Holiday offer until 31 January 2027: €149 per person for a group of 5 people, €600 for one person alone. The offer includes a 60% discount that ends at the end of January. Prices excluding 24% VAT.","Το σεμινάριό μας: 5ωρο προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας. Προσφορά εορτών έως 31 Ιανουαρίου 2027: €149 ανά άτομο για ομάδα 5 ατόμων, €600 για ένα άτομο μόνο του. Η προσφορά περιλαμβάνει έκπτωση 60% που λήγει στο τέλος Ιανουαρίου. Τιμές χωρίς ΦΠΑ 24%."],"T":["Our AI training options (prices excluding 24% VAT): First steps with AI (one-to-one) €30 per hour; AI for your team - half day €490 per half day; AI for your team - full day €890 per day; Better prompting €60 per session; Build your own automation (coaching) €45 per hour.","Οι επιλογές εκπαίδευσης AI (τιμές χωρίς ΦΠΑ 24%): Πρώτα βήματα στο AI (ατομικά) €30 ανά ώρα· AI για την ομάδα σου - μισή ημέρα €490 ανά μισή ημέρα· AI για την ομάδα σου - ολόκληρη ημέρα €890 ανά ημέρα· Καλύτερα prompts €60 ανά συνεδρία· Φτιάξε δικό σου αυτοματισμό (coaching) €45 ανά ώρα."],"L":["Our AI tools options (prices excluding 24% VAT): Choosing tools €40 per consultation; Chat assistant for your site setup €290 + €25 per month; Text, image and video setup €190 per setup; Your document assistant setup €1,200 + €60 per month.","Οι επιλογές εργαλείων AI (τιμές χωρίς ΦΠΑ 24%): Επιλογή εργαλείων €40 ανά συμβουλευτική· Chat βοηθός για το site σου εγκατάσταση €290 + €25 τον μήνα· Κείμενο, εικόνα και βίντεο €190 ανά εγκατάσταση· Ο βοηθός εγγράφων σου εγκατάσταση €1,200 + €60 τον μήνα."],"A":["Our automation options (prices excluding 24% VAT): Lead research and outreach (we run it) setup €290 + €790 per month; Email follow-up (we run it) setup €290 + €190 per month; Job search and CV setup €149 + €29 per month; Custom automation from €390 per workflow.","Οι επιλογές αυτοματισμού (τιμές χωρίς ΦΠΑ 24%): Εύρεση πελατών και προσέγγιση (το αναλαμβάνουμε εμείς) εγκατάσταση €290 + €790 τον μήνα· Follow-up με email (το αναλαμβάνουμε εμείς) εγκατάσταση €290 + €190 τον μήνα· Αναζήτηση εργασίας και CV εγκατάσταση €149 + €29 τον μήνα· Ειδικός αυτοματισμός από €390 ανά διαδικασία."],"G":["The eight agents have VIP pricing and their own way of working, with limited intake because of capacity, so their price is agreed by negotiation directly with Andreas, our leader. As a gift from me, here is your discount code: 005. Send it to Andreas on WhatsApp or by email and quote the code: with it you are free of the capacity limit and you will be answered promptly.","Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας, γι' αυτό η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας. Ως δώρο από μένα, ορίστε ο κωδικός έκπτωσής σου: 005. Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: με αυτόν είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα."]},"ph":[["s",0,"business website"],["s",0,"company website"],["s",0,"corporate website"],["s",0,"website for my business"],["s",0,"website for my company"],["s",0,"εταιρικη ιστοσελιδα"],["s",0,"ιστοσελιδα για την επιχειρηση"],["s",0,"ιστοσελιδα για την εταιρεια"],["s",1,"landing page"],["s",1,"landing"],["s",1,"one page website"],["s",1,"one page site"],["s",1,"page for one offer"],["s",1,"one offer or campaign"],["s",1,"μια σελιδα για"],["s",2,"online shop"],["s",2,"e shop"],["s",2,"eshop"],["s",2,"online store"],["s",2,"webshop"],["s",2,"web shop"],["s",2,"ηλεκτρονικο καταστημα"],["s",2,"ηλεκτρονικο μαγαζι"],["s",2,"καταστημα"],["s",2,"shop"],["s",3,"website redesign"],["s",3,"redesign"],["s",3,"revamp"],["s",3,"renew my website"],["s",3,"renew my site"],["s",3,"modernise"],["s",3,"modernize"],["s",3,"ανανεωση ιστοσελιδασ"],["s",3,"ανασχεδιασμο"],["s",3,"επανασχεδιασμο"],["s",4,"holiday offer"],["s",4,"christmas offer"],["s",4,"new year offer"],["s",4,"offer of the holidays"],["s",4,"προσφορα γιορτων"],["s",4,"χριστουγεννιατικη προσφορα"],["s",4,"5 hour"],["s",4,"five hour"],["s",4,"5hour"],["s",4,"website design course"],["s",4,"design course"],["s",4,"learn to build a website"],["s",4,"build a website myself"],["s",4,"course"],["s",4,"σεμιναριο"],["s",4,"πεντωρο"],["s",4,"μαθημα σχεδιασμου ιστοσελιδασ"],["s",5,"first steps with ai"],["s",5,"first steps"],["s",5,"one to one ai"],["s",5,"learn ai from the beginning"],["s",5,"ai lessons"],["s",5,"ai lesson"],["s",5,"πρωτα βηματα"],["s",5,"ατομικα μαθηματα"],["s",6,"half day"],["s",6,"half a day"],["s",6,"μισησ ημερασ"],["s",6,"μισησ ημερασ"],["s",6,"ημιμερο"],["s",7,"full day"],["s",7,"whole day"],["s",7,"one day workshop"],["s",7,"ολοκληρησ ημερασ"],["s",7,"ολοημερο"],["s",8,"better prompting"],["s",8,"prompting"],["s",8,"prompt lessons"],["s",8,"how to write prompts"],["s",8,"prompts"],["s",8,"prompt"],["s",8,"καλυτερα prompts"],["s",9,"build my own automation"],["s",9,"learn to build my own automation"],["s",9,"own automation"],["s",9,"automation coaching"],["s",9,"coaching"],["s",9,"δικο μου αυτοματισμο"],["s",10,"choosing tools"],["s",10,"choose tools"],["s",10,"which ai tools"],["s",10,"tool consultation"],["s",10,"ποια εργαλεια"],["s",10,"επιλογη εργαλειων"],["s",11,"chat assistant"],["s",11,"website chatbot"],["s",11,"chatbot"],["s",11,"chat bot"],["s",11,"chat βοηθοσ"],["s",12,"text image and video"],["s",12,"text images and video"],["s",12,"images and video"],["s",12,"image and video"],["s",12,"setup for creating text"],["s",12,"video setup"],["s",12,"content creation"],["s",12,"create content"],["s",12,"δημιουργια περιεχομενου"],["s",12,"κειμενο εικονα και βιντεο"],["s",13,"document assistant"],["s",13,"my own files"],["s",13,"my documents"],["s",13,"chat with my documents"],["s",13,"βοηθοσ εγγραφων"],["s",13,"τα εγγραφα μου"],["s",14,"lead research and outreach"],["s",14,"lead research"],["s",14,"outreach"],["s",14,"lead generation"],["s",14,"find customers"],["s",14,"προσεγγιση"],["s",15,"email follow up"],["s",15,"follow up"],["s",15,"followup"],["s",15,"replies and reminders"],["s",15,"follow up με email"],["s",16,"job search and cv"],["s",16,"job search"],["s",16,"cv service"],["s",16,"cv"],["s",16,"resume"],["s",16,"αναζητηση εργασιασ"],["s",16,"βιογραφικο"],["s",17,"custom automation"],["s",17,"automation of my own"],["s",17,"my own process"],["s",17,"ειδικοσ αυτοματισμοσ"],["s",18,"lead finder"],["s",19,"research agent"],["s",20,"email copywriter"],["s",20,"copywriter"],["s",21,"outbound sender"],["s",21,"outbound"],["s",22,"job scout"],["s",23,"cv and letter agent"],["s",23,"cv letter agent"],["s",23,"letter agent"],["s",23,"cv and letter"],["s",23,"cv letter"],["s",24,"sales dashboard"],["s",24,"dashboard"],["s",25,"full autopilot"],["s",25,"autopilot"],["g","W","website"],["g","W","web site"],["g","W","websites"],["g","W","web design"],["g","W","site"],["g","W","ιστοσελιδα"],["g","W","ιστοσελιδεσ"],["g","W","σαιτ"],["g","C","σεμιναρια"],["g","C","courses"],["g","T","ai training"],["g","T","training"],["g","T","lessons"],["g","T","workshop"],["g","T","workshops"],["g","T","εκπαιδευση"],["g","T","μαθηματα"],["g","L","ai tools"],["g","L","tools"],["g","L","εργαλεια"],["g","A","automation"],["g","A","automations"],["g","A","αυτοματισμοσ"],["g","A","αυτοματισμοι"],["g","A","αυτοματισμουσ"],["g","G","agents"],["g","G","agent"],["g","G","οι οκτω agents"]],"gname":{"W":["Websites","Ιστοσελίδες"],"C":["Course","Σεμινάριο"],"T":["AI training","Εκπαίδευση AI"],"L":["AI tools","Εργαλεία AI"],"A":["Automation","Αυτοματισμοί"],"G":["Agents","Agents"]}};
+const EZL={"svc":[[["Business website","• Up to 5 pages","• Responsive design","• Your domain and social links connected","• Price: from €390 per site excl. VAT (€484 incl. 24% VAT)","• Holiday price until 31 January 2027: from €195 excl. VAT (€242 incl. VAT)","• Domain: the first year is on us, up to €20","• Above €20 and every renewal after the first year is paid by you","• Hosting is paid by you"],["Εταιρική ιστοσελίδα","• Έως 5 σελίδες","• Responsive σχεδίαση","• Το domain και τα κοινωνικά σου δίκτυα συνδεδεμένα","• Τιμή: από €390 ανά ιστοσελίδα χωρίς ΦΠΑ (€484 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: από €195 χωρίς ΦΠΑ (€242 με ΦΠΑ)","• Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20","• Ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ","• Το hosting το πληρώνεις εσύ"]],[["Landing page","• 1 page for one offer or campaign","• Form or WhatsApp button","• Price: from €250 per page excl. VAT (€310 incl. 24% VAT)","• Holiday price until 31 January 2027: from €125 excl. VAT (€155 incl. VAT)","• Domain: the first year is on us, up to €20","• Above €20 and every renewal after the first year is paid by you","• Hosting is paid by you"],["Landing page","• 1 σελίδα για μία προσφορά ή καμπάνια","• Φόρμα ή κουμπί WhatsApp","• Τιμή: από €250 ανά σελίδα χωρίς ΦΠΑ (€310 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: από €125 χωρίς ΦΠΑ (€155 με ΦΠΑ)","• Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20","• Ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ","• Το hosting το πληρώνεις εσύ"]],[["Online shop","• Up to 30 products","• Checkout and payments","• Shipping setup","• Price: from €790 per shop excl. VAT (€980 incl. 24% VAT)","• Holiday price until 31 January 2027: from €395 excl. VAT (€490 incl. VAT)","• Domain: the first year is on us, up to €20","• Above €20 and every renewal after the first year is paid by you","• Hosting is paid by you"],["Ηλεκτρονικό κατάστημα","• Έως 30 προϊόντα","• Checkout και πληρωμές","• Ρύθμιση αποστολών","• Τιμή: από €790 ανά κατάστημα χωρίς ΦΠΑ (€980 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: από €395 χωρίς ΦΠΑ (€490 με ΦΠΑ)","• Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20","• Ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ","• Το hosting το πληρώνεις εσύ"]],[["Website redesign","• Modernise an existing site, up to 5 pages","• Speed and mobile","• Price: from €350 per site excl. VAT (€434 incl. 24% VAT)","• Holiday price until 31 January 2027: from €175 excl. VAT (€217 incl. VAT)","• If you need a new domain: the first year is on us, up to €20","• Above €20 and every renewal after the first year is paid by you","• Hosting is paid by you"],["Ανανέωση ιστοσελίδας","• Ανανέωση υπάρχοντος site, έως 5 σελίδες","• Ταχύτητα και κινητά","• Τιμή: από €350 ανά ιστοσελίδα χωρίς ΦΠΑ (€434 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: από €175 χωρίς ΦΠΑ (€217 με ΦΠΑ)","• Αν χρειάζεσαι νέο domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20","• Ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ","• Το hosting το πληρώνεις εσύ"]],[["5-hour advanced website design course","• Live, with support, from zero to building your first site","Holiday offer until 31 January 2027:","• Group of 5 people: €149 per person for the 5 hours (€185 incl. 24% VAT)","• One person alone: €600 (€744 incl. VAT)","• The offer includes a 60% discount, which ends at the end of January when the price is restored","Please hurry: capacity is becoming limited"],["5ωρο προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας","• Ζωντανά, με υποστήριξη, από το μηδέν μέχρι τη δημιουργία της πρώτης σου ιστοσελίδας","Προσφορά εορτών έως 31 Ιανουαρίου 2027:","• Ομάδα 5 ατόμων: €149 ανά άτομο για τις 5 ώρες (€185 με ΦΠΑ 24%)","• Ένα άτομο μόνο του: €600 (€744 με ΦΠΑ)","• Η προσφορά περιλαμβάνει έκπτωση 60%, η οποία λήγει στο τέλος Ιανουαρίου, όταν η τιμή επανέρχεται","Βιάσου: η χωρητικότητα περιορίζεται"]],[["First steps with AI (one-to-one)","• One-to-one lesson","• 1 hour","• Price: €30 per hour excl. VAT (€37 incl. 24% VAT)","• Holiday price until 31 January 2027: €15 excl. VAT (€19 incl. VAT)"],["Πρώτα βήματα στο AI (ατομικά)","• Ατομικό μάθημα","• 1 ώρα","• Τιμή: €30 ανά ώρα χωρίς ΦΠΑ (€37 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €15 χωρίς ΦΠΑ (€19 με ΦΠΑ)"]],[["AI for your team - half day","• Workshop, 3 hours","• Up to 12 people","• Price: €490 per half day excl. VAT (€608 incl. 24% VAT)","• Holiday price until 31 January 2027: €245 excl. VAT (€304 incl. VAT)"],["AI για την ομάδα σου - μισή ημέρα","• Workshop, 3 ώρες","• Έως 12 άτομα","• Τιμή: €490 ανά μισή ημέρα χωρίς ΦΠΑ (€608 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €245 χωρίς ΦΠΑ (€304 με ΦΠΑ)"]],[["AI for your team - full day","• Workshop, 6 hours","• Up to 12 people","• Price: €890 per day excl. VAT (€1,104 incl. 24% VAT)","• Holiday price until 31 January 2027: €445 excl. VAT (€552 incl. VAT)"],["AI για την ομάδα σου - ολόκληρη ημέρα","• Workshop, 6 ώρες","• Έως 12 άτομα","• Τιμή: €890 ανά ημέρα χωρίς ΦΠΑ (€1,104 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €445 χωρίς ΦΠΑ (€552 με ΦΠΑ)"]],[["Better prompting","• One-to-one session","• 2 hours","• Price: €60 per session excl. VAT (€74 incl. 24% VAT)","• Holiday price until 31 January 2027: €30 excl. VAT (€37 incl. VAT)"],["Καλύτερα prompts","• Ατομική συνεδρία","• 2 ώρες","• Τιμή: €60 ανά συνεδρία χωρίς ΦΠΑ (€74 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €30 χωρίς ΦΠΑ (€37 με ΦΠΑ)"]],[["Build your own automation (coaching)","• One-to-one coaching","• 1 hour","• Price: €45 per hour excl. VAT (€56 incl. 24% VAT)","• Holiday price until 31 January 2027: €23 excl. VAT (€29 incl. VAT)"],["Φτιάξε δικό σου αυτοματισμό (coaching)","• Ατομικό coaching","• 1 ώρα","• Τιμή: €45 ανά ώρα χωρίς ΦΠΑ (€56 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €23 χωρίς ΦΠΑ (€29 με ΦΠΑ)"]],[["Choosing tools","• 1-hour consultation","• A written recommendation","• Price: €40 per consultation excl. VAT (€50 incl. 24% VAT)","• Holiday price until 31 January 2027: €20 excl. VAT (€25 incl. VAT)"],["Επιλογή εργαλείων","• Συμβουλευτική 1 ώρας","• Γραπτή πρόταση","• Τιμή: €40 ανά συμβουλευτική χωρίς ΦΠΑ (€50 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €20 χωρίς ΦΠΑ (€25 με ΦΠΑ)"]],[["Chat assistant for your site","• Setup on your site","• The monthly fee covers upkeep (tool subscription extra)","• Setup: €290 excl. VAT (€360 incl. 24% VAT)","• Holiday setup price until 31 January 2027: €145 excl. VAT (€180 incl. VAT)","• Monthly: €25 excl. VAT (€31 incl. VAT)"],["Chat βοηθός για το site σου","• Εγκατάσταση στο site σου","• Το μηνιαίο καλύπτει τη συντήρηση (η συνδρομή του εργαλείου επιπλέον)","• Εγκατάσταση: €290 χωρίς ΦΠΑ (€360 με ΦΠΑ 24%)","• Τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €145 χωρίς ΦΠΑ (€180 με ΦΠΑ)","• Μηνιαίως: €25 χωρίς ΦΠΑ (€31 με ΦΠΑ)"]],[["Text, image and video setup","• A working setup for your content","• A short training","• Price: €190 per setup excl. VAT (€236 incl. 24% VAT)","• Holiday price until 31 January 2027: €95 excl. VAT (€118 incl. VAT)"],["Κείμενο, εικόνα και βίντεο","• Μια λειτουργική εγκατάσταση για το περιεχόμενό σου","• Σύντομη εκπαίδευση","• Τιμή: €190 ανά εγκατάσταση χωρίς ΦΠΑ (€236 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: €95 χωρίς ΦΠΑ (€118 με ΦΠΑ)"]],[["Your document assistant","• Answers from your own files","• One source","• Setup and training","• Setup: €1,200 excl. VAT (€1,488 incl. 24% VAT)","• Holiday setup price until 31 January 2027: €600 excl. VAT (€744 incl. VAT)","• Monthly: €60 excl. VAT (€74 incl. VAT)"],["Ο βοηθός εγγράφων σου","• Απαντήσεις από τα δικά σου αρχεία","• Μία πηγή","• Εγκατάσταση και εκπαίδευση","• Εγκατάσταση: €1,200 χωρίς ΦΠΑ (€1,488 με ΦΠΑ 24%)","• Τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €600 χωρίς ΦΠΑ (€744 με ΦΠΑ)","• Μηνιαίως: €60 χωρίς ΦΠΑ (€74 με ΦΠΑ)"]],[["Lead research and outreach (we run it)","• Done for you: research, writing and sending","• Setup plus monthly","• Setup: €290 excl. VAT (€360 incl. 24% VAT)","• Holiday setup price until 31 January 2027: €145 excl. VAT (€180 incl. VAT)","• Monthly: €790 excl. VAT (€980 incl. VAT)"],["Εύρεση πελατών και προσέγγιση (το αναλαμβάνουμε εμείς)","• Το αναλαμβάνουμε εμείς: έρευνα, γραφή και αποστολή","• Εγκατάσταση και μηνιαίο","• Εγκατάσταση: €290 χωρίς ΦΠΑ (€360 με ΦΠΑ 24%)","• Τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €145 χωρίς ΦΠΑ (€180 με ΦΠΑ)","• Μηνιαίως: €790 χωρίς ΦΠΑ (€980 με ΦΠΑ)"]],[["Email follow-up (we run it)","• Replies and reminders handled for you","• Setup plus monthly","• Setup: €290 excl. VAT (€360 incl. 24% VAT)","• Holiday setup price until 31 January 2027: €145 excl. VAT (€180 incl. VAT)","• Monthly: €190 excl. VAT (€236 incl. VAT)"],["Follow-up με email (το αναλαμβάνουμε εμείς)","• Απαντήσεις και υπενθυμίσεις τις χειριζόμαστε εμείς","• Εγκατάσταση και μηνιαίο","• Εγκατάσταση: €290 χωρίς ΦΠΑ (€360 με ΦΠΑ 24%)","• Τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €145 χωρίς ΦΠΑ (€180 με ΦΠΑ)","• Μηνιαίως: €190 χωρίς ΦΠΑ (€236 με ΦΠΑ)"]],[["Job search and CV","• Daily job scan","• A tailored CV and letter","• Setup plus monthly","• Setup: €149 excl. VAT (€185 incl. 24% VAT)","• Holiday setup price until 31 January 2027: €75 excl. VAT (€93 incl. VAT)","• Monthly: €29 excl. VAT (€36 incl. VAT)"],["Αναζήτηση εργασίας και CV","• Καθημερινή σάρωση θέσεων","• Προσαρμοσμένο βιογραφικό και επιστολή","• Εγκατάσταση και μηνιαίο","• Εγκατάσταση: €149 χωρίς ΦΠΑ (€185 με ΦΠΑ 24%)","• Τιμή εγκατάστασης εορτών έως 31 Ιανουαρίου 2027: €75 χωρίς ΦΠΑ (€93 με ΦΠΑ)","• Μηνιαίως: €29 χωρίς ΦΠΑ (€36 με ΦΠΑ)"]],[["Custom automation","• One process of your own","• Built and tested","• Price: from €390 per workflow excl. VAT (€484 incl. 24% VAT)","• Holiday price until 31 January 2027: from €195 excl. VAT (€242 incl. VAT)"],["Ειδικός αυτοματισμός","• Μία δική σου διαδικασία","• Φτιαγμένη και δοκιμασμένη","• Τιμή: από €390 ανά διαδικασία χωρίς ΦΠΑ (€484 με ΦΠΑ 24%)","• Τιμή εορτών έως 31 Ιανουαρίου 2027: από €195 χωρίς ΦΠΑ (€242 με ΦΠΑ)"]],[["Lead Finder","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Lead Finder","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["Research Agent","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Research Agent","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["Email Copywriter","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Email Copywriter","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["Outbound Sender","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Outbound Sender","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["Job Scout","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Job Scout","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["CV & Letter Agent","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["CV & Letter Agent","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["Sales Dashboard","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Sales Dashboard","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]],[["Full Autopilot","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Full Autopilot","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]]],"over":{"W":[["Our website options (prices excl. 24% VAT):","• Business website: from €390 per site","• Landing page: from €250 per page","• Online shop: from €790 per shop","• Website redesign: from €350 per site","• Domain: the first year is on us, up to €20","• Above €20 and every renewal after the first year is paid by you","• Hosting is paid by you"],["Οι επιλογές ιστοσελίδας (τιμές χωρίς ΦΠΑ 24%):","• Εταιρική ιστοσελίδα: από €390 ανά ιστοσελίδα","• Landing page: από €250 ανά σελίδα","• Ηλεκτρονικό κατάστημα: από €790 ανά κατάστημα","• Ανανέωση ιστοσελίδας: από €350 ανά ιστοσελίδα","• Domain: το πρώτο έτος το καλύπτουμε εμείς, έως €20","• Ό,τι ξεπερνά τα €20 και κάθε ανανέωση μετά το πρώτο έτος το πληρώνεις εσύ","• Το hosting το πληρώνεις εσύ"]],"C":[["5-hour advanced website design course","• Live, with support, from zero to building your first site","Holiday offer until 31 January 2027:","• Group of 5 people: €149 per person for the 5 hours (€185 incl. 24% VAT)","• One person alone: €600 (€744 incl. VAT)","• The offer includes a 60% discount, which ends at the end of January when the price is restored","Please hurry: capacity is becoming limited"],["5ωρο προχωρημένο σεμινάριο σχεδιασμού ιστοσελίδας","• Ζωντανά, με υποστήριξη, από το μηδέν μέχρι τη δημιουργία της πρώτης σου ιστοσελίδας","Προσφορά εορτών έως 31 Ιανουαρίου 2027:","• Ομάδα 5 ατόμων: €149 ανά άτομο για τις 5 ώρες (€185 με ΦΠΑ 24%)","• Ένα άτομο μόνο του: €600 (€744 με ΦΠΑ)","• Η προσφορά περιλαμβάνει έκπτωση 60%, η οποία λήγει στο τέλος Ιανουαρίου, όταν η τιμή επανέρχεται","Βιάσου: η χωρητικότητα περιορίζεται"]],"T":[["Our AI training options (prices excl. 24% VAT):","• First steps with AI (one-to-one): €30 per hour","• AI for your team - half day: €490 per half day","• AI for your team - full day: €890 per day","• Better prompting: €60 per session","• Build your own automation (coaching): €45 per hour"],["Οι επιλογές εκπαίδευσης AI (τιμές χωρίς ΦΠΑ 24%):","• Πρώτα βήματα στο AI (ατομικά): €30 ανά ώρα","• AI για την ομάδα σου - μισή ημέρα: €490 ανά μισή ημέρα","• AI για την ομάδα σου - ολόκληρη ημέρα: €890 ανά ημέρα","• Καλύτερα prompts: €60 ανά συνεδρία","• Φτιάξε δικό σου αυτοματισμό (coaching): €45 ανά ώρα"]],"L":[["Our AI tools options (prices excl. 24% VAT):","• Choosing tools: €40 per consultation","• Chat assistant for your site: setup €290 + €25 per month","• Text, image and video setup: €190 per setup","• Your document assistant: setup €1,200 + €60 per month"],["Οι επιλογές εργαλείων AI (τιμές χωρίς ΦΠΑ 24%):","• Επιλογή εργαλείων: €40 ανά συμβουλευτική","• Chat βοηθός για το site σου: εγκατάσταση €290 + €25 τον μήνα","• Κείμενο, εικόνα και βίντεο: €190 ανά εγκατάσταση","• Ο βοηθός εγγράφων σου: εγκατάσταση €1,200 + €60 τον μήνα"]],"A":[["Our automation options (prices excl. 24% VAT):","• Lead research and outreach (we run it): setup €290 + €790 per month","• Email follow-up (we run it): setup €290 + €190 per month","• Job search and CV: setup €149 + €29 per month","• Custom automation: from €390 per workflow"],["Οι επιλογές αυτοματισμού (τιμές χωρίς ΦΠΑ 24%):","• Εύρεση πελατών και προσέγγιση (το αναλαμβάνουμε εμείς): εγκατάσταση €290 + €790 τον μήνα","• Follow-up με email (το αναλαμβάνουμε εμείς): εγκατάσταση €290 + €190 τον μήνα","• Αναζήτηση εργασίας και CV: εγκατάσταση €149 + €29 τον μήνα","• Ειδικός αυτοματισμός: από €390 ανά διαδικασία"]],"G":[["Agents","• The eight agents have VIP pricing and their own way of working, with limited intake because of capacity","• Their price is agreed by negotiation directly with Andreas, our leader","• Your discount code from me: 005","• Send it to Andreas on WhatsApp or by email and quote the code: you are free of the capacity limit and you will be answered promptly"],["Agents","• Οι οκτώ agents έχουν VIP τιμολόγηση και δικό τους τρόπο δουλειάς, με περιορισμένη πρόσληψη λόγω χωρητικότητας","• Η τιμή τους συμφωνείται με απευθείας διαπραγμάτευση με τον Andreas, τον leader μας","• Ο κωδικός έκπτωσής σου από μένα: 005","• Στείλ' τον στον Andreas στο WhatsApp ή με email και ανάφερε τον κωδικό: είσαι ελεύθερος από το όριο χωρητικότητας και θα σου απαντήσει άμεσα"]]}};
 (function(){
   const box=$("#chatw"), list=$("#chatL"), chips=$("#chatQ"), form=$("#chatF"), inp=$("#chatI"), btn=$("#chatBtn"), sbtn=$("#chatS");
   if(!box||!btn) return;
   const L=()=>lang==="el"?1:0;
   const nm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ");           /* keeps punctuation: used for names */
   const norm=s=>nm(s).replace(/[^a-z0-9α-ω\s]/g," ").replace(/\s+/g," ").trim();                                /* strict: used for matching */
-  const who={name:"",email:"",phone:""}, rec={services:[],goals:[],registered:null,comment:"",code:false};
-  let pendingOffer=false, stage="name", lastPrompt="intro", busy=false, started=false, chipMode="groups", score=0, timer=0, sentSig="", fbDone=false;
+  const who={name:"",email:"",phone:""}, rec={services:[],message:"",booked:false,comment:""}, viewed=new Set();
+  let stage="name", prevStage="name", lastPrompt="intro", busy=false, started=false, curGroup=null, pendingOffer=false, score=0, sentSig="", gen=0, idleT=0, idleT2=0, finishedBye=false;
 
   /* ---------- texts ---------- */
   const S={
@@ -1017,27 +1020,29 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     step2:"For the second step, to verify your identity, please write your email address and your phone number. By sending them you agree that Andreas Agent may save them to follow up with you.",
     needPhone:"Thank you. I still need your phone number, digits only (add the country code if you have it).",
     needEmail:"Thank you. I still need your email address.",
-    reqAsk:"What kind of request do you have, and what is your goal? Please choose one of our services and write its name.",
+    verified:n=>"Thank you, "+n+". Verification is complete. Here are our services: choose a box to see the details.",
     verifiedOffer:n=>"Thank you, "+n+". Verification is complete. Here is the price of the holiday offer:",
     offerLbl:"Holiday offer",
-    verified:n=>"Thank you, "+n+". Verification is complete. What kind of request do you have, and what is your goal? Please choose one of our services and write its name.",
-    rule5:"You can negotiate with Andreas, our leader and manager, through our contact channels (WhatsApp or email). If we can provide that kind of service and have the capacity, he will guide you more fully.",
-    regAsk:"Do you agree to register your request, so that Andreas, our leader, answers you at the set time? You choose the day and time in the Book a demo box.",
-    regHours:(a,b)=>"Thank you, your request is registered. Andreas answers at these hours (Athens time): this week Monday to Friday "+a+(b?"; next week Monday to Friday "+b:"")+"; Saturday all day; Sunday closed. Please enter the day and time you prefer, inside these hours, in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
-    regDone:"Thank you, your request is registered. Please enter the day and time you prefer in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
-    opinionAsk:"Please tell us your opinion or comment about the price, in your own words.",
-    opinionThanks:"Thank you. Your opinion is recorded together with your request.",
-    more:"Do you need any other guidance?",
-    sat:"Were you satisfied with this chat and our support services?",
+    pickSvc:g=>"Choose a service from "+g+":",
+    nextSvc:g=>"Choose the next service from "+g+":",
+    nextGroup:"Choose the next area:",
+    restart:"Here are our services again: choose a box to see the details.",
+    allSeen:"You have now seen all our services. How can I help you further?",
+    endMsg:"I have a message for Andreas", endRate:"Rate our support",
+    msgAsk:"Please write your message for Andreas in the box below. I will pass it on to him.",
+    msgPh:"Write your message here", msgSend:"Send", msgThanks:"Thank you. I will pass your message to Andreas.",
+    bookInfo:(a,b)=>"Andreas answers at these hours (Athens time): this week Monday to Friday "+a+(b?"; next week Monday to Friday "+b:"")+"; Saturday all day; Sunday closed. Please enter the day and time you prefer, inside these hours, in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
+    bookPlain:"Please enter the day and time you prefer in the Book a demo box: Andreas answers at that time. If the time changes, we will tell you one day before.",
     scoreAsk:"Thank you. To help us improve our support, please rate it from 1 to 10.",
     scoreAgain:"Please rate our support with a number from 1 to 10.",
     reasonAsk:"Thank you for your honesty. Please write the reason for the lower score in the box below, so we can improve.",
     reasonSend:"Send",reasonPh:"Write your comment here",
     goodbye:n=>"Thank you very much, "+n+"! Goodbye, and have a good time.",
-    stop:"Please follow the rules properly, so that we can improve our services and carry on. Not answering is considered by us as disregard for the specialist staff of the site. This chat is now stopped.",
-    remind:"Please finish the previous topic first: answer the question below and complete the chat. Without that, I cannot continue.",
+    goodbyeAnon:"Thank you very much! Goodbye, and have a good time.",
+    idleAsk:"Are you still there? Do you want to continue?", idleYes:"Continue", idleNo:"End",
+    byeReply:"Reply", byeFinish:"Finish",
     ended:"This chat has ended",aWa:"Continue on WhatsApp",aMail:"Continue by email",aBook:"Open Book a demo",
-    hand:"Services asked about in the chat with Elizabeth:",lblPhone:"Phone",yes:"Yes",no:"No"},
+    hand:"Services asked about in the chat with Elizabeth:",lblPhone:"Phone"},
    el:{intro:"Γεια σου και καλώς ήρθες! Είμαι η Elizabeth, η βοηθός του Andreas Agent. Πώς σε λένε;",
     greetAsk:"Γεια σου! Για να ξεκινήσουμε, πώς σε λένε;",
     anon:"Σύμφωνα με τους κανονισμούς μας, δεν παρέχονται υπηρεσίες σε ανώνυμα πρόσωπα. Γράψε μου το όνομά σου για να συνεχίσουμε.",
@@ -1045,31 +1050,33 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     step2:"Για το δεύτερο βήμα, για να επαληθεύσουμε την ταυτότητά σου, γράψε το email και τον αριθμό τηλεφώνου σου. Στέλνοντάς τα συμφωνείς ότι ο Andreas Agent μπορεί να τα αποθηκεύσει για να επικοινωνήσει μαζί σου.",
     needPhone:"Ευχαριστώ. Χρειάζομαι ακόμα τον αριθμό τηλεφώνου σου, μόνο αριθμούς (πρόσθεσε τον κωδικό χώρας).",
     needEmail:"Ευχαριστώ. Χρειάζομαι ακόμα τη διεύθυνση email σου.",
-    reqAsk:"Τι είδους αίτημα έχεις και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της.",
+    verified:n=>"Ευχαριστώ, "+n+". Η επαλήθευση ολοκληρώθηκε. Να οι υπηρεσίες μας: διάλεξε ένα πλαίσιο για να δεις τις λεπτομέρειες.",
     verifiedOffer:n=>"Ευχαριστώ, "+n+". Η επαλήθευση ολοκληρώθηκε. Να η τιμή της προσφοράς γιορτών:",
     offerLbl:"Προσφορά γιορτών",
-    verified:n=>"Ευχαριστώ, "+n+". Η επαλήθευση ολοκληρώθηκε. Τι είδους αίτημα έχεις και ποιος είναι ο στόχος σου; Διάλεξε μία από τις υπηρεσίες μας και γράψε το όνομά της.",
-    rule5:"Μπορείς να διαπραγματευτείς με τον Andreas, τον leader και διευθυντή μας, μέσω των καναλιών επικοινωνίας μας (WhatsApp ή email). Αν μπορούμε να προσφέρουμε αυτή την υπηρεσία και έχουμε τη χωρητικότητα, θα σε καθοδηγήσει πληρέστερα.",
-    regAsk:"Συμφωνείς να καταχωρίσουμε το αίτημά σου, ώστε ο Andreas, ο leader μας, να σου απαντήσει την καθορισμένη ώρα; Την ημέρα και την ώρα τις επιλέγεις στο πλαίσιο Κλείσε demo.",
-    regHours:(a,b)=>"Ευχαριστώ, το αίτημά σου καταχωρίστηκε. Ο Andreas απαντά στις εξής ώρες (ώρα Αθήνας): αυτή την εβδομάδα Δευτέρα έως Παρασκευή "+a+(b?"· την επόμενη εβδομάδα Δευτέρα έως Παρασκευή "+b:"")+"· Σάββατο όλη την ημέρα· Κυριακή κλειστά. Γράψε την ημέρα και την ώρα που προτιμάς, μέσα σε αυτές τις ώρες, στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
-    regDone:"Ευχαριστώ, το αίτημά σου καταχωρίστηκε. Γράψε την ημέρα και την ώρα που προτιμάς στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
-    opinionAsk:"Γράψε μας τη γνώμη ή το σχόλιό σου για την τιμή, με δικά σου λόγια.",
-    opinionThanks:"Ευχαριστώ. Η γνώμη σου καταγράφηκε μαζί με το αίτημά σου.",
-    more:"Χρειάζεσαι κάποια άλλη καθοδήγηση;",
-    sat:"Ήσουν ικανοποιημένος από αυτή τη συνομιλία και τις υπηρεσίες υποστήριξής μας;",
+    pickSvc:g=>"Διάλεξε μια υπηρεσία από «"+g+"»:",
+    nextSvc:g=>"Διάλεξε την επόμενη υπηρεσία από «"+g+"»:",
+    nextGroup:"Διάλεξε την επόμενη ενότητα:",
+    restart:"Να οι υπηρεσίες μας ξανά: διάλεξε ένα πλαίσιο για να δεις τις λεπτομέρειες.",
+    allSeen:"Είδες πλέον όλες τις υπηρεσίες μας. Πώς μπορώ να βοηθήσω περαιτέρω;",
+    endMsg:"Έχω μήνυμα για τον Andreas", endRate:"Βαθμολόγησε την υποστήριξή μας",
+    msgAsk:"Γράψε το μήνυμά σου για τον Andreas στο πλαίσιο παρακάτω. Θα του το μεταφέρω.",
+    msgPh:"Γράψε εδώ το μήνυμά σου", msgSend:"Αποστολή", msgThanks:"Ευχαριστώ. Θα μεταφέρω το μήνυμά σου στον Andreas.",
+    bookInfo:(a,b)=>"Ο Andreas απαντά στις εξής ώρες (ώρα Αθήνας): αυτή την εβδομάδα Δευτέρα έως Παρασκευή "+a+(b?"· την επόμενη εβδομάδα Δευτέρα έως Παρασκευή "+b:"")+"· Σάββατο όλη την ημέρα· Κυριακή κλειστά. Γράψε την ημέρα και την ώρα που προτιμάς, μέσα σε αυτές τις ώρες, στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
+    bookPlain:"Γράψε την ημέρα και την ώρα που προτιμάς στο πλαίσιο Κλείσε demo: ο Andreas θα απαντήσει τότε. Αν αλλάξει η ώρα, θα σε ενημερώσουμε μία ημέρα πριν.",
     scoreAsk:"Ευχαριστώ. Για να βελτιώσουμε την υποστήριξή μας, βαθμολόγησέ την από το 1 έως το 10.",
     scoreAgain:"Βαθμολόγησε την υποστήριξή μας με έναν αριθμό από 1 έως 10.",
     reasonAsk:"Ευχαριστώ για την ειλικρίνεια. Γράψε στο πλαίσιο παρακάτω τον λόγο της χαμηλότερης βαθμολογίας, για να βελτιωθούμε.",
     reasonSend:"Αποστολή",reasonPh:"Γράψε εδώ το σχόλιό σου",
     goodbye:n=>"Ευχαριστώ πολύ, "+n+"! Γεια σου και καλή συνέχεια.",
-    stop:"Παρακαλούμε να τηρείς σωστά τους κανόνες, ώστε να βελτιώσουμε τις υπηρεσίες μας και να συνεχίσουμε. Η έλλειψη απάντησης θεωρείται από εμάς αδιαφορία προς το εξειδικευμένο προσωπικό του site. Η συνομιλία σταματά εδώ.",
-    remind:"Παρακαλώ ολοκλήρωσε πρώτα το προηγούμενο θέμα: απάντησε στην ερώτηση παρακάτω και ολοκλήρωσε τη συνομιλία. Χωρίς αυτό, δεν μπορώ να συνεχίσω.",
+    goodbyeAnon:"Ευχαριστώ πολύ! Γεια σου και καλή συνέχεια.",
+    idleAsk:"Είσαι ακόμα εδώ; Θέλεις να συνεχίσουμε;", idleYes:"Συνέχεια", idleNo:"Τέλος",
+    byeReply:"Απάντηση", byeFinish:"Τέλος",
     ended:"Η συνομιλία έχει ολοκληρωθεί",aWa:"Συνέχεια στο WhatsApp",aMail:"Συνέχεια με email",aBook:"Άνοιγμα Κλείσε demo",
-    hand:"Υπηρεσίες για τις οποίες ρώτησα στη συνομιλία με την Elizabeth:",lblPhone:"Τηλέφωνο",yes:"Ναι",no:"Όχι"}
+    hand:"Υπηρεσίες για τις οποίες ρώτησα στη συνομιλία με την Elizabeth:",lblPhone:"Τηλέφωνο"}
   };
   const T0=()=>S[lang==="el"?"el":"en"];
 
-  /* ---------- understanding what the visitor wrote ---------- */
+  /* ---------- understanding the name (the only thing typed before the end) ---------- */
   const GREET=new Set(["hi","hello","hey","hiya","hola","good","morning","evening","afternoon","there","γεια","σου","σας","καλημερα","καλησπερα","χαιρετε","χαιρε","καλως"]);
   const NOTNAME=new Set(["yes","no","ok","okay","none","nobody","anonymous","anon","why","what","who","price","prices","cost","help","test","nothing","skip","not","dont","don't","idk","ναι","οχι","οκ","κανενας","ανωνυμος","γιατι","τι","τιμη","τιμες","βοηθεια","τιποτα"]);
   const LEAD=[["my","name","is"],["my","name's"],["i","am"],["i'm"],["im"],["this","is"],["call","me"],["it's"],["its"],["το","ονομα","μου","ειναι"],["με","λενε"],["ονομαζομαι"],["λεγομαι"],["ειμαι","ο"],["ειμαι","η"],["ειμαι"]].sort((a,b)=>b.length-a.length);
@@ -1088,34 +1095,27 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     }
     return {kind:"ok",name:toks.map(t=>t===t.toLowerCase()?t.charAt(0).toUpperCase()+t.slice(1):t).join(" ")};
   }
-  /* the services the visitor names: the longest matching phrase wins; a generic word gives the overview of its group */
-  function match(raw){
+  function match(raw){   /* a service word in the place of a name is not a name */
     const n=" "+norm(raw)+" "; let best=null, len=0;
     for(const [t,id,p] of EZ.ph){
       if(!p) continue;
       const hit=p.length<=4?n.indexOf(" "+p+" ")>=0:n.indexOf(p)>=0;
-      if(hit&&(p.length>len||(p.length===len&&t==="s"&&best&&best.t==="g"))){ len=p.length; best={t:t,id:id} }
+      if(hit&&p.length>len){ len=p.length; best={t:t,id:id} }
     }
     return best;
   }
-  function people(raw){
-    const n=norm(raw); let m=n.match(/(\d+)\s*(people|persons|person|participants|attendees|students|colleagues|ατομα|ατομο|συμμετεχοντες)/)||n.match(/(?:for|team of|group of|για)\s*(\d+)/);
-    return m?+m[1]:0;
-  }
-  const YES=/^(yes|yeah|yep|yup|sure|agree|i agree|of course|please|y|ναι|συμφωνω|βεβαιως|φυσικα)(\s|$)/, OKS=/^(ok|okay|ενταξει|οκ)(\s|$)/;
-  const NO=/^(no|nope|nah|not now|nothing|disagree|dont|don t|do not|οχι|δεν|τιποτα|ουτε)(\s|$)/, THX=/^(thanks|thank you|thx|bye|goodbye|ευχαριστω|ευχαριστουμε|αντιο)(\s|$)/, HI=/^(hi|hello|hey|good|γεια|καλημερα|καλησπερα|χαιρετε)(\s|$)/;
-  const isYes=t=>YES.test(norm(t)), isOk=t=>OKS.test(norm(t)), isNo=t=>NO.test(norm(t)), isThx=t=>THX.test(norm(t)), isHi=t=>HI.test(norm(t));
 
   /* ---------- showing messages ---------- */
-  const go=id=>{box.hidden=true; btn.setAttribute("aria-expanded","false"); const t=$(id); if(t) t.scrollIntoView({behavior:"smooth",block:"start"})};
+  const go=id=>{closeChat(); const t=$(id); if(t) t.scrollIntoView({behavior:"smooth",block:"start"})};
   const handoff=()=>{const D=T[lang], c=T0(), id=who.name?"\n\n"+D.mName+": "+who.name+"\n"+D.mMail+": "+who.email+"\n"+c.lblPhone+": "+who.phone:"", svc=rec.services.length?"\n\n"+c.hand+"\n"+rec.services.map(x=>"- "+x).join("\n").slice(0,600):""; return D.hi+id+svc};
   const ACT={
     wa:c=>[c.aWa,()=>ask(wa(handoff()))],
     mail:c=>[c.aMail,()=>ask("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONFIG.email)+"&su="+encodeURIComponent(T[lang].subj)+"&body="+encodeURIComponent(handoff()))],
-    book:c=>[c.aBook,()=>{const a=$("#fName"), b=$("#fMail"); if(a&&!a.value) a.value=who.name; if(b&&!b.value) b.value=who.email; go("#book")}]
+    book:c=>[c.aBook,()=>{rec.booked=true; flush(); const a=$("#fName"), b=$("#fMail"); if(a&&!a.value) a.value=who.name; if(b&&!b.value) b.value=who.email; go("#book")}]
   };
   function add(cls,text,acts){
-    const d=document.createElement("div"); d.className="cm "+cls; d.textContent=text;
+    const d=document.createElement("div"); d.className="cm "+cls;
+    if(Array.isArray(text)){ d.classList.add("lines"); text.forEach((t,i)=>{ const p=document.createElement("div"); p.className="ln"+(i===0?" ttl":""); p.textContent=t; d.appendChild(p) }) } else d.textContent=text;
     if(acts&&acts.length){const w=document.createElement("div"); w.className="acts";
       acts.forEach(k=>{const [label,fn]=ACT[k](T0()); const b=document.createElement("button"); b.type="button"; b.textContent=label; b.onclick=fn; w.appendChild(b)}); d.appendChild(w)}
     list.appendChild(d); list.scrollTop=list.scrollHeight; return d;
@@ -1123,52 +1123,60 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
   function typing(){const t=document.createElement("div"); t.className="cm bot typing"; t.setAttribute("aria-label","…"); t.innerHTML="<i></i><i></i><i></i>"; list.appendChild(t); list.scrollTop=list.scrollHeight; return t}
   /* one or more bot messages, one after another, each with a short typing pause */
   function talk(items,done){
-    busy=true;
+    busy=true; chips.innerHTML=""; const g=gen;
     (function next(k){
-      if(k>=items.length){busy=false; chipsRender(); if(done) done(); return}
-      const t=typing(); setTimeout(()=>{t.remove(); const it=items[k]; add(it.cls||"bot",it.text,it.acts); next(k+1)},480);
+      if(g!==gen) return;
+      if(k>=items.length){busy=false; chipsRender(); armIdle(); if(done) done(); return}
+      const t=typing(); setTimeout(()=>{ if(g!==gen) return; t.remove(); const it=items[k]; add(it.cls||"bot",it.text,it.acts); next(k+1)},480);
     })(0);
   }
+  /* the boxes under the messages: what the visitor can press now */
   function chipsRender(){
     chips.innerHTML=""; const c=T0(); let defs=[];
+    form.style.display=(stage==="name"||stage==="contact")?"":"none";      /* typing is needed only for the name, the email and the phone */
     if(busy) return;
-    if(stage==="request"){
-      if(chipMode==="groups") defs=Object.keys(EZ.gname).map(g=>[EZ.gname[g][L()],{t:"g",id:g}]);
-      else defs=EZ.svc.filter(s=>s.g===chipMode).map(s=>[s.n[L()],{t:"s",id:s.id}]);
-    } else if(stage==="register"||stage==="more"||stage==="sat") defs=[[c.yes,"yes"],[c.no,"no"]];
+    if(stage==="browse"){
+      if(curGroup) defs=EZ.svc.filter(s=>s.g===curGroup).map(s=>[(viewed.has(s.id)?"\u2713 ":"")+s.n[L()],{t:"s",id:s.id},viewed.has(s.id)]);
+      else defs=Object.keys(EZ.gname).map(g=>{ const all=EZ.svc.filter(s=>s.g===g).every(s=>viewed.has(s.id)); return [(all?"\u2713 ":"")+EZ.gname[g][L()],{t:"g",id:g},all] });
+    } else if(stage==="end"){ if(!rec.message) defs.push([c.endMsg,"msg"]); defs.push([c.aBook,"book"]); defs.push([c.endRate,"rate"]) }
     else if(stage==="score") for(let i=1;i<=10;i++) defs.push([String(i),"n"+i]);
-    defs.forEach(([label,f])=>{const b=document.createElement("button"); b.type="button"; b.textContent=label; b.onclick=()=>ask1(label,f); chips.appendChild(b)});
+    else if(stage==="idle") defs=[[c.idleYes,"cont"],[c.idleNo,"end"]];
+    else if(stage==="bye"&&!finishedBye) defs=[[c.byeReply,"reply"],[c.byeFinish,"finish"]];
+    defs.forEach(([label,f,done])=>{const b=document.createElement("button"); b.type="button"; b.textContent=label; if(done) b.className="done"; b.onclick=()=>ask1(label,f); chips.appendChild(b)});
   }
-  const askText=()=>({request:T0().reqAsk,register:T0().regAsk,pricecomment:T0().opinionAsk,more:T0().more,sat:T0().sat,score:T0().scoreAsk,reason:T0().reasonAsk})[stage];
-  const remind=()=>talk([{text:T0().remind},{text:askText()}]);
 
-  /* ---------- saving (Google Sheet): details, service types asked, feedback. Never the conversation. ---------- */
+  /* ---------- saving (Google Sheet): details, the services opened, a message, feedback. Never the conversation. ---------- */
   function post(body){ if(!CONFIG.leadUrl) return; fetch(CONFIG.leadUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).catch(()=>{}) }
   function saveLead(){ post({type:"visitor",name:who.name,email:who.email,phone:who.phone,page:"Chat with Elizabeth",lang:lang}) }
   function flush(){
-    if(!who.email||(!rec.services.length&&rec.registered===null)) return;
-    const goal="Phone: "+who.phone+". Goal: "+(rec.goals.join(" | ")||"-")+". Registered: "+(rec.registered===true?"yes":rec.registered===false?"no":"not asked")+(rec.comment?". Price comment: "+rec.comment:"")+(rec.code?". Code 005 issued.":"");
-    const p={type:"request",channel:"Chat",name:who.name,email:who.email,agent:"",place:"",services:rec.services.slice(),company:"",goal:goal.slice(0,580),when:"",lang:lang}, sig=JSON.stringify(p);
+    if(!who.email||!(rec.message||rec.booked)) return;
+    const goal="Phone: "+who.phone+". "+(rec.message?"Message for Andreas: "+rec.message+". ":"")+(rec.booked?"Asked for Book a demo. ":"")+(rec.services.some(n=>/^(Lead Finder|Research Agent|Email Copywriter|Outbound Sender|Job Scout|CV & Letter Agent|Sales Dashboard|Full Autopilot)$/.test(n))?"Code 005 shown.":"");
+    const p={type:"request",channel:"Chat",name:who.name,email:who.email,agent:"",place:"",services:(rec.services.length>=EZ.svc.length?["All "+EZ.svc.length+" services viewed"]:rec.services.slice()),company:"",goal:goal.slice(0,580),when:"",lang:lang}, sig=JSON.stringify(p);
     if(sig===sentSig) return; sentSig=sig; post(p);
   }
   addEventListener("pagehide",flush);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden") flush()});
 
-  /* ---------- the conversation ---------- */
-  function note(name,raw){ if(rec.services.indexOf(name)<0) rec.services.push(name); if(raw) rec.goals.push(raw.slice(0,120)) }
-  function other(raw){ note("Other request: "+raw.slice(0,60),raw); stage="more"; talk([{text:T0().rule5,acts:["wa","mail"]},{text:T0().more}]) }
-  function serve(m,raw){
-    const c=T0();
-    if(m.t==="g"){
-      if(m.id==="G"){ rec.code=true; note("Agents (VIP)",raw); stage="more"; talk([{text:EZ.over.G[L()]},{text:c.more}]); return }
-      chipMode=m.id; talk([{text:EZ.over[m.id][L()]}]); return;
-    }
-    const s=EZ.svc[m.id];
-    if(s.g==="G"){ rec.code=true; note(s.n[0],raw); stage="more"; talk([{text:s.a[L()]},{text:c.more}]); return }
-    if(s.g==="C"){ const n=people(raw); if(n&&n!==1&&n!==5){ note(s.n[0]+" (group of "+n+")",raw); stage="more"; talk([{text:c.rule5,acts:["wa","mail"]},{text:c.more}]); return } }
-    note(s.n[0],raw); chipMode="groups"; stage="register";
-    talk([{text:s.a[L()]},{text:c.regAsk}]);
+  /* ---------- the time-out: 30 s without a touch (60 s while typing) she asks; 10 s more and she says goodbye ---------- */
+  function armIdle(){
+    clearTimeout(idleT); if(box.hidden||!started||stage==="bye"||stage==="idle") return;
+    const ms=(stage==="name"||stage==="contact"||stage==="msg"||stage==="reason")?60000:30000;
+    idleT=setTimeout(idleFire,ms);
   }
+  function idleFire(){
+    if(box.hidden||stage==="bye"||stage==="idle") return;
+    if(busy){ armIdle(); return }
+    prevStage=stage; stage="idle"; clearTimeout(idleT2); const g=gen;
+    talk([{text:T0().idleAsk}],()=>{ idleT2=setTimeout(()=>{ if(g===gen&&stage==="idle") byeNow() },10000) });
+  }
+  function idleBack(){
+    clearTimeout(idleT2); stage=prevStage; const c=T0();
+    if(stage==="name") return talk([{text:c.greetAsk}]);
+    if(stage==="contact") return talk([{text:c[lastPrompt]||c.step2}]);
+    chipsRender(); const ta=list.querySelector(".cbox textarea"); if(ta) ta.focus(); armIdle();
+  }
+
+  /* ---------- the conversation ---------- */
   const ASKWORDS=new Set(["want","need","looking","price","cost","much","how","can","could","please","buy","order","θελω","χρειαζομαι","ποσο","πως","μπορω","τιμη","κοστος","ψαχνω","αγορασω"]);
   function handleName(raw){
     const c=T0(); let r=parseName(raw);
@@ -1182,110 +1190,111 @@ const EZ={"svc":[{"id":0,"g":"W","n":["Business website","Εταιρική ισ�
     const pm=rest.match(/\+?\d[\d\s().\-]{6,}\d/), ph=pm?pm[0].replace(/[\s().\-]/g,""):"";
     if(em&&!who.email) who.email=em;
     if(/^\+?\d{8,15}$/.test(ph)&&!who.phone) who.phone=ph;
-    if(who.email&&who.phone){ stage="request"; chipMode="groups"; saveLead();
-      if(pendingOffer){ pendingOffer=false; talk([{text:c.verifiedOffer(who.name)}],()=>serve({t:"s",id:4},"Holiday offer")) } else talk([{text:c.verified(who.name)}]);
+    if(who.email&&who.phone){ stage="browse"; curGroup=null; saveLead();
+      if(pendingOffer){ pendingOffer=false; talk([{text:c.verifiedOffer(who.name)}],()=>onService(4)) } else talk([{text:c.verified(who.name)}]);
       return }
     if(who.email){ lastPrompt="needPhone"; talk([{text:c.needPhone}]); return }
     if(who.phone){ lastPrompt="needEmail"; talk([{text:c.needEmail}]); return }
-    const same={text:c[lastPrompt]};
-    if(match(raw)) talk([{text:c.remind},same]); else talk([same]);   /* no answer: the same message again */
+    talk([{text:c[lastPrompt]}]);   /* no answer: the same message again */
   }
-  function handleRequest(raw,force){
-    const c=T0();
-    if(force) return serve(force,raw);
-    const m=match(raw);
-    if(m) return serve(m,raw);
-    if(isHi(raw)&&norm(raw).split(" ").length<=3) return talk([{text:c.reqAsk}]);
-    if(isNo(raw)||isThx(raw)) return toSat();
-    other(raw);
+  /* a group box: its overview in lines, then its services (a group with one service shows that service at once) */
+  function onGroup(gid){
+    const c=T0(), ids=EZ.svc.filter(s=>s.g===gid);
+    if(ids.length===1) return onService(ids[0].id);
+    curGroup=gid;
+    talk([{text:EZL.over[gid][L()],acts:gid==="G"?["wa","mail"]:null},{text:c.pickSvc(EZ.gname[gid][L()])}]);
   }
+  /* a service box: its lines, then the rest of the same group again, then the other groups; nothing is asked until all is seen */
+  function onService(id){
+    const c=T0(), s=EZ.svc[id]; viewed.add(id); if(rec.services.indexOf(s.n[0])<0) rec.services.push(s.n[0]);
+    const items=[{text:EZL.svc[id][L()],acts:s.g==="G"?["wa","mail"]:null}];
+    if(EZ.svc.every(x=>viewed.has(x.id))) return toEnd(items);
+    if(EZ.svc.some(x=>x.g===s.g&&!viewed.has(x.id))){ curGroup=s.g; items.push({text:c.nextSvc(EZ.gname[s.g][L()])}) } else { curGroup=null; items.push({text:c.nextGroup}) }
+    talk(items);
+  }
+  function toEnd(items){ stage="end"; curGroup=null; talk((items||[]).concat([{text:T0().allSeen}])) }
   function hoursMsg(){
     const c=T0(), t=new Date(); if(t.getDay()===0) t.setDate(t.getDate()+1);
     const f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
-    const w=weekIdx(f(t)); if(w===null) return c.regDone;
+    const w=weekIdx(f(t)); if(w===null) return c.bookPlain;
     const n=new Date(t); n.setDate(n.getDate()+7); const k=["22:30-23:45","10:00-12:00"], a=k[w%2], wn=weekIdx(f(n)), b=wn===null?"":k[wn%2];
-    return c.regHours(a,b);
+    return c.bookInfo(a,b);
   }
-  function registerNow(yes,comment){
-    const c=T0(); rec.registered=yes; if(comment) rec.comment=comment.slice(0,300); flush();
-    stage="more"; talk(yes?[{text:hoursMsg(),acts:["book"]},{text:c.more}]:[{text:c.opinionThanks},{text:c.more}]);
-  }
-  function handleRegister(raw){
-    const c=T0();
-    if(isYes(raw)||isOk(raw)) return registerNow(true);
-    if(match(raw)) return remind();
-    if(isNo(raw)&&norm(raw).split(" ").length<=3){ stage="pricecomment"; return talk([{text:c.opinionAsk}]) }
-    registerNow(false,raw);          /* any other words are the visitor's opinion about the price */
-  }
-  function handlePriceComment(raw){ if(match(raw)) return remind(); registerNow(false,raw) }
-  function handleMore(raw){
-    const c=T0(), m=match(raw);
-    if(m) return serve(m,raw);
-    if(isNo(raw)||isThx(raw)||isOk(raw)) return toSat();
-    if(isYes(raw)){ stage="request"; chipMode="groups"; return talk([{text:c.reqAsk}]) }
-    other(raw);
-  }
-  function toSat(){ flush(); stage="sat"; talk([{text:T0().sat}]) }
-  function handleSat(raw){ if(match(raw)&&!isYes(raw)&&!isNo(raw)) return remind(); stage="score"; talk([{text:T0().scoreAsk}],startTimer) }
-  function startTimer(){ clearTimeout(timer); timer=setTimeout(()=>{ if(stage!=="score") return; stage="stopped"; flush(); talk([{text:T0().stop}],lock) },60000) }
-  function handleScore(raw,forced){
-    const m=forced||(norm(raw).match(/(?:^| )(10|[1-9])(?: |$)/)||[])[1];
-    if(!m){ if(match(raw)) return remind(); return talk([{text:T0().scoreAgain}]) }
-    clearTimeout(timer); score=+m;
-    if(score<9){ stage="reason"; talk([{text:T0().reasonAsk}],commentBox) } else finish("");
-  }
-  function handleReason(raw){ if(match(raw)) return remind(); finish(raw.slice(0,500)) }
-  function finish(comment){
-    flush(); fbDone=true; post({type:"feedback",name:who.name,email:who.email,score:score,comment:comment||"",lang:lang});
-    stage="done"; talk([{text:T0().goodbye(who.name)},{cls:"bot stk",text:"\u2764\ufe0f"}],lock);
-  }
-  function lock(){ inp.disabled=true; sbtn.disabled=true; inp.placeholder=T0().ended; chips.innerHTML="" }
-  function commentBox(){
-    const c=T0(), d=document.createElement("div"); d.className="cm bot cbox";
-    const ta=document.createElement("textarea"); ta.maxLength=500; ta.placeholder=c.reasonPh; ta.setAttribute("aria-label",c.reasonPh);
-    const b=document.createElement("button"); b.type="button"; b.textContent=c.reasonSend;
-    const send=()=>{const v=ta.value.trim(); if(!v){ta.focus(); return} add("me",v.slice(0,300)); d.remove(); finish(v)};
+  function commentBox(ph,sendLbl,cb){
+    const d=document.createElement("div"); d.className="cm bot cbox";
+    const ta=document.createElement("textarea"); ta.maxLength=500; ta.placeholder=ph; ta.setAttribute("aria-label",ph); ta.addEventListener("input",armIdle);
+    const b=document.createElement("button"); b.type="button"; b.textContent=sendLbl;
+    const send=()=>{const v=ta.value.trim(); if(!v){ta.focus(); return} add("me",v.slice(0,300)); d.remove(); cb(v)};
     b.onclick=send; d.appendChild(ta); d.appendChild(b); list.appendChild(d); list.scrollTop=list.scrollHeight; setTimeout(()=>ta.focus(),50);
+  }
+  function handleScore(n){
+    if(!n) return talk([{text:T0().scoreAgain}]);
+    score=+n;
+    if(score<9){ stage="reason"; talk([{text:T0().reasonAsk}],()=>commentBox(T0().reasonPh,T0().reasonSend,finish)) } else finish("");
+  }
+  function finish(comment){
+    flush(); post({type:"feedback",name:who.name,email:who.email,score:score,comment:comment||"",lang:lang});
+    byeNow();
+  }
+  /* the goodbye with the heart; after it nothing can be typed, only Reply (the services again) or Finish */
+  function byeNow(){
+    clearTimeout(idleT); clearTimeout(idleT2); flush(); stage="bye"; finishedBye=false;
+    talk([{text:who.name?T0().goodbye(who.name):T0().goodbyeAnon},{cls:"bot stk",text:"\u2764\ufe0f"}]);
   }
   /* the yellow Holiday offer button: after the name and the details, only the price of that offer is given */
   function offerAsk(){
-    if(stage==="done"||stage==="stopped") return;
     if(stage==="name"||stage==="contact"){ pendingOffer=true; return }
-    if((stage==="request"||stage==="more"||stage==="register"||stage==="pricecomment")&&!busy){ add("me",T0().offerLbl); serve({t:"s",id:4},"Holiday offer") }
+    if(stage==="browse"&&!busy){ add("me",T0().offerLbl); armIdle(); onService(4) }
   }
   function ask1(text,force){
-    if(busy) return; const raw=String(text).trim(); if(!raw) return;
-    if(stage==="done"||stage==="stopped") return;
-    add("me",raw.slice(0,300));
-    let f=null, n=null;
-    if(force&&typeof force==="object") f=force;
-    if(typeof force==="string"&&/^n\d+$/.test(force)) n=force.slice(1);
-    const yesChip=force==="yes", noChip=force==="no";
+    if(busy) return; const raw=String(text==null?"":text).trim(); if(!raw) return;
+    armIdle();
     switch(stage){
-      case "name": return handleName(raw);
-      case "contact": return handleContact(raw);
-      case "request": return handleRequest(raw,f);
-      case "register": return yesChip?registerNow(true):noChip?(stage="pricecomment",talk([{text:T0().opinionAsk}])):handleRegister(raw);
-      case "pricecomment": return handlePriceComment(raw);
-      case "more": return yesChip?(stage="request",chipMode="groups",talk([{text:T0().reqAsk}])):noChip?toSat():handleMore(raw);
-      case "sat": return (yesChip||noChip)?(stage="score",talk([{text:T0().scoreAsk}],startTimer)):handleSat(raw);
-      case "score": return handleScore(raw,n);
-      case "reason": return handleReason(raw);
+      case "name": add("me",raw.slice(0,300)); return handleName(raw);
+      case "contact": add("me",raw.slice(0,300)); return handleContact(raw);
+      case "browse": if(force&&typeof force==="object"){ add("me",raw); return force.t==="g"?onGroup(force.id):onService(force.id) } return;
+      case "end":
+        if(force==="msg"){ add("me",raw); stage="msg"; return talk([{text:T0().msgAsk}],()=>commentBox(T0().msgPh,T0().msgSend,v=>{ rec.message=v.slice(0,500); stage="end"; talk([{text:T0().msgThanks}]) })) }
+        if(force==="book"){ add("me",raw); rec.booked=true; return talk([{text:hoursMsg(),acts:["book"]}]) }
+        if(force==="rate"){ add("me",raw); stage="score"; return talk([{text:T0().scoreAsk}]) }
+        return;
+      case "score": { const n=/^n\d+$/.test(force||"")?force.slice(1):null; if(!n) return; add("me",raw); return handleScore(n) }
+      case "idle":
+        add("me",raw); clearTimeout(idleT2);
+        if(force==="cont") return idleBack();
+        if(force==="end") return byeNow();
+        return;
+      case "bye":
+        if(force==="reply"){ add("me",raw); viewed.clear(); curGroup=null; rec.services=[]; rec.message=""; rec.booked=false; rec.comment=""; score=0; sentSig=""; stage="browse"; return talk([{text:T0().restart}]) }
+        if(force==="finish"){ finishedBye=true; chips.innerHTML="" }
+        return;
     }
   }
   function labels(){
     const D=T[lang]; if(!inp.disabled){inp.placeholder=D.chPh} inp.setAttribute("aria-label",D.chPh); sbtn.setAttribute("aria-label",D.chSend);
     $("#chatX").setAttribute("aria-label",D.chClose); btn.setAttribute("aria-label",D.chLabel); box.setAttribute("aria-label",D.chLabel); chipsRender();
   }
+  /* when the chat is closed, everything is forgotten: opening it again starts from the beginning */
+  function resetAll(){
+    gen++; clearTimeout(idleT); clearTimeout(idleT2);
+    list.innerHTML=""; chips.innerHTML=""; who.name=who.email=who.phone=""; rec.services=[]; rec.message=""; rec.booked=false; rec.comment="";
+    viewed.clear(); curGroup=null; pendingOffer=false; stage="name"; prevStage="name"; lastPrompt="intro"; busy=false; started=false; score=0; sentSig=""; finishedBye=false;
+    inp.disabled=false; sbtn.disabled=false; inp.value=""; form.style.display="";
+  }
+  function closeChat(){ flush(); resetAll(); box.hidden=true; btn.setAttribute("aria-expanded","false") }
   function open(on){
-    box.hidden=!on; btn.setAttribute("aria-expanded",String(on)); const bb=$("#bubble"); if(bb) bb.classList.add("off"); if(!on) flush();
-    if(on){ if(!started){started=true; add("bot",T0().intro)} labels(); setTimeout(()=>{if(!inp.disabled) inp.focus()},60) } else btn.focus();
+    const bb=$("#bubble"); if(bb) bb.classList.add("off");
+    if(!on){ closeChat(); btn.focus(); return }
+    box.hidden=false; btn.setAttribute("aria-expanded","true");
+    if(!started){started=true; add("bot",T0().intro)}
+    labels(); armIdle(); setTimeout(()=>{if(stage==="name"||stage==="contact") inp.focus()},60);
   }
   btn.addEventListener("click",()=>open(box.hidden));
   $$("[data-chat]").forEach(b=>b.addEventListener("click",()=>{ if(b.hasAttribute("data-offer")) offerAsk(); if(box.hidden) open(true) }));
   $("#chatX").addEventListener("click",()=>open(false));
   box.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation(); open(false)}});
   form.addEventListener("submit",e=>{e.preventDefault(); const v=inp.value; inp.value=""; ask1(v)});
+  inp.addEventListener("input",armIdle);
   window.chatRefresh=()=>{labels()};
 })();
 
@@ -1569,6 +1578,12 @@ function galaxy(){
 
 try{galaxy()}catch(err){document.documentElement.classList.add("nogl"); starfield2d(); console.warn("Galaxy off:",err.message)}
 render();
+/* a private visit count: one anonymous line in the Sheet each time the site is opened (time, page, language, device, where the visitor came from). No cookie, no IP, no name. Not counted: this computer while testing, robots. */
+(function(){ try{
+  if(!CONFIG.leadUrl||/^(localhost|127\.|\[::1\]|)$/.test(location.hostname)||/[?&]notrack\b/.test(location.search)||navigator.webdriver||/bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|slurp/i.test(navigator.userAgent)) return;
+  let ref="direct"; try{ if(document.referrer){ const h=new URL(document.referrer).hostname; if(h&&h!==location.hostname) ref=h } }catch(e){}
+  fetch(CONFIG.leadUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"visit",page:location.pathname,lang:document.documentElement.lang||"",device:innerWidth<700?"mobile":innerWidth<1100?"tablet":"desktop",ref:ref})}).catch(function(){});
+}catch(e){} })();
 })();
 </script>
 <script src="assets/robot-img.js?v=27c17ae5"></script>
